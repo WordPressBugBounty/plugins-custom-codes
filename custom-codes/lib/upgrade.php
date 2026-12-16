@@ -24,7 +24,8 @@ function codes_upgrade() {
 	do_action( 'codes_upgrade', $new_version, $old_version );
 	update_option( '_codes_version', $new_version );
 }
-add_action( 'setup_theme', 'codes_upgrade' );
+// Run on 'init' (after 'after_setup_theme') so translations used by upgrade routines are not loaded too early (WP 6.7+).
+add_action( 'init', 'codes_upgrade', 0 );
 
 
 
@@ -582,75 +583,3 @@ function codes_import_old_settings( $new_version, $old_version ) {
 	remove_role( 'cstm_cds_admin' );
 }
 add_action( 'codes_upgrade', 'codes_import_old_settings', 11, 2 );
-
-
-
-
-// FOR AFTER 2.5.0 =======================================================.
-
-/**
- * Dismiss AI Notice
- *
- * @since 2.5.0
- */
-function codes_ai_dismiss_notice() {
-	if ( isset( $_GET['codes_dismiss_ai_notice'] ) && is_admin() ) {
-		check_admin_referer( 'codes_dismiss_notice' );
-		update_option( 'codes_ai_notice_dismissed', 1 );
-		wp_safe_redirect( remove_query_arg( 'codes_dismiss_ai_notice' ) );
-		exit;
-	}
-}
-add_action( 'admin_init', 'codes_ai_dismiss_notice' );
-
-
-/**
- * AI Feature Notice
- *
- * @since 2.5.0
- */
-function codes_ai_admin_notice() {
-	if ( ( ! get_option( 'codes_ai_notice_dismissed' ) && ! get_option( '_codes_google_key' ) && ! get_option( '_codes_openai_key' ) ) || CODES_DEBUG ) {
-		?>
-		<style>
-			.ai-gradient-button {
-				display: inline-flex !important;
-				align-items: center;
-				gap: 5px;
-				background: linear-gradient(135deg, #1e3c72 0%, #2173ff 50%, #1e3c72 100%) !important;
-				background-size: 200% auto !important;
-				cursor: pointer;
-				transition: all 0.5s ease;
-				box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-				color: #fff !important;
-				border: none !important;
-				padding-left: 15px !important;
-				padding-right: 20px !important;
-			}
-			.ai-gradient-button:hover {
-				background-position: right center !important;
-			}
-			.ai-gradient-button svg {
-				width: 20px;
-				height: 20px;
-			}
-		</style>
-		<div class="notice notice-info is-dismissible">
-			<p>
-				<strong><?php esc_html_e( 'New in CodeKit: AI Assistant', 'custom-codes' ); ?></strong><br>
-		<?php esc_html_e( 'Experience the power of AI in your coding workflow! Generate, optimize, and fix your code instantly with our new AI Assistant.', 'custom-codes' ); ?>
-			</p>
-			<p>
-				<a href="<?php echo esc_url( admin_url( 'edit.php?post_type=custom-code&page=settings#ai-settings' ) ); ?>" class="button button-primary ai-gradient-button">
-					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-						<path d="M12 2L14.35 8.65L21 11L14.35 13.35L12 20L9.65 13.35L3 11L9.65 8.65L12 2Z" fill="#fff" stroke="none"/>
-					</svg>
-		<?php esc_html_e( 'Start Using AI Assistant', 'custom-codes' ); ?>
-				</a>
-				<a href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'codes_dismiss_ai_notice', '1' ), 'codes_dismiss_notice' ) ); ?>" style="margin-left: 10px; margin-top: 5px; display: inline-block; text-decoration: none; color: #72777c;"><?php esc_html_e( 'Dismiss', 'custom-codes' ); ?></a>
-			</p>
-		</div>
-		<?php
-	}
-}
-add_action( 'admin_notices', 'codes_ai_admin_notice' );

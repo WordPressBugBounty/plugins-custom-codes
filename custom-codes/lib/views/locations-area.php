@@ -55,7 +55,7 @@ function codes_location_box_html(  $post  ) {
     ?> <?php 
     esc_html_e( 'Pages', 'custom-codes' );
     ?><span class="codes-pro-link" v-if="!isPremium"> (<a href="<?php 
-    echo esc_url( codes_fs()->get_upgrade_url() );
+    echo esc_url( codes_get_pro_cta_url() );
     ?>" target="_blank">PRO</a>)</span></label>
 	<?php 
     ?>
@@ -65,7 +65,7 @@ function codes_location_box_html(  $post  ) {
     ?> <?php 
     esc_html_e( 'Posts', 'custom-codes' );
     ?><span class="codes-pro-link" v-if="!isPremium"> (<a href="<?php 
-    echo esc_url( codes_fs()->get_upgrade_url() );
+    echo esc_url( codes_get_pro_cta_url() );
     ?>" target="_blank">PRO</a>)</span></label>
 	<?php 
     ?>
@@ -75,7 +75,7 @@ function codes_location_box_html(  $post  ) {
     ?> <?php 
     esc_html_e( 'Post Types', 'custom-codes' );
     ?><span class="codes-pro-link" v-if="!isPremium"> (<a href="<?php 
-    echo esc_url( codes_fs()->get_upgrade_url() );
+    echo esc_url( codes_get_pro_cta_url() );
     ?>" target="_blank">PRO</a>)</span></label>
 	<?php 
     ?>
@@ -85,7 +85,7 @@ function codes_location_box_html(  $post  ) {
     ?> <?php 
     esc_html_e( 'Categories / Terms', 'custom-codes' );
     ?><span class="codes-pro-link" v-if="!isPremium"> (<a href="<?php 
-    echo esc_url( codes_fs()->get_upgrade_url() );
+    echo esc_url( codes_get_pro_cta_url() );
     ?>" target="_blank">PRO</a>)</span></label>
 	<?php 
     ?>
@@ -95,7 +95,7 @@ function codes_location_box_html(  $post  ) {
     ?> <?php 
     esc_html_e( 'Archives / Taxonomies', 'custom-codes' );
     ?><span class="codes-pro-link" v-if="!isPremium"> (<a href="<?php 
-    echo esc_url( codes_fs()->get_upgrade_url() );
+    echo esc_url( codes_get_pro_cta_url() );
     ?>" target="_blank">PRO</a>)</span></label>
 	<?php 
     ?>
@@ -105,7 +105,7 @@ function codes_location_box_html(  $post  ) {
     ?> <?php 
     esc_html_e( 'Templates', 'custom-codes' );
     ?><span class="codes-pro-link" v-if="!isPremium"> (<a href="<?php 
-    echo esc_url( codes_fs()->get_upgrade_url() );
+    echo esc_url( codes_get_pro_cta_url() );
     ?>" target="_blank">PRO</a>)</span></label>
 	<?php 
     ?>
@@ -136,7 +136,7 @@ function codes_location_box_html(  $post  ) {
     ?>
 			</select>
 			<p class="description" style="margin-bottom: 20px;"><?php 
-    esc_html_e( 'If none of them selected, codes will be applied all roles.', 'custom-codes' );
+    esc_html_e( 'If none of them are selected, codes will be applied to all roles.', 'custom-codes' );
     ?></p>
 		</div>
 

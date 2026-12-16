@@ -16,8 +16,8 @@ $codes_posts = get_posts( array(
     'post_status'    => 'publish',
 ) );
 // Safe Mode. Do not release codes.
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only safe mode query flag.
 if ( isset( $_GET['codes_safemode'] ) ) {
-    // phpcs:ignore
     return;
 }
 /**
@@ -161,8 +161,8 @@ function codes_release() {
                         ) {
                             if ( codes_location_conditions( $post_ID, $location ) ) {
                                 if ( 'body-opening' === $editor_location ) {
+                                    // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- Intentional body-opening script tag output (WP 4.9.8+ compat).
                                     echo '<script type="text/javascript" src="' . esc_url( "{$editor_url}?ver={$save_count}" ) . '" id="' . esc_attr( "codes-{$editor_name}" ) . '"></script>';
-                                    // phpcs:ignore
                                 } else {
                                     wp_enqueue_script(
                                         "codes-{$editor_name}",
@@ -219,8 +219,8 @@ function codes_release() {
                             $editor_location
                         ) {
                             if ( codes_location_conditions( $post_ID, $location ) ) {
+                                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Intentional raw user HTML code output.
                                 echo $wp_filesystem->get_contents( $file_directory );
-                                // phpcs:ignore
                             }
                         }, 99999 );
                     }
@@ -237,8 +237,8 @@ add_action( 'init', 'codes_release', 99 );
 foreach ( $codes_posts as $code_post ) {
     $code_post_id = $code_post->ID;
     $language = get_post_meta( $code_post_id, '_codes_language', true );
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only saving query flag.
     if ( 'php' !== $language || isset( $_GET['custom-codes-saving'] ) ) {
-        // phpcs:ignore
         continue;
     }
     $language_key = array_search( $language, array_column( $codes_langs, 'id' ), true );

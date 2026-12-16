@@ -1,15 +1,15 @@
 === CodeKit - Custom Codes Editor  ===
 Contributors: bilaltas, atakanoz
-Tags: custom css, custom scss, custom functions, ai, codekit
+Tags: code snippets, custom css, custom js, header footer, php snippets
 Requires at least: 4.9.8
 Donate link: https://www.codekitwp.com/
 Requires PHP: 7.0
-Tested up to: 7.0
-Stable tag: trunk
-License: MIT
-License URI: https://opensource.org/license/MIT
+Tested up to: 7.2
+Stable tag: 2.6.0
+License: GPL-2.0+
+License URI: https://www.gnu.org/licenses/gpl-2.0.txt
 
-Your custom SASS, CSS, JS, PHP and HTML customizations in same directory.
+File-based custom CSS, SCSS, JavaScript, HTML & PHP code snippets editor with responsive breakpoints, Safe Mode, and AI assistant.
 
 == Description ==
 Add custom **SASS, CSS, JS, PHP and HTML** codes to your WordPress websites with the most advanced, yet simple custom code editor ever. **Now with AI superpowers!** Generate, fix, and optimize your code with Google Gemini or OpenAI. Changing the look of your website and adding new functions have never been easier.
@@ -88,20 +88,18 @@ CodeKit is intended for novice as well as professional users, and it allows you 
 * Shortcuts (such as Find Code and Comment Line)
 
 === Pro Version ===
-Do you want to expand your coding capabilities through a plugin on WordPress? Pro version of Custom Code is *now* available which perfectly satisfies any level of users and developers.
+Want to level up your WordPress workflow? CodeKit PRO includes a **7-day free trial (no credit card required)**, Annual and One-Time **Lifetime plans**, and a **7-day money-back guarantee**.
 
 == Pro Features
-* AI Code Generation, Fix & Optimization
-* Advanced Code Release Locations
-* Editor Code Folding
-* Custom Code Includes
-* Custom Code Groups/Categories
-* Editor Code Hints
-* More language support (LESS, Stylus, CoffeeScript, PUG, and more)
-* Priority Support
-* And, much more PRO features coming soon...
+* AI Code Generation, Fix & Optimization (Google Gemini & OpenAI)
+* Advanced Code Release Locations (Pages, Posts, Post Types, Terms, Taxonomies, Templates)
+* Editor Code Folding & Autocomplete Hints
+* Custom Code Includes (combine snippets or include CDN URLs)
+* Custom Code Groups / Categories
+* Extra Languages (LESS, Stylus, CoffeeScript, PUG)
+* Priority Email Support (support@codekitwp.com)
 
-Simply install CodeKit and click the *Upgrade >* button where you can learn more about the latest Pro features and grab your license!
+Simply install CodeKit and start your **7-day free trial** or view Annual & Lifetime plans under *Codes -> Upgrade*!
 
 
 == Installation ==
@@ -133,11 +131,13 @@ Just mouseover the cross sign and see the error message.
 CodeKit has a "Safe Mode" feature which you can enter the site without CodeKit customizations. You can simply add "codes_safemode" query string to any URL to disable them temporarily. So, you can fix the error online.
 
 = I am experiencing a different issue that is not covered here. How can I reach you? =
-We highly recommend you to create a ticket on the support forum where we are trying to solve problems as quickly as possible.
-For further inquiries and feedbacks, feel free to contact us at our WP.org support forum.
+Free plugin users can open a topic anytime on our WordPress.org support forum. CodeKit PRO customers and pre-sale inquiries receive priority email support at `support@codekitwp.com`.
 
-= How can I see all Pro features and grab my license?
-Simply install CodeKit and click the *Upgrade >* button where you can learn more about the latest Pro features and grab your license!
+= Can I try CodeKit PRO before buying? =
+Yes! You can activate a **7-day free trial (no credit card required)** directly inside WordPress under *Codes -> Upgrade*, or start from the AI/PRO upgrade prompts. Every purchase is also backed by a **7-day money-back guarantee**.
+
+= How can I see all Pro features and grab my license? =
+Visit [codekitwp.com/pricing](https://www.codekitwp.com/pricing/) for Annual and One-Time Lifetime plans, or click *Codes -> Upgrade* inside your WordPress admin.
 
 == Screenshots ==
 1. Codes list
@@ -149,6 +149,22 @@ Simply install CodeKit and click the *Upgrade >* button where you can learn more
 7. Plugin settings
 
 == Changelog ==
+= 2.6.0 (2026-12-15 22:13 EET) =
+* Added 7-day no-card Free Trial support for CodeKit PRO via Freemius
+* Scoped plugin notices strictly to CodeKit admin screens (removing global dashboard clutter)
+* Added safe PRO license enforcement in the admin editor & AI assistant while keeping published live frontend/admin/login code outputs uninterrupted
+* Fixed HTML Pro location output missing `wp_footer` hook
+* Fixed in-plugin pricing page layout so all three license tiers render cleanly without clipping
+* Updated PRO support link (`support@codekitwp.com`), settings copy, and WordPress.org documentation
+
+= 2.5.4 (2026-12-15 14:42 EET) =
+* Tested up to WordPress 7.2 and PHP 8.6
+* jQuery 4 / jQuery Migrate 3.6 compatibility: removed deprecated jQuery.parseJSON, event shorthands and document.ready usage
+* Added WordPress 7.2+ inline outline SVG icon for admin menu and admin bar (retaining the legacy filled icon on older WordPress versions)
+* Upgrade routine now runs on init to avoid early translation loading notices
+* Fixed duplicated code files when the post ID appears in the file path (multisite)
+* Plugin Check fixes: missing text domains and prefixed globals
+
 = 2.5.3 (2026-10-12 15:20 EET) =
 * Updated Freemius SDK to the latest version
 

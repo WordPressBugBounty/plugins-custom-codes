@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'bilaltas/custom-codes',
-        'pretty_version' => 'dev-master',
-        'version' => 'dev-master',
-        'reference' => '6cd914c9145cda32e65b62430f6fbc16f629c340',
+        'pretty_version' => 'v2.6.0',
+        'version' => '2.6.0.0',
+        'reference' => 'f48857ea5117ed191db49c533cd1f8307f0625c1',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'bilaltas/custom-codes' => array(
-            'pretty_version' => 'dev-master',
-            'version' => 'dev-master',
-            'reference' => '6cd914c9145cda32e65b62430f6fbc16f629c340',
+            'pretty_version' => 'v2.6.0',
+            'version' => '2.6.0.0',
+            'reference' => 'f48857ea5117ed191db49c533cd1f8307f0625c1',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -22,7 +22,7 @@
         'freemius/wordpress-sdk' => array(
             'pretty_version' => '2.13.5',
             'version' => '2.13.5.0',
-            'reference' => null,
+            'reference' => '0875c4ee3c941572f44d60cb2a687c54295db3d7',
             'type' => 'library',
             'install_path' => __DIR__ . '/../freemius/wordpress-sdk',
             'aliases' => array(),

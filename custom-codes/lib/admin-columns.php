@@ -235,9 +235,13 @@ function codes_duplicate_as_draft() {
         }
     }
     // Find and copy the saved codes.
-    foreach ( glob( CODES_FOLDER_DIR . "{$post_ID}-*.*" ) as $file ) {
-        $new_file = str_replace( $post_ID, $new_post_id, $file );
-        copy( $file, $new_file );
+    global $wp_filesystem;
+    $code_files = glob( CODES_FOLDER_DIR . "{$post_ID}-*.*" );
+    foreach ( ( $code_files ? $code_files : array() ) as $file ) {
+        $new_file = dirname( $file ) . '/' . preg_replace( '/^' . $post_ID . '-/', $new_post_id . '-', basename( $file ) );
+        if ( $wp_filesystem ) {
+            $wp_filesystem->copy( $file, $new_file, true );
+        }
     }
     // Redirect to the edit post screen for the new draft.
     wp_safe_redirect( add_query_arg( array(

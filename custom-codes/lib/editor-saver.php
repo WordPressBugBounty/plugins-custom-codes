@@ -199,8 +199,8 @@ function codes_save_data(  $post_ID = false, $post = false  ) {
         $editor_name = "{$post_ID}-{$editor_id}";
         $editor_file_name = "{$editor_name}.{$language_extension}";
         $file_directory = CODES_FOLDER_DIR . $editor_file_name;
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified in codes_save_data(); raw user code unslashed via stripslashes() on next line.
         $editor_content = ( isset( $_POST["editor-{$editor_id}"] ) ? $_POST["editor-{$editor_id}"] : null );
-        // phpcs:ignore
         $editor_value = codes_normalize_line_endings( stripslashes( $editor_content ?? '' ) );
         if ( isset( $editor_content ) && !empty( $editor_content ) ) {
             // Pure editor save (JS, HTML, PHP, and all other langs).

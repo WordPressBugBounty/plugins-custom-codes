@@ -20,6 +20,28 @@ function codes_editor_area() {
     wp_enqueue_style( 'codes_styles' );
     // Registered language.
     $current_language = get_post_meta( $post->ID, '_codes_language', true );
+    if ( codes_is_expired_pro() ) {
+        ?>
+		<div class="codes-expired-pro-notice">
+			<strong><?php 
+        esc_html_e( 'CodeKit PRO license is inactive or expired.', 'custom-codes' );
+        ?></strong>
+			<?php 
+        esc_html_e( 'Your existing published codes keep running safely. Activate or renew your license to edit PRO features and use AI Assistant.', 'custom-codes' );
+        ?>
+			<a href="<?php 
+        echo esc_url( codes_fs()->get_upgrade_url() );
+        ?>" class="button button-small button-primary"><?php 
+        esc_html_e( 'Renew / Upgrade', 'custom-codes' );
+        ?></a>
+			<a href="<?php 
+        echo esc_url( codes_fs()->get_account_url() );
+        ?>" class="button button-small"><?php 
+        esc_html_e( 'Account / Activate', 'custom-codes' );
+        ?></a>
+		</div>
+	<?php 
+    }
     ?>
 
 	<div id="codes_editor_area" :class="{ loaded: initialized, fullscreen: fullscreen, loading: loading }" style="opacity: 0;">
@@ -413,14 +435,41 @@ function codes_editor_area() {
 					</div>
 					<template v-else>
 						<div class="ai-premium-overlay" v-if="!isPremium">
-							<p><?php 
-    esc_html_e( 'AI features are available in the PRO version.', 'custom-codes' );
-    ?></p>
-							<a href="<?php 
-    echo esc_url( codes_fs()->get_upgrade_url() );
-    ?>" target="_blank" class="button button-primary ai-gradient-button"><?php 
-    esc_html_e( 'Upgrade to PRO', 'custom-codes' );
-    ?></a>
+							<?php 
+    if ( codes_is_expired_pro() ) {
+        ?>
+								<p><?php 
+        esc_html_e( 'An active CodeKit PRO license is required to use AI features.', 'custom-codes' );
+        ?></p>
+								<a href="<?php 
+        echo esc_url( codes_fs()->get_upgrade_url() );
+        ?>" target="_blank" class="button button-primary ai-gradient-button"><?php 
+        esc_html_e( 'Renew / Activate License', 'custom-codes' );
+        ?></a>
+								<a href="<?php 
+        echo esc_url( codes_fs()->get_account_url() );
+        ?>" class="codes-pro-secondary-link"><?php 
+        esc_html_e( 'Manage Account', 'custom-codes' );
+        ?></a>
+							<?php 
+    } else {
+        ?>
+								<p><?php 
+        esc_html_e( 'Try AI Code Generation, Fix & Optimization free for 7 days — no card required.', 'custom-codes' );
+        ?></p>
+								<a href="<?php 
+        echo esc_url( codes_get_pro_cta_url() );
+        ?>" target="_blank" class="button button-primary ai-gradient-button"><?php 
+        echo esc_html( codes_get_pro_cta_label() );
+        ?></a>
+								<a href="<?php 
+        echo esc_url( codes_fs()->get_upgrade_url() );
+        ?>" target="_blank" class="codes-pro-secondary-link"><?php 
+        esc_html_e( 'See Pricing & Lifetime Plans', 'custom-codes' );
+        ?></a>
+							<?php 
+    }
+    ?>
 						</div>
 						<div class="ai-input-group" :class="{ 'ai-blur': !isPremium }">
 							<textarea v-model="aiPrompt" id="ai-prompt" placeholder="<?php 

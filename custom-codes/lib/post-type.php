@@ -43,7 +43,7 @@ function codes_register_post_type() {
 		'hierarchical'        => false,
 		'rewrite'             => false,
 		'query_var'           => false,
-		'menu_icon'           => CODES_PLUGIN_URL . 'assets/image/icon-codes-light.svg',
+		'menu_icon'           => codes_has_wp_svg_icon() ? 'custom-codes/codes' : CODES_PLUGIN_URL . 'assets/image/icon-codes-light.svg',
 		'supports'            => array( 'title', 'page-attributes' ),
 	);
 
@@ -107,7 +107,7 @@ function codes_body_classes( $classes ) {
 		return $classes;
 	}
 
-	$classes .= codes_fs()->is_premium() ? 'codes-pro' : 'codes-free';
+	$classes .= codes_can_use_pro() ? ' codes-pro' : ' codes-free';
 	return $classes;
 }
 add_filter( 'admin_body_class', 'codes_body_classes' );

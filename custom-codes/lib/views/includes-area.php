@@ -17,7 +17,7 @@ function codes_create_includes_box() {
     if ( empty( $current_language ) ) {
         return;
     }
-    $pro_link = ( !codes_fs()->is_premium() ? '<a href="' . esc_url( codes_fs()->get_upgrade_url() ) . '" target="_blank"><b>' . __( 'PRO Feature', 'custom-codes' ) . '</b></a>' : '' );
+    $pro_link = ( !codes_can_use_pro() ? '<a href="' . esc_url( codes_get_pro_cta_url() ) . '" target="_blank"><b>' . esc_html( codes_get_pro_cta_label() ) . '</b></a>' : '' );
     add_meta_box(
         'codes_includes_box',
         // Unique ID.
@@ -102,16 +102,18 @@ function codes_includes_box_html(  $post  ) {
 	<?php 
     ?>
 				<a href="<?php 
-    echo esc_url( codes_fs()->get_upgrade_url() );
-    ?>" target="_blank" class="button tooltip-not-contained dark-tooltip" :data-tooltip="!isPremium ? 'Click here to upgrade' : null"> <?php 
+    echo esc_url( codes_get_pro_cta_url() );
+    ?>" target="_blank" class="button tooltip-not-contained dark-tooltip" :data-tooltip="!isPremium ? '<?php 
+    echo esc_attr( codes_get_pro_cta_label() );
+    ?>' : null"> <?php 
     esc_html_e( '+ Include a File or URL', 'custom-codes' );
     ?></a>
 			<?php 
     ?>
 			<span class="codes-pro-link" v-if="!isPremium"><a href="<?php 
-    echo esc_url( codes_fs()->get_upgrade_url() );
+    echo esc_url( codes_get_pro_cta_url() );
     ?>" target="_blank"><b><?php 
-    esc_html_e( 'Upgrade Now', 'custom-codes' );
+    echo esc_html( codes_get_pro_cta_label() );
     ?></b></a></span>
 		</p>
 

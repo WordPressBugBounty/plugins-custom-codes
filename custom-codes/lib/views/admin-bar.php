@@ -24,16 +24,28 @@ function codes_wp_adminbar( $wp_admin_bar ) {
 	}
 
 	// Create the menu.
-	$wp_admin_bar->add_node(
-		array(
+	if ( codes_has_wp_svg_icon() ) {
+		$node_args = array(
+			'id'    => 'codes',
+			'icon'  => 'custom-codes/codes',
+			'title' => '<span class="ab-label">' . esc_html__( 'Codes', 'custom-codes' ) . '</span>',
+			'href'  => admin_url( 'edit.php?post_type=custom-code' ),
+			'meta'  => array(
+				'menu_title' => __( 'Codes', 'custom-codes' ),
+			),
+		);
+	} else {
+		$node_args = array(
 			'id'    => 'codes',
 			'title' => '
-				<span class="ab-icon custom-codes"><img src="' . CODES_PLUGIN_URL . 'assets/image/icon-codes-light.svg"></span><span class="ab-label">' . __( 'Codes', 'custom-codes' ) . '</span>
-				<style> #wp-admin-bar-codes .ab-icon.custom-codes{ opacity: 0.6; } #wp-admin-bar-codes:hover .ab-icon.custom-codes{ opacity: 1; } </style>
+				<span class="ab-icon custom-codes" aria-hidden="true"><img src="' . esc_url( CODES_PLUGIN_URL . 'assets/image/icon-codes-light.svg' ) . '" width="20" height="20" alt=""></span><span class="ab-label">' . esc_html__( 'Codes', 'custom-codes' ) . '</span>
+				<style> #wpadminbar #wp-admin-bar-codes .ab-icon.custom-codes{ opacity: 0.6; } #wpadminbar #wp-admin-bar-codes:hover .ab-icon.custom-codes{ opacity: 1; } #wpadminbar #wp-admin-bar-codes .ab-icon.custom-codes img{ display: block; width: 20px; height: 20px; max-width: none; margin: 0; padding: 0; } </style>
 			',
 			'href'  => admin_url( 'edit.php?post_type=custom-code' ),
-		)
-	);
+		);
+	}
+
+	$wp_admin_bar->add_node( $node_args );
 
 	foreach ( $codes_posts as $key => $code_post ) {
 

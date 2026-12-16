@@ -60,12 +60,26 @@ function codes_settings_page() {
 				</div>
 
 				<div class="navigation">
-					<a href="https://wordpress.org/support/plugin/custom-codes/" target="_blank"><?php 
-    echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-support.svg' ), codes_svg_args() );
-    ?> <?php 
-    echo ( codes_fs()->is_premium() ? esc_html__( 'Premium Support', 'custom-codes' ) : esc_html__( 'Support', 'custom-codes' ) );
-    ?></a>
-					<a href="https://wordpress.org/support/plugin/custom-codes/" target="_blank"><?php 
+					<?php 
+    if ( codes_can_use_pro() ) {
+        ?>
+						<a href="mailto:support@codekitwp.com?subject=CodeKit%20PRO%20Support"><?php 
+        echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-support.svg' ), codes_svg_args() );
+        ?> <?php 
+        esc_html_e( 'Priority Support', 'custom-codes' );
+        ?></a>
+					<?php 
+    } else {
+        ?>
+						<a href="https://wordpress.org/support/plugin/custom-codes/" target="_blank" rel="noopener noreferrer"><?php 
+        echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-support.svg' ), codes_svg_args() );
+        ?> <?php 
+        esc_html_e( 'Support', 'custom-codes' );
+        ?></a>
+					<?php 
+    }
+    ?>
+					<a href="https://wordpress.org/support/plugin/custom-codes/reviews/#new-post" target="_blank" rel="noopener noreferrer"><?php 
     echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-check.svg' ), codes_svg_args() );
     ?> <?php 
     esc_html_e( 'Feedback', 'custom-codes' );
@@ -105,8 +119,8 @@ function codes_settings_page() {
     ?>
 
 		<?php 
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- WordPress Settings API redirect flag.
     if ( isset( $_GET['settings-updated'] ) && sanitize_key( $_GET['settings-updated'] ) ) {
-        //phpcs:ignore
         ?>
 		<div id="setting-error-settings_updated" class="notice notice-success settings-error is-dismissible">
 			<p><strong><?php 
@@ -240,7 +254,7 @@ function codes_settings_page() {
 								<label><input type="radio" name="_codes_emmet" value="0" <?php 
     echo ( !get_option( '_codes_emmet' ) ? 'checked' : '' );
     ?>> <?php 
-    esc_html_e( 'Deactive', 'custom-codes' );
+    esc_html_e( 'Deactivate', 'custom-codes' );
     ?></label>
 							</fieldset>
 
@@ -573,7 +587,7 @@ function codes_settings_page() {
 				</div>
 
 				<?php 
-    $is_premium = codes_fs()->is_premium();
+    $is_premium = codes_can_use_pro();
     $disabled = ( $is_premium ? '' : 'disabled' );
     $google_models = get_option( '_codes_google_models', array(
         'selected' => 'gemini-2.5-flash',
@@ -616,8 +630,12 @@ function codes_settings_page() {
     ?>
 								<p class="description"><small>
 									<?php 
-    /* translators: 1: Link open 2: Link close */
-    printf( esc_html__( 'Has free tiers, see %1$srate limits%2$s', 'custom-codes' ), '<a href="https://ai.google.dev/gemini-api/docs/rate-limits" target="_blank">', '</a>' );
+    printf( 
+        /* translators: 1: Link open 2: Link close */
+        esc_html__( 'Has free tiers, see %1$srate limits%2$s', 'custom-codes' ),
+        '<a href="https://ai.google.dev/gemini-api/docs/rate-limits" target="_blank">',
+        '</a>'
+     );
     ?>
 								</small></p>
 							</th>
@@ -630,8 +648,12 @@ function codes_settings_page() {
     ?>>
 									<p class="description">
 										<?php 
-    /* translators: 1: Link open 2: Link close */
-    printf( esc_html__( 'Enter your %1$sGoogle Gemini API Key%2$s.', 'custom-codes' ), '<a href="https://aistudio.google.com/api-keys" target="_blank">', '</a>' );
+    printf( 
+        /* translators: 1: Link open 2: Link close */
+        esc_html__( 'Enter your %1$sGoogle Gemini API Key%2$s.', 'custom-codes' ),
+        '<a href="https://aistudio.google.com/api-keys" target="_blank">',
+        '</a>'
+     );
     ?>
 									</p>
 									<br>
@@ -688,8 +710,12 @@ function codes_settings_page() {
     ?>>
 									<p class="description">
 										<?php 
-    /* translators: 1: Link open 2: Link close */
-    printf( esc_html__( 'Enter your %1$sOpenAI API Key%2$s.', 'custom-codes' ), '<a href="https://platform.openai.com/api-keys" target="_blank">', '</a>' );
+    printf( 
+        /* translators: 1: Link open 2: Link close */
+        esc_html__( 'Enter your %1$sOpenAI API Key%2$s.', 'custom-codes' ),
+        '<a href="https://platform.openai.com/api-keys" target="_blank">',
+        '</a>'
+     );
     ?>
 									</p>
 									<br>
@@ -734,12 +760,44 @@ function codes_settings_page() {
     if ( !$is_premium ) {
         ?>
 						<div class="ai-upsell">
-							<h3><?php 
-        esc_html_e( 'AI features are available in the PRO version.', 'custom-codes' );
-        ?></h3>
-							<button class="button button-primary go-to-pro-tab"><?php 
-        esc_html_e( 'Upgrade to PRO', 'custom-codes' );
-        ?></button>
+							<?php 
+        if ( codes_is_expired_pro() ) {
+            ?>
+								<h3><?php 
+            esc_html_e( 'Your CodeKit PRO license is inactive or expired.', 'custom-codes' );
+            ?></h3>
+								<p><?php 
+            esc_html_e( 'Existing live codes keep running safely. Renew or activate your license to configure and use AI Assistant.', 'custom-codes' );
+            ?></p>
+								<a href="<?php 
+            echo esc_url( codes_fs()->get_upgrade_url() );
+            ?>" class="button button-primary ai-gradient-button"><?php 
+            esc_html_e( 'Renew / Activate License', 'custom-codes' );
+            ?></a>
+								<a href="<?php 
+            echo esc_url( codes_fs()->get_account_url() );
+            ?>" class="button" style="margin-left: 8px;"><?php 
+            esc_html_e( 'Account', 'custom-codes' );
+            ?></a>
+							<?php 
+        } else {
+            ?>
+								<h3><?php 
+            esc_html_e( 'Try AI Code Assistant free for 7 days — no credit card required.', 'custom-codes' );
+            ?></h3>
+								<a href="<?php 
+            echo esc_url( codes_get_pro_cta_url() );
+            ?>" class="button button-primary ai-gradient-button"><?php 
+            echo esc_html( codes_get_pro_cta_label() );
+            ?></a>
+								<a href="<?php 
+            echo esc_url( codes_fs()->get_upgrade_url() );
+            ?>" class="button" style="margin-left: 8px;"><?php 
+            esc_html_e( 'View Plans', 'custom-codes' );
+            ?></a>
+							<?php 
+        }
+        ?>
 						</div>
 					<?php 
     }
@@ -822,37 +880,70 @@ function codes_settings_page() {
 					</li>
 					<li>
 						<b><?php 
-    esc_html_e( 'Priority Support', 'custom-codes' );
+    esc_html_e( 'Priority Email Support', 'custom-codes' );
     ?></b><br>
 						<small><?php 
-    esc_html_e( 'Get priority support for your questions and issues.', 'custom-codes' );
+    esc_html_e( 'Direct email support at support@codekitwp.com (replies within 1 business day).', 'custom-codes' );
     ?></small>
 					</li>
 					<li>
 						<b><?php 
-    esc_html_e( 'And, much more PRO features coming soon...', 'custom-codes' );
-    ?></b>
+    esc_html_e( 'Flexible Annual & Lifetime Plans', 'custom-codes' );
+    ?></b><br>
+						<small><?php 
+    esc_html_e( 'Includes a 7-day no-card free trial and a 7-day money-back guarantee.', 'custom-codes' );
+    ?></small>
 					</li>
 				</ul>
 
 				<p>
 				<?php 
-    if ( codes_fs()->is_premium() ) {
+    if ( codes_can_use_pro() ) {
         ?>
 					<b><?php 
         esc_html_e( 'Thank you for purchasing CodeKit PRO!', 'custom-codes' );
         ?></b><br><br>
-					<a href="https://wordpress.org/support/plugin/custom-codes/" target="_blank" class="button"><?php 
+					<a href="mailto:support@codekitwp.com?subject=CodeKit%20PRO%20Support" class="button button-primary"><?php 
+        esc_html_e( 'Email Priority Support', 'custom-codes' );
+        ?></a>
+					<a href="https://wordpress.org/support/plugin/custom-codes/reviews/#new-post" target="_blank" rel="noopener noreferrer" class="button" style="margin-left: 8px;"><?php 
         esc_html_e( 'Share Us Your Feedback', 'custom-codes' );
+        ?></a>
+				<?php 
+    } elseif ( codes_is_expired_pro() ) {
+        ?>
+					<b><?php 
+        esc_html_e( 'Your CodeKit PRO license is currently inactive or expired.', 'custom-codes' );
+        ?></b><br>
+					<small><?php 
+        esc_html_e( 'Your published codes keep running safely on your site. Renew or activate your license to edit PRO features, includes, and AI Assistant.', 'custom-codes' );
+        ?></small><br><br>
+					<a href="<?php 
+        echo esc_url( codes_fs()->get_upgrade_url() );
+        ?>" class="button button-primary button-hero"><?php 
+        esc_html_e( 'Renew / Upgrade License', 'custom-codes' );
+        ?></a>
+					<a href="<?php 
+        echo esc_url( codes_fs()->get_account_url() );
+        ?>" class="button button-hero" style="margin-left: 8px;"><?php 
+        esc_html_e( 'Account / Activate', 'custom-codes' );
         ?></a>
 				<?php 
     } else {
         ?>
 					<a href="<?php 
-        echo esc_url( codes_fs()->get_upgrade_url() );
+        echo esc_url( codes_get_pro_cta_url() );
         ?>" class="button button-primary button-hero"><?php 
-        esc_html_e( 'Upgrade Now', 'custom-codes' );
+        echo esc_html( codes_get_pro_cta_label() );
         ?></a>
+					<a href="<?php 
+        echo esc_url( codes_fs()->get_upgrade_url() );
+        ?>" class="button button-hero" style="margin-left: 8px;"><?php 
+        esc_html_e( 'View Annual & Lifetime Plans', 'custom-codes' );
+        ?></a>
+					<span style="display: block; margin-top: 10px; color: #646970; font-size: 13px;"><?php 
+        esc_html_e( '7-day free trial (no card required) • Backed by a 7-day money-back guarantee.', 'custom-codes' );
+        ?></span>
 				<?php 
     }
     ?>
@@ -873,7 +964,7 @@ function codes_settings_page() {
 	</div> <!-- end .wrap -->
 
 	<script>
-		jQuery(document).ready(function($) {
+		jQuery(function($) {
 
 
 			function openTab(tabName) {
@@ -903,7 +994,7 @@ function codes_settings_page() {
 
 
 			// TABS
-			$('.settings-tabs > a').click(function(e) {
+			$('.settings-tabs > a').on('click', function(e) {
 
 				openTab($(this).attr('href'));
 				e.preventDefault();
@@ -911,14 +1002,14 @@ function codes_settings_page() {
 			});
 
 			// Go to PRO Tab
-			$('.go-to-pro-tab').click(function(e) {
+			$('.go-to-pro-tab').on('click', function(e) {
 				e.preventDefault();
 				openTab('#pro');
 			});
 
 
 			// RESET QUERIES
-			$('.reset-queries').click(function(e) {
+			$('.reset-queries').on('click', function(e) {
 
 				var direction = $(this).hasClass("mobile-first") ? "mobile-first" : "desktop-first";
 
@@ -958,7 +1049,7 @@ function codes_settings_page() {
 			toggleAiSettings();
 
 			// Toggle on Change
-			$('input[name="_codes_ai_provider"]').change(function() {
+			$('input[name="_codes_ai_provider"]').on('change', function() {
 				toggleAiSettings();
 			});
 

@@ -1376,6 +1376,28 @@ msgstr "Önerilerinizi Bizimle Paylaşın"
 msgid "Save Changes"
 msgstr "Değişiklikleri Kaydet"
 
+#. translators: 1: Name of most recent post author, 2: Post edited date, 3: Post edited time.
+#: lib/helper-functions.php:65
+#, php-format
+msgid "Last edited by %1$s on %2$s at %3$s"
+msgstr "Son düzenleme: %1$s, %2$s %3$s"
+
+#: lib/helper-functions.php:65
+#: lib/helper-functions.php:69
+msgid "F j, Y"
+msgstr "j F Y"
+
+#: lib/helper-functions.php:65
+#: lib/helper-functions.php:69
+msgid "g:i a"
+msgstr "H:i"
+
+#. translators: 1: Post edited date, 2: Post edited time.
+#: lib/helper-functions.php:69
+#, php-format
+msgid "Last edited on %1$s at %2$s"
+msgstr "Son düzenleme: %1$s %2$s"
+
 #~ msgid "Sticky header on scroll"
 #~ msgstr "Kaydırma sırasında sabit kalan başlık"
 

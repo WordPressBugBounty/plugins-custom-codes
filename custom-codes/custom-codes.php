@@ -13,14 +13,14 @@
  * Author: Bilal Tas
  * Author URI: https://www.bilaltas.net
  * License: GPL-2.0+
- * License URI: http://www.gnu.org/licenses/gpl-2.0.txt
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain: custom-codes
  * Domain Path: /languages
- * Version: 2.5.3
+ * Version: 2.6.0
  *
  */
 defined( 'ABSPATH' ) || die( 'No script kiddies please!' );
-define( 'CODES_VERSION', '2.5.3' );
+define( 'CODES_VERSION', '2.6.0' );
 define( 'CODES_DEBUG', false );
 // Paths.
 define( 'CODES_FILE', __FILE__ );
@@ -54,6 +54,10 @@ if ( function_exists( 'codes_fs' ) ) {
                     'has_addons'       => false,
                     'has_paid_plans'   => true,
                     'has_affiliation'  => 'selected',
+                    'trial'            => array(
+                        'days'               => 7,
+                        'is_require_payment' => false,
+                    ),
                     'menu'             => array(
                         'slug'        => 'edit.php?post_type=custom-code',
                         'first-path'  => 'edit.php?post_type=custom-code',
@@ -111,6 +115,7 @@ if ( function_exists( 'codes_fs' ) ) {
         // Plugin.
         require_once CODES_PLUGIN_DIR . '/lib/activation.php';
         require_once CODES_PLUGIN_DIR . '/lib/upgrade.php';
+        require_once CODES_PLUGIN_DIR . '/lib/notices.php';
         // Settings.
         require_once CODES_PLUGIN_DIR . '/lib/post-type.php';
         require_once CODES_PLUGIN_DIR . '/lib/admin-columns.php';
