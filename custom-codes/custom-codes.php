@@ -16,11 +16,11 @@
  * License URI: https://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain: custom-codes
  * Domain Path: /languages
- * Version: 2.6.0
+ * Version: 3.0.0
  *
  */
 defined( 'ABSPATH' ) || die( 'No script kiddies please!' );
-define( 'CODES_VERSION', '2.6.0' );
+define( 'CODES_VERSION', '3.0.0' );
 define( 'CODES_DEBUG', false );
 // Paths.
 define( 'CODES_FILE', __FILE__ );
@@ -98,6 +98,7 @@ if ( function_exists( 'codes_fs' ) ) {
     }
     // Permission check and fix.
     require_once CODES_PLUGIN_DIR . '/lib/helper-functions.php';
+    require_once CODES_PLUGIN_DIR . '/lib/php-safety.php';
     require_once CODES_PLUGIN_DIR . '/lib/permissions.php';
     // Final permissions.
     define( 'CODES_FOLDER_EXISTS', file_exists( CODES_FOLDER_DIR ) );
@@ -105,6 +106,7 @@ if ( function_exists( 'codes_fs' ) ) {
     define( 'CODES_FOLDER_WRITABLE', codes_is_writable( CODES_FOLDER_DIR ) );
     define( 'CODES_FOLDER_EXECUTABLE', codes_is_executable( CODES_FOLDER_DIR ) );
     // Global variables.
+    global $codes_posts, $codes_langs, $codes_lang_groups;
     $codes_posts = array();
     $codes_langs_json = $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/data/langs.json' );
     $codes_lang_groups_json = $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/data/langGroups.json' );
@@ -116,6 +118,7 @@ if ( function_exists( 'codes_fs' ) ) {
         require_once CODES_PLUGIN_DIR . '/lib/activation.php';
         require_once CODES_PLUGIN_DIR . '/lib/upgrade.php';
         require_once CODES_PLUGIN_DIR . '/lib/notices.php';
+        require_once CODES_PLUGIN_DIR . '/lib/library.php';
         // Settings.
         require_once CODES_PLUGIN_DIR . '/lib/post-type.php';
         require_once CODES_PLUGIN_DIR . '/lib/admin-columns.php';
@@ -128,9 +131,10 @@ if ( function_exists( 'codes_fs' ) ) {
         require_once CODES_PLUGIN_DIR . '/lib/views/locations-area.php';
         require_once CODES_PLUGIN_DIR . '/lib/views/settings-area.php';
         require_once CODES_PLUGIN_DIR . '/lib/views/includes-area.php';
+        require_once CODES_PLUGIN_DIR . '/lib/views/conditions-area.php';
+        require_once CODES_PLUGIN_DIR . '/lib/views/revisions-area.php';
         require_once CODES_PLUGIN_DIR . '/lib/views/description-area.php';
     }
-    // Both frontend and backend.
     require_once CODES_PLUGIN_DIR . '/lib/release-codes.php';
     require_once CODES_PLUGIN_DIR . '/lib/views/admin-bar.php';
     require_once CODES_PLUGIN_DIR . '/lib/uninstallation.php';

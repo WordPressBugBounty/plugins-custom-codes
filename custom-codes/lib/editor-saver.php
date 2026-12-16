@@ -54,10 +54,19 @@ function codes_save_data(  $post_ID = false, $post = false  ) {
         ) );
     }
     // LANGUAGE AND LOCATION DATA.
-    // Save the language.
-    $available_languages = array_column( $codes_langs, 'id' );
-    if ( isset( $_POST['language'] ) && in_array( sanitize_key( $_POST['language'] ), $available_languages, true ) ) {
-        update_post_meta( $post_ID, '_codes_language', sanitize_key( $_POST['language'] ) );
+    // Save the language (enforce PRO license check for PRO-only languages).
+    $has_pro = codes_can_use_pro();
+    $available_languages = array();
+    if ( is_array( $codes_langs ) ) {
+        foreach ( $codes_langs as $lang_obj ) {
+            if ( !empty( $lang_obj->pro ) && !$has_pro ) {
+                continue;
+            }
+            $available_languages[] = $lang_obj->id;
+        }
+    }
+    if ( isset( $_POST['language'] ) && in_array( sanitize_key( wp_unslash( $_POST['language'] ) ), $available_languages, true ) ) {
+        update_post_meta( $post_ID, '_codes_language', sanitize_key( wp_unslash( $_POST['language'] ) ) );
     }
     // Save the breakpoint visibility.
     $use_breakpoints = ( isset( $_POST['useBreakpoints'] ) ? '1' : '0' );
@@ -151,6 +160,80 @@ function codes_save_data(  $post_ID = false, $post = false  ) {
         return;
     }
     $language_key = array_search( $language, array_column( $codes_langs, 'id' ), true );
+    if ( false === $language_key || !isset( $codes_langs[$language_key] ) ) {
+        return;
+    }
+    $language_editors = $codes_langs[$language_key]->editors;
+    $editors_map = array();
+    foreach ( $language_editors as $editor ) {
+        $editor_id = $editor->id;
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified in codes_save_data(); raw user code unslashed via stripslashes() on next line.
+        if ( isset( $_POST["editor-{$editor_id}"] ) ) {
+            // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Raw code content preserved cleanly.
+            $editors_map[$editor_id] = codes_normalize_line_endings( stripslashes( $_POST["editor-{$editor_id}"] ) );
+        }
+    }
+    // Start process timer.
+    codes_process_timer_start();
+    $write_result = codes_write_and_compile_editors(
+        $post_ID,
+        $language,
+        $editors_map,
+        ( isset( $includes_sent ) ? $includes_sent : array() )
+    );
+    $errors = $write_result['errors'];
+    $saved_editors = $write_result['saved_editors'];
+    // Increase the save count.
+    $save_count = intval( get_post_meta( $post_ID, '_codes_savecount', true ) ) + 1;
+    update_post_meta( $post_ID, '_codes_savecount', $save_count );
+    // Stop process timer.
+    $process_timer = codes_process_timer_finish();
+    // AJAX RESPONSE.
+    if ( isset( $_POST['codes_doing_ajax'] ) ) {
+        $response = array(
+            'success'        => ( count( $errors ) ? false : true ),
+            'savedEditors'   => $saved_editors,
+            'errors'         => $errors,
+            'saveCount'      => $save_count,
+            'processTime'    => $process_timer,
+            'lastEditedText' => codes_last_edited_text( $post ),
+        );
+        codes_respond( $response );
+    }
+}
+
+add_action(
+    'save_post_custom-code',
+    'codes_save_data',
+    10,
+    2
+);
+/**
+ * Write raw editor files, bundles, and compile outputs for a custom code post.
+ *
+ * @since   3.0.0
+ * @param   int    $post_ID       Custom code post ID.
+ * @param   string $language      Language identifier (e.g. css, scss, js, html, php).
+ * @param   array  $editors_map   Map of editor_id (or editor-{id}) => raw code string (empty string removes existing file).
+ * @param   array  $includes_sent Optional Pro includes list.
+ * @return  array{errors:array,saved_editors:array}
+ */
+function codes_write_and_compile_editors(
+    $post_ID,
+    $language,
+    $editors_map,
+    $includes_sent = array()
+) {
+    global $codes_langs, $codes_lang_groups, $wp_filesystem;
+    $errors = array();
+    $saved_editors = array();
+    $language_key = array_search( $language, array_column( $codes_langs, 'id' ), true );
+    if ( false === $language_key || !isset( $codes_langs[$language_key] ) ) {
+        return array(
+            'errors'        => $errors,
+            'saved_editors' => $saved_editors,
+        );
+    }
     $language_data = $codes_langs[$language_key];
     $language_extension = $language_data->id;
     $language_editors = $language_data->editors;
@@ -158,11 +241,7 @@ function codes_save_data(  $post_ID = false, $post = false  ) {
     $language_group = $language_data->group;
     $language_group_key = array_search( $language_group, array_column( $codes_lang_groups, 'id' ), true );
     $language_group_data = $codes_lang_groups[$language_group_key];
-    // Start process timer.
-    codes_process_timer_start();
-    // Errors and saved editors lists.
-    $errors = array();
-    $saved_editors = array();
+    $includes_sent = ( is_array( $includes_sent ) ? $includes_sent : array() );
     // Responsive Variables (CSS, SCSS, LESS, STYLUS).
     if ( true === $language_compileable && 'style' === $language_group ) {
         $compileable = '';
@@ -199,11 +278,34 @@ function codes_save_data(  $post_ID = false, $post = false  ) {
         $editor_name = "{$post_ID}-{$editor_id}";
         $editor_file_name = "{$editor_name}.{$language_extension}";
         $file_directory = CODES_FOLDER_DIR . $editor_file_name;
-        // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified in codes_save_data(); raw user code unslashed via stripslashes() on next line.
-        $editor_content = ( isset( $_POST["editor-{$editor_id}"] ) ? $_POST["editor-{$editor_id}"] : null );
-        $editor_value = codes_normalize_line_endings( stripslashes( $editor_content ?? '' ) );
-        if ( isset( $editor_content ) && !empty( $editor_content ) ) {
-            // Pure editor save (JS, HTML, PHP, and all other langs).
+        $editor_content = null;
+        if ( array_key_exists( $editor_id, $editors_map ) ) {
+            $editor_content = $editors_map[$editor_id];
+        } elseif ( array_key_exists( "editor-{$editor_id}", $editors_map ) ) {
+            $editor_content = $editors_map["editor-{$editor_id}"];
+        }
+        $editor_value = ( null !== $editor_content ? codes_normalize_line_endings( (string) $editor_content ) : '' );
+        if ( null !== $editor_content && '' !== $editor_content ) {
+            // Pure editor save.
+            // PHP pre-save syntax validation (protects live site before overwriting file).
+            if ( 'php' === $language ) {
+                $php_check = codes_validate_php_syntax( $editor_value );
+                if ( !$php_check['valid'] ) {
+                    $errors[$editor_file_name] = sprintf( 
+                        /* translators: 1: Line number 2: Syntax error message */
+                        __( 'PHP syntax error on line %1$d: %2$s (Previous file kept safe.)', 'custom-codes' ),
+                        (int) $php_check['line'],
+                        $php_check['message']
+                     );
+                    codes_record_php_error(
+                        $post_ID,
+                        $php_check['message'],
+                        (int) $php_check['line'],
+                        false
+                    );
+                    continue;
+                }
+            }
             // Try fixing permission.
             if ( file_exists( $file_directory ) && !codes_is_writable( $file_directory ) ) {
                 $wp_filesystem->chmod( $file_directory, 0644 );
@@ -215,7 +317,7 @@ function codes_save_data(  $post_ID = false, $post = false  ) {
             } else {
                 $saved_editors[] = "editor-{$editor_id}";
             }
-        } elseif ( isset( $editor_content ) && empty( $editor_content ) && file_exists( $file_directory ) ) {
+        } elseif ( null !== $editor_content && '' === $editor_content && file_exists( $file_directory ) ) {
             // Empty content editor removal.
             // Delete the file.
             $deleted = wp_delete_file( $file_directory );
@@ -281,7 +383,7 @@ function codes_save_data(  $post_ID = false, $post = false  ) {
                 $editor_value_import = codes_import_string( $editor_file_name, $language_extension, $editor_value );
                 // Add the comments.
                 $compileable .= $editor_comments;
-                if ( '' === $editor_breakpoint_media ) {
+                if ( '' === trim( (string) $editor_breakpoint_media ) ) {
                     // No media query.
                     $compileable .= "{$editor_value_import}\n\n";
                 } else {
@@ -339,27 +441,11 @@ function codes_save_data(  $post_ID = false, $post = false  ) {
             }
         }
     }
-    // Increase the save count.
-    $save_count = get_post_meta( $post_ID, '_codes_savecount', true ) + 1;
-    update_post_meta( $post_ID, '_codes_savecount', $save_count );
-    // Stop process timer.
-    $process_timer = codes_process_timer_finish();
-    // AJAX RESPONSE.
-    if ( isset( $_POST['codes_doing_ajax'] ) ) {
-        codes_respond( array(
-            'success'        => ( count( $errors ) ? false : true ),
-            'savedEditors'   => $saved_editors,
-            'errors'         => $errors,
-            'saveCount'      => $save_count,
-            'processTime'    => $process_timer,
-            'lastEditedText' => codes_last_edited_text( $post ),
-        ) );
+    if ( 'php' === $language && empty( $errors ) ) {
+        codes_clear_php_error( $post_ID );
     }
+    return array(
+        'errors'        => $errors,
+        'saved_editors' => $saved_editors,
+    );
 }
-
-add_action(
-    'save_post_custom-code',
-    'codes_save_data',
-    10,
-    2
-);

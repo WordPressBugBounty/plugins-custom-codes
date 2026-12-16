@@ -252,6 +252,9 @@ foreach ( $codes_posts as $code_post ) {
     $language_group_extension = $language_group_data->extension;
     $save_count = get_post_meta( $code_post_id, '_codes_savecount', true );
     $location = get_post_meta( $code_post_id, '_codes_location', true );
+    if ( in_array( $location, array('nowhere', 'shortcode', 'auto_insert'), true ) ) {
+        continue;
+    }
     // Loop each editor.
     foreach ( $language_editors as $editor ) {
         $editor_id = $editor->id;
@@ -260,30 +263,20 @@ foreach ( $codes_posts as $code_post ) {
         $editor_location = str_replace( $language_extension . '-', '', $editor_id );
         $file_directory = CODES_FOLDER_DIR . $editor_file_name;
         if ( file_exists( $file_directory ) && 'default' === $editor_location ) {
-            if ( 'frontend' === $location && !is_admin() || 'backend' === $location && is_admin() && empty( $restrict_roles ) || 'login' === $location && codes_is_login_page() || 'everywhere' === $location ) {
-                try {
-                    require $file_directory;
-                } catch ( Exception $e ) {
-                    if ( CODES_DEBUG ) {
-                        wp_die( 'CodeKit - Caught exception on code #' . esc_html( $editor_name ) . ': ' . esc_html( $e->getMessage() ) . "\n" );
-                    }
-                }
+            $codes_has_conditions = false;
+            if ( !$codes_has_conditions && ('frontend' === $location && !is_admin() || 'backend' === $location && is_admin() && empty( $restrict_roles ) || 'login' === $location && codes_is_login_page() || 'everywhere' === $location) ) {
+                codes_execute_php_file( $file_directory, $code_post_id, $editor_name );
             } else {
-                // Or, run it in an action.
-                add_action( 'wp', function () use(
+                // Run deferred in the context hook so conditional logic & roles evaluate cleanly across Frontend, Admin, Login & Everywhere.
+                $codes_php_hook = ( is_admin() ? 'admin_init' : (( codes_is_login_page() ? 'login_init' : 'wp' )) );
+                add_action( $codes_php_hook, function () use(
                     $file_directory,
                     $editor_name,
                     $code_post_id,
                     $location
                 ) {
                     if ( codes_location_conditions( $code_post_id, $location ) ) {
-                        try {
-                            require $file_directory;
-                        } catch ( Exception $e ) {
-                            if ( CODES_DEBUG ) {
-                                wp_die( 'CodeKit - Caught exception on code #' . esc_html( $editor_name ) . ': ' . esc_html( $e->getMessage() ) . "\n" );
-                            }
-                        }
+                        codes_execute_php_file( $file_directory, $code_post_id, $editor_name );
                     }
                 } );
             }

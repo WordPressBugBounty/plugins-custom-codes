@@ -73,7 +73,7 @@ function codes_register_data() {
     // AJAX Saver.
     register_setting( 'codes_settings', '_codes_ajax', array(
         'type'        => 'boolean',
-        'description' => __( 'AJAX Saver', 'custom-codes' ),
+        'description' => __( 'Instant Save', 'custom-codes' ),
         'single'      => true,
         'default'     => true,
     ) );
@@ -94,7 +94,7 @@ function codes_register_data() {
     // Emmet Feature.
     register_setting( 'codes_settings', '_codes_emmet', array(
         'type'        => 'boolean',
-        'description' => __( 'Emmet Feature', 'custom-codes' ),
+        'description' => __( 'Emmet Abbreviations', 'custom-codes' ),
         'single'      => true,
         'default'     => true,
     ) );

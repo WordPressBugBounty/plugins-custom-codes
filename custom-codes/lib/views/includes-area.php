@@ -17,11 +17,11 @@ function codes_create_includes_box() {
     if ( empty( $current_language ) ) {
         return;
     }
-    $pro_link = ( !codes_can_use_pro() ? '<a href="' . esc_url( codes_get_pro_cta_url() ) . '" target="_blank"><b>' . esc_html( codes_get_pro_cta_label() ) . '</b></a>' : '' );
+    $pro_badge = ( !codes_can_use_pro() ? ' <span class="codes-metabox-pro-tag">PRO</span>' : '' );
     add_meta_box(
         'codes_includes_box',
         // Unique ID.
-        __( 'Includes', 'custom-codes' ) . $pro_link,
+        __( 'Includes', 'custom-codes' ) . $pro_badge,
         // Box title.
         'codes_includes_box_html',
         // Content callback, must be of type callable.
@@ -40,88 +40,52 @@ function codes_includes_box_html(  $post  ) {
     // Registered Language.
     $current_language = get_post_meta( $post->ID, '_codes_language', true );
     ?>
-
-	<div id="codes_includes" :class="{ loaded: initialized }" style="opacity: 0;" v-if="(currentLang && currentLang.id == '<?php 
-    echo esc_js( $current_language );
-    ?>') || ('<?php 
-    echo esc_js( $current_language );
-    ?>' == '' && currentLang)">
-
-		<p><?php 
-    esc_html_e( 'You can simply include a file or URL to this code instead of writing snippets inside of the editor.', 'custom-codes' );
+		<div class="codes-locked-metabox">
+			<div class="codes-locked-metabox-body">
+				<strong><?php 
+    esc_html_e( 'Bundle shared helper snippets & CDN libraries cleanly', 'custom-codes' );
+    ?></strong>
+				<p><?php 
+    esc_html_e( 'Prepend or append reusable CSS, SCSS, JS, HTML, or PHP snippets and external CDN URLs automatically.', 'custom-codes' );
     ?></p>
-
-		<table class="wp-list-table widefat fixed striped table-view-list">
-			<thead>
-				<tr>
-					<th scope="col" class="column-primary" width="180">
-						<span><?php 
-    esc_html_e( 'Type', 'custom-codes' );
+				<div class="codes-locked-pills">
+					<span><?php 
+    esc_html_e( 'Snippet Dependencies', 'custom-codes' );
     ?></span>
-					</th>
-					<th scope="col" class="column-primary">
-						<span><?php 
-    esc_html_e( 'Code or URL', 'custom-codes' );
+					<span><?php 
+    esc_html_e( 'CDN / External URLs', 'custom-codes' );
     ?></span>
-					</th>
-					<th scope="col" class="column-postss">
-						<span><?php 
-    esc_html_e( 'Editor', 'custom-codes' );
+					<span><?php 
+    esc_html_e( 'Top or Bottom Placement', 'custom-codes' );
     ?></span>
-					</th>
-					<th scope="col" class="column-posts">
-						<span><?php 
-    esc_html_e( 'Placement', 'custom-codes' );
-    ?></span>
-					</th>
-					<th scope="col" class="column-posts num">
-						<span><?php 
-    esc_html_e( 'Order', 'custom-codes' );
-    ?></span>
-					</th>
-					<th scope="col" class="column-posts">
-						<span class="screen-reader-text"><?php 
-    esc_html_e( 'Delete', 'custom-codes' );
-    ?></span>
-					</th>
-			</thead>
-
-			<tbody>
-				<?php 
-    ?>
-				<tr v-if="! includes.length">
-					<td colspan="6"><?php 
-    esc_html_e( 'No file or URL has been included yet.', 'custom-codes' );
-    ?></td>
-				</tr>
-			</tbody>
-
-		</table>
-
-		<p>
-	<?php 
-    ?>
+				</div>
+			</div>
+			<div class="codes-locked-metabox-actions">
 				<a href="<?php 
     echo esc_url( codes_get_pro_cta_url() );
-    ?>" target="_blank" class="button tooltip-not-contained dark-tooltip" :data-tooltip="!isPremium ? '<?php 
-    echo esc_attr( codes_get_pro_cta_label() );
-    ?>' : null"> <?php 
-    esc_html_e( '+ Include a File or URL', 'custom-codes' );
-    ?></a>
-			<?php 
-    ?>
-			<span class="codes-pro-link" v-if="!isPremium"><a href="<?php 
-    echo esc_url( codes_get_pro_cta_url() );
-    ?>" target="_blank"><b><?php 
+    ?>" target="_blank" class="button"><?php 
     echo esc_html( codes_get_pro_cta_label() );
-    ?></b></a></span>
-		</p>
-
-	</div>
-
-	<div v-else>
-		...
-	</div>
-
-	<?php 
+    ?></a>
+				<?php 
+    if ( codes_is_expired_pro() ) {
+        ?>
+					<a href="<?php 
+        echo esc_url( codes_fs()->get_account_url() );
+        ?>" class="button"><?php 
+        esc_html_e( 'Account / Activate', 'custom-codes' );
+        ?></a>
+				<?php 
+    } else {
+        ?>
+					<a href="<?php 
+        echo esc_url( codes_fs()->get_upgrade_url() );
+        ?>" target="_blank" class="button"><?php 
+        esc_html_e( 'See Lifetime Plans', 'custom-codes' );
+        ?></a>
+				<?php 
+    }
+    ?>
+			</div>
+		</div>
+		<?php 
 }

@@ -63,6 +63,100 @@ function codes_get_pro_cta_label() {
 }
 
 /**
+ * Register temporary hidden CPT submenu when Freemius redirects to `?post_type=custom-code&page=custom-codes`.
+ *
+ * Freemius SDK's pricing app rewrites `page=custom-codes-account` to `page=custom-codes` when trial
+ * starts prior to site opt-in. Registering this hook only on that request lets `user_can_access_admin_page()`
+ * pass so Freemius's `admin_init` sync action runs before redirecting safely.
+ */
+function codes_register_freemius_sync_fallback_page() {
+    if ( !is_admin() || !current_user_can( 'manage_options' ) ) {
+        return;
+    }
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only query parameter guard for Freemius CPT sync redirect.
+    $post_type = ( isset( $_GET['post_type'] ) ? sanitize_key( wp_unslash( $_GET['post_type'] ) ) : '' );
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only query parameter guard for Freemius CPT sync redirect.
+    $page = ( isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '' );
+    if ( 'custom-code' === $post_type && 'custom-codes' === $page ) {
+        add_submenu_page(
+            'edit.php?post_type=custom-code',
+            __( 'CodeKit', 'custom-codes' ),
+            __( 'CodeKit', 'custom-codes' ),
+            'manage_options',
+            'custom-codes',
+            '__return_null'
+        );
+    }
+}
+
+add_action( 'admin_menu', 'codes_register_freemius_sync_fallback_page', 999 );
+/**
+ * Redirect Freemius CPT post-trial sync URL (`?post_type=custom-code&page=custom-codes`) cleanly.
+ */
+function codes_fix_freemius_cpt_sync_redirect() {
+    if ( !is_admin() || !current_user_can( 'manage_options' ) ) {
+        return;
+    }
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only query parameter guard after Freemius admin_init action.
+    $post_type = ( isset( $_GET['post_type'] ) ? sanitize_key( wp_unslash( $_GET['post_type'] ) ) : '' );
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only query parameter guard after Freemius admin_init action.
+    $page = ( isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '' );
+    if ( 'custom-code' !== $post_type || 'custom-codes' !== $page ) {
+        return;
+    }
+    $target = ( function_exists( 'codes_fs' ) && codes_fs()->is_registered() ? codes_fs()->get_account_url() : admin_url( 'edit.php?post_type=custom-code' ) );
+    wp_safe_redirect( $target );
+    exit;
+}
+
+add_action( 'admin_init', 'codes_fix_freemius_cpt_sync_redirect', 99 );
+/**
+ * Build a pre-filled Priority Support mailto URI with non-secret license/site context.
+ *
+ * @return string
+ */
+function codes_get_priority_support_mailto() {
+    $host = wp_parse_url( home_url(), PHP_URL_HOST );
+    $host = ( $host ? $host : home_url() );
+    $license_id = 0;
+    $site_id = 0;
+    if ( function_exists( 'codes_fs' ) ) {
+        $fs = codes_fs();
+        if ( method_exists( $fs, '_get_license' ) ) {
+            $license = $fs->_get_license();
+            if ( is_object( $license ) && !empty( $license->id ) ) {
+                $license_id = absint( $license->id );
+            }
+        }
+        if ( method_exists( $fs, 'get_site' ) ) {
+            $site = $fs->get_site();
+            if ( is_object( $site ) && !empty( $site->id ) ) {
+                $site_id = absint( $site->id );
+            }
+        }
+    }
+    $subject_parts = array();
+    if ( $license_id ) {
+        $subject_parts[] = 'License #' . $license_id;
+    }
+    $subject_parts[] = $host;
+    $subject = sprintf( 'CodeKit PRO Support [%s]', implode( ' | ', $subject_parts ) );
+    $body_lines = array(
+        '',
+        '',
+        '',
+        '---',
+        'Site: ' . home_url(),
+        'License ID: ' . (( $license_id ? $license_id : 'N/A' )),
+        'Site ID: ' . (( $site_id ? $site_id : 'N/A' )),
+        'CodeKit: ' . CODES_VERSION,
+        'WordPress: ' . get_bloginfo( 'version' ),
+        'PHP: ' . PHP_VERSION
+    );
+    return 'mailto:support@codekitwp.com?subject=' . rawurlencode( $subject ) . '&body=' . rawurlencode( implode( "\n", $body_lines ) );
+}
+
+/**
  * Prevent Freemius pricing carousel from clipping the 3rd (Unlimited) tier on ~1046px viewports.
  */
 function codes_fix_pricing_page_layout() {
@@ -329,7 +423,11 @@ function codes_import_string(  $file_path, $lang, $file_content = null  ) {
         return "@import '{$file_path}';";
     }
     if ( 'php' === $lang ) {
-        return "<?php include CODES_FOLDER_DIR . '{$file_path}'; ?>";
+        $safe_file = basename( (string) $file_path );
+        if ( !preg_match( '/^\\d+-[a-z0-9_-]+\\.php$/', $safe_file ) ) {
+            return '';
+        }
+        return "<?php include CODES_FOLDER_DIR . '{$safe_file}'; ?>";
     }
     return $file_content;
 }

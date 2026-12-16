@@ -1,0 +1,1460 @@
+[
+	{
+		"id": "free-ga4",
+		"title": "Google Analytics 4 (GA4) Tag",
+		"description": "Loads Google Analytics 4 gtag.js cleanly in the frontend <head>. Replace G-XXXXXXXXXX with your Measurement ID.",
+		"category": "seo",
+		"language": "html",
+		"editor_id": "html-head",
+		"location": "frontend",
+		"pro": false,
+		"tags": [
+			"analytics",
+			"ga4",
+			"google",
+			"tracking"
+		],
+		"code": "<!-- Google tag (gtag.js) -->\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX\"></script>\n<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n  gtag('config', 'G-XXXXXXXXXX');\n</script>"
+	},
+	{
+		"id": "free-meta-pixel",
+		"title": "Meta (Facebook) Pixel Base Code",
+		"description": "Inserts the standard Meta Pixel PageView tracker into your site <head>. Replace YOUR_PIXEL_ID.",
+		"category": "seo",
+		"language": "html",
+		"editor_id": "html-head",
+		"location": "frontend",
+		"pro": false,
+		"tags": [
+			"facebook",
+			"meta",
+			"pixel",
+			"ads"
+		],
+		"code": "<!-- Meta Pixel Code -->\n<script>\n!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', 'YOUR_PIXEL_ID');\nfbq('track', 'PageView');\n</script>"
+	},
+	{
+		"id": "free-hide-admin-bar",
+		"title": "Hide Admin Bar for Non-Admins",
+		"description": "Keeps the top WordPress toolbar visible for Administrators while hiding it on the frontend for subscribers and customers.",
+		"category": "security",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"pro": false,
+		"tags": [
+			"admin bar",
+			"toolbar",
+			"users"
+		],
+		"code": "<?php\nadd_filter( 'show_admin_bar', function( $show ) {\n\tif ( ! current_user_can( 'manage_options' ) ) {\n\t\treturn false;\n\t}\n\treturn $show;\n} );"
+	},
+	{
+		"id": "free-svg-upload",
+		"title": "Enable Safe SVG Uploads (Admins)",
+		"description": "Allows Administrators to upload SVG logos and icons into the Media Library safely.",
+		"category": "security",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "everywhere",
+		"pro": false,
+		"tags": [
+			"svg",
+			"media",
+			"upload"
+		],
+		"code": "<?php\nadd_filter( 'upload_mimes', function( $mimes ) {\n\tif ( current_user_can( 'manage_options' ) ) {\n\t\t$mimes['svg'] = 'image/svg+xml';\n\t}\n\treturn $mimes;\n} );"
+	},
+	{
+		"id": "free-disable-xmlrpc",
+		"title": "Disable XML-RPC Endpoint",
+		"description": "Blocks legacy XML-RPC requests commonly targeted by brute-force and pingback bots.",
+		"category": "security",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "everywhere",
+		"pro": false,
+		"tags": [
+			"xmlrpc",
+			"security",
+			"hardening"
+		],
+		"code": "<?php\nadd_filter( 'xmlrpc_enabled', '__return_false' );\nadd_filter( 'wp_headers', function( $headers ) {\n\tunset( $headers['X-Pingback'] );\n\treturn $headers;\n} );"
+	},
+	{
+		"id": "free-disable-emojis",
+		"title": "Disable WordPress Emoji Scripts",
+		"description": "Removes extra wp-emoji-release.min.js and inline emoji CSS for cleaner page speed.",
+		"category": "performance",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "everywhere",
+		"pro": false,
+		"tags": [
+			"emoji",
+			"speed",
+			"bloat"
+		],
+		"code": "<?php\nadd_action( 'init', function() {\n\tremove_action( 'wp_head', 'print_emoji_detection_script', 7 );\n\tremove_action( 'admin_print_scripts', 'print_emoji_detection_script' );\n\tremove_action( 'wp_print_styles', 'print_emoji_styles' );\n\tremove_action( 'admin_print_styles', 'print_emoji_styles' );\n\tremove_filter( 'the_content_feed', 'wp_staticize_emoji' );\n\tremove_filter( 'comment_text_rss', 'wp_staticize_emoji' );\n\tadd_filter( 'emoji_svg_url', '__return_false' );\n} );"
+	},
+	{
+		"id": "free-smooth-scroll-css",
+		"title": "Smooth Scroll & Accessible Focus Ring",
+		"description": "Adds smooth anchor scrolling and crisp keyboard focus outlines across links and buttons.",
+		"category": "css",
+		"language": "css",
+		"editor_id": "css-default",
+		"location": "frontend",
+		"pro": false,
+		"tags": [
+			"css",
+			"accessibility",
+			"a11y",
+			"scroll"
+		],
+		"code": "html {\n  scroll-behavior: smooth;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  html {\n    scroll-behavior: auto;\n  }\n}\n\na:focus-visible,\nbutton:focus-visible,\ninput:focus-visible,\nselect:focus-visible,\ntextarea:focus-visible {\n  outline: 2px solid #2563eb;\n  outline-offset: 2px;\n}"
+	},
+	{
+		"id": "free-login-accent-css",
+		"title": "Clean Modern Login Screen Styling",
+		"description": "Polishes wp-login.php with a softer card shadow, rounded inputs, and crisp button styling.",
+		"category": "css",
+		"language": "css",
+		"editor_id": "css-default",
+		"location": "login",
+		"pro": false,
+		"tags": [
+			"login",
+			"branding",
+			"css"
+		],
+		"code": "body.login {\n  background: #f3f4f6;\n}\n\nbody.login form {\n  border: 1px solid #e5e7eb;\n  border-radius: 10px;\n  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);\n}\n\nbody.login .button-primary {\n  background: #111827;\n  border-color: #111827;\n  border-radius: 6px;\n}\n\nbody.login .button-primary:hover {\n  background: #1f2937;\n}"
+	},
+	{
+		"id": "free-external-links-js",
+		"title": "Open External Links in New Tab",
+		"description": "Automatically adds target=\"_blank\" and rel=\"noopener noreferrer\" to outbound links on your site.",
+		"category": "js",
+		"language": "js",
+		"editor_id": "js-body-closing",
+		"location": "frontend",
+		"pro": false,
+		"tags": [
+			"links",
+			"external",
+			"javascript"
+		],
+		"code": "document.addEventListener('DOMContentLoaded', function () {\n  var host = window.location.hostname;\n  document.querySelectorAll('a[href^=\"http\"]').forEach(function (link) {\n    if (link.hostname && link.hostname !== host) {\n      link.setAttribute('target', '_blank');\n      link.setAttribute('rel', 'noopener noreferrer');\n    }\n  });\n});"
+	},
+	{
+		"id": "free-back-to-top",
+		"title": "Lightweight Floating Back-to-Top Button",
+		"description": "Self-contained HTML + CSS + JS scroll-to-top button that appears automatically after scrolling down 400px.",
+		"category": "js",
+		"language": "html",
+		"editor_id": "html-body-closing",
+		"location": "frontend",
+		"pro": false,
+		"tags": [
+			"ux",
+			"scroll",
+			"button"
+		],
+		"code": "<button id=\"ck-back-to-top\" type=\"button\" aria-label=\"Back to top\" style=\"display:none;position:fixed;right:24px;bottom:24px;z-index:9999;width:42px;height:42px;border-radius:999px;border:none;background:#111827;color:#fff;font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);\">&uarr;</button>\n<script>\n(function(){\n  var btn = document.getElementById('ck-back-to-top');\n  if(!btn) return;\n  window.addEventListener('scroll', function(){\n    btn.style.display = window.scrollY > 400 ? 'block' : 'none';\n  }, { passive: true });\n  btn.addEventListener('click', function(){\n    window.scrollTo({ top: 0, behavior: 'smooth' });\n  });\n})();\n</script>"
+	},
+	{
+		"id": "free-remove-wp-version",
+		"title": "Hide WordPress Generator Version",
+		"description": "Removes the <meta name=\"generator\" content=\"WordPress ...\"> tag from page headers and RSS feeds.",
+		"category": "security",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "everywhere",
+		"pro": false,
+		"tags": [
+			"version",
+			"security",
+			"head"
+		],
+		"code": "<?php\nremove_action( 'wp_head', 'wp_generator' );\nadd_filter( 'the_generator', '__return_empty_string' );"
+	},
+	{
+		"id": "free-disable-self-pingbacks",
+		"title": "Disable Self-Pingbacks",
+		"description": "Prevents WordPress from creating comment pingbacks when linking to your own internal posts.",
+		"category": "performance",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "everywhere",
+		"pro": false,
+		"tags": [
+			"pingbacks",
+			"comments",
+			"cleanup"
+		],
+		"code": "<?php\nadd_action( 'pre_ping', function( &$links ) {\n\t$home = home_url();\n\tforeach ( $links as $index => $link ) {\n\t\tif ( 0 === strpos( $link, $home ) ) {\n\t\t\tunset( $links[ $index ] );\n\t\t}\n\t}\n} );"
+	},
+	{
+		"id": "free-excerpt-length",
+		"title": "Custom Post Excerpt Length & More Text",
+		"description": "Sets post excerpts cleanly to 24 words with a \"...\" suffix.",
+		"category": "seo",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"pro": false,
+		"tags": [
+			"excerpt",
+			"blog",
+			"typography"
+		],
+		"code": "<?php\nadd_filter( 'excerpt_length', function() {\n\treturn 24;\n}, 999 );\n\nadd_filter( 'excerpt_more', function() {\n\treturn '&hellip;';\n} );"
+	},
+	{
+		"id": "free-current-year-shortcode",
+		"title": "Dynamic [current_year] Footer Shortcode",
+		"description": "Registers a lightweight [current_year] shortcode for copyright footers that stays up to date forever.",
+		"category": "seo",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "everywhere",
+		"pro": false,
+		"tags": [
+			"copyright",
+			"year",
+			"footer",
+			"shortcode"
+		],
+		"code": "<?php\nadd_shortcode( 'current_year', function() {\n\treturn esc_html( wp_date( 'Y' ) );\n} );"
+	},
+	{
+		"id": "free-responsive-embed-scss",
+		"title": "Responsive 16:9 Video & Iframe Wrapper (SCSS)",
+		"description": "Ensures YouTube, Vimeo, and map iframes scale cleanly at 16:9 aspect ratio on any mobile screen.",
+		"category": "css",
+		"language": "scss",
+		"editor_id": "scss-default",
+		"location": "frontend",
+		"pro": false,
+		"tags": [
+			"scss",
+			"responsive",
+			"video",
+			"iframe"
+		],
+		"code": ".ck-video-wrap {\n  position: relative;\n  width: 100%;\n  aspect-ratio: 16 / 9;\n  overflow: hidden;\n  border-radius: 8px;\n\n  iframe,\n  video {\n    position: absolute;\n    inset: 0;\n    width: 100%;\n    height: 100%;\n    border: 0;\n  }\n}"
+	},
+	{
+		"id": "pro-wc-free-shipping-bar",
+		"title": "WooCommerce Free Shipping Progress Bar",
+		"description": "Displays a live remaining-amount notice on Cart & Checkout to boost average order value.",
+		"category": "woocommerce",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "auto_insert",
+		"auto_insert": "wc_before_cart",
+		"tags": [
+			"woocommerce",
+			"aov",
+			"shipping"
+		],
+		"preview": "<?php\nif ( function_exists( 'WC' ) && WC()->cart ) {\n  $threshold = 100;\n  // Calculates remaining amount for free shipping...",
+		"pro": true
+	},
+	{
+		"id": "pro-wc-trust-badges-checkout",
+		"title": "Checkout Security & Guarantee Trust Box",
+		"description": "Auto-inserts an SSL security, fast shipping, and 7-day support reassurance bar below Checkout.",
+		"category": "woocommerce",
+		"language": "html",
+		"editor_id": "html-body-closing",
+		"location": "auto_insert",
+		"auto_insert": "wc_after_checkout_form",
+		"tags": [
+			"woocommerce",
+			"checkout",
+			"conversion",
+			"trust"
+		],
+		"preview": "<div class=\"ck-wc-trust\">\n  <span>256-Bit SSL Encrypted Checkout</span>\n  <span>Fast Dispatch & Easy Returns</span>...",
+		"pro": true
+	},
+	{
+		"id": "pro-wc-product-guarantee-box",
+		"title": "Product Page Guarantee Box (After Add to Cart)",
+		"description": "Adds a concise buyer reassurance block right below the Add to Cart button on every product.",
+		"category": "woocommerce",
+		"language": "html",
+		"editor_id": "html-body-closing",
+		"location": "auto_insert",
+		"auto_insert": "wc_after_add_to_cart_form",
+		"tags": [
+			"woocommerce",
+			"product",
+			"trust"
+		],
+		"preview": "<div style=\"margin-top:14px;padding:10px 14px;background:#f9fafb;border-left:3px solid #16a34a;\">\n  In stock &amp; ready to ship...",
+		"pro": true
+	},
+	{
+		"id": "pro-wc-hide-price-guests",
+		"title": "Hide Prices & Add to Cart for Logged-Out Visitors",
+		"description": "Ideal for B2B or wholesale WooCommerce stores requiring login to view prices and purchase.",
+		"category": "woocommerce",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"woocommerce",
+			"b2b",
+			"wholesale"
+		],
+		"preview": "<?php\nif ( ! is_user_logged_in() ) {\n  remove_action( 'woocommerce_after_shop_loop_item', 'woocommerce_template_loop_add_to_cart', 10 );...",
+		"pro": true
+	},
+	{
+		"id": "pro-wc-custom-add-to-cart-text",
+		"title": "Customize \"Add to Cart\" Button Label",
+		"description": "Updates WooCommerce shop and single product Add to Cart button labels cleanly.",
+		"category": "woocommerce",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"woocommerce",
+			"cta",
+			"buttons"
+		],
+		"preview": "<?php\nadd_filter( 'woocommerce_product_single_add_to_cart_text', function() {\n  return __( 'Buy Now', 'custom-codes' );\n} );",
+		"pro": true
+	},
+	{
+		"id": "pro-wc-redirect-checkout",
+		"title": "Direct Add-to-Cart Skip to Checkout",
+		"description": "Skips the Cart page after clicking Add to Cart so single-product buyers check out faster.",
+		"category": "woocommerce",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"woocommerce",
+			"checkout",
+			"conversion"
+		],
+		"preview": "<?php\nadd_filter( 'woocommerce_add_to_cart_redirect', function() {\n  return function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : '';\n} );",
+		"pro": true
+	},
+	{
+		"id": "pro-wc-auto-complete-virtual-orders",
+		"title": "Auto-Complete Paid Virtual / Downloadable Orders",
+		"description": "Marks WooCommerce orders containing only virtual products as Completed immediately after payment.",
+		"category": "woocommerce",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "everywhere",
+		"tags": [
+			"woocommerce",
+			"digital",
+			"orders"
+		],
+		"preview": "<?php\nadd_action( 'woocommerce_payment_complete', function( $order_id ) {\n  $order = wc_get_order( $order_id );...",
+		"pro": true
+	},
+	{
+		"id": "pro-wc-min-order-amount",
+		"title": "Enforce Minimum Order Amount in Cart/Checkout",
+		"description": "Prevents checkout when the cart subtotal is below your minimum order value (default $25).",
+		"category": "woocommerce",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"woocommerce",
+			"cart",
+			"checkout"
+		],
+		"preview": "<?php\nadd_action( 'woocommerce_check_cart_items', function() {\n  $minimum = 25;\n  if ( WC()->cart && WC()->cart->subtotal < $minimum ) ...",
+		"pro": true
+	},
+	{
+		"id": "pro-wc-disable-cart-fragments-home",
+		"title": "Disable Cart Fragments on Non-Woo Pages",
+		"description": "Stops heavy ?wc-ajax=get_refreshed_fragments AJAX calls on blog posts and landing pages.",
+		"category": "woocommerce",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"woocommerce",
+			"performance",
+			"ajax"
+		],
+		"preview": "<?php\nadd_action( 'wp_enqueue_scripts', function() {\n  if ( function_exists( 'is_woocommerce' ) && ! is_woocommerce() && ! is_cart() && ! is_checkout() ) {\n    wp_dequeue_script( 'wc-cart-fragments' );...",
+		"pro": true
+	},
+	{
+		"id": "pro-wc-remove-checkout-fields",
+		"title": "Streamline Checkout (Remove Company & Order Notes)",
+		"description": "Hides optional Company Name and Order Notes fields to reduce checkout form abandonment.",
+		"category": "woocommerce",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"woocommerce",
+			"checkout",
+			"cro"
+		],
+		"preview": "<?php\nadd_filter( 'woocommerce_checkout_fields', function( $fields ) {\n  unset( $fields['billing']['billing_company'] );\n  unset( $fields['order']['order_comments'] );...",
+		"pro": true
+	},
+	{
+		"id": "pro-wc-show-savings-percent",
+		"title": "Show Percentage Discount on Sale Badges",
+		"description": "Replaces generic \"Sale!\" badges with dynamic percentage savings like \"-25%\".",
+		"category": "woocommerce",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"woocommerce",
+			"sale",
+			"badge"
+		],
+		"preview": "<?php\nadd_filter( 'woocommerce_sale_flash', function( $html, $post, $product ) {\n  if ( $product && $product->is_type( 'simple' ) ) ...",
+		"pro": true
+	},
+	{
+		"id": "pro-wc-stock-urgency-badge",
+		"title": "Low Stock Urgency Notice (Before Add to Cart)",
+		"description": "Auto-inserts an eye-catching \"Only X left in stock\" nudge when product stock drops to 5 or below.",
+		"category": "woocommerce",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "auto_insert",
+		"auto_insert": "wc_before_add_to_cart_form",
+		"tags": [
+			"woocommerce",
+			"urgency",
+			"stock"
+		],
+		"preview": "<?php\nglobal $product;\nif ( $product && $product->managing_stock() ) {\n  $qty = (int) $product->get_stock_quantity();...",
+		"pro": true
+	},
+	{
+		"id": "pro-wc-empty-cart-button",
+		"title": "One-Click \"Empty Cart\" Button",
+		"description": "Adds a convenient Clear Cart button right on the WooCommerce Cart page.",
+		"category": "woocommerce",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"woocommerce",
+			"cart",
+			"ux"
+		],
+		"preview": "<?php\nadd_action( 'woocommerce_cart_actions', function() {\n  echo '<a class=\"button\" href=\"?ck-empty-cart=1\">Clear Cart</a>';\n} );",
+		"pro": true
+	},
+	{
+		"id": "pro-wc-hide-out-of-stock",
+		"title": "Hide Out-of-Stock Products from Catalog",
+		"description": "Keeps shop & search loops focused on in-stock products automatically.",
+		"category": "woocommerce",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"woocommerce",
+			"catalog",
+			"inventory"
+		],
+		"preview": "<?php\nadd_action( 'woocommerce_product_query', function( $q ) {\n  $meta = (array) $q->get( 'meta_query' );\n  $meta[] = array( 'key' => '_stock_status', 'value' => 'instock' );...",
+		"pro": true
+	},
+	{
+		"id": "pro-wc-custom-thankyou-note",
+		"title": "Custom Post-Purchase Welcome & Next Steps Box",
+		"description": "Auto-inserts a warm thank-you onboarding box with support links on the WooCommerce Thank You page.",
+		"category": "woocommerce",
+		"language": "html",
+		"editor_id": "html-body-closing",
+		"location": "auto_insert",
+		"auto_insert": "wc_thankyou",
+		"tags": [
+			"woocommerce",
+			"thankyou",
+			"retention"
+		],
+		"preview": "<div style=\"margin:24px 0;padding:18px 20px;background:#eff6ff;border-radius:8px;\">\n  <h3>Thank you for your order!</h3>...",
+		"pro": true
+	},
+	{
+		"id": "pro-wc-sku-on-shop-loop",
+		"title": "Display Product SKU Under Shop Titles",
+		"description": "Shows SKU codes directly under product titles on archive and shop pages for fast B2B lookup.",
+		"category": "woocommerce",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"woocommerce",
+			"sku",
+			"shop"
+		],
+		"preview": "<?php\nadd_action( 'woocommerce_after_shop_loop_item_title', function() {\n  global $product;\n  if ( $product && $product->get_sku() ) ...",
+		"pro": true
+	},
+	{
+		"id": "pro-wc-disable-related-products",
+		"title": "Remove Related Products Section",
+		"description": "Declutters single product pages by removing the default Related Products grid.",
+		"category": "woocommerce",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"woocommerce",
+			"product",
+			"layout"
+		],
+		"preview": "<?php\nremove_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_related_products', 20 );",
+		"pro": true
+	},
+	{
+		"id": "pro-wc-rename-tabs",
+		"title": "Rename Single Product Description Tab",
+		"description": "Renames \"Description\" and \"Additional Information\" product tabs to cleaner labels.",
+		"category": "woocommerce",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"woocommerce",
+			"tabs",
+			"product"
+		],
+		"preview": "<?php\nadd_filter( 'woocommerce_product_tabs', function( $tabs ) {\n  if ( isset( $tabs['description'] ) ) $tabs['description']['title'] = 'Overview';...",
+		"pro": true
+	},
+	{
+		"id": "pro-wc-change-currency-symbol",
+		"title": "Customize WooCommerce Currency Symbol",
+		"description": "Overrides a WooCommerce currency display symbol (example adds \"USD $\" clarity).",
+		"category": "woocommerce",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "everywhere",
+		"tags": [
+			"woocommerce",
+			"currency",
+			"localization"
+		],
+		"preview": "<?php\nadd_filter( 'woocommerce_currency_symbol', function( $symbol, $currency ) {\n  return 'USD' === $currency ? 'US$' : $symbol;\n}, 10, 2 );",
+		"pro": true
+	},
+	{
+		"id": "pro-wc-show-sold-count",
+		"title": "Show \"Total Sold\" Social Proof Counter",
+		"description": "Displays total units sold on single product pages once at least 5 orders have occurred.",
+		"category": "woocommerce",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"woocommerce",
+			"social proof",
+			"sales"
+		],
+		"preview": "<?php\nadd_action( 'woocommerce_single_product_summary', function() {\n  global $product;\n  $sales = $product ? (int) $product->get_total_sales() : 0;...",
+		"pro": true
+	},
+	{
+		"id": "pro-seo-article-schema",
+		"title": "Automatic JSON-LD Article Schema on Posts",
+		"description": "Outputs clean Google-compatible Article structured data in <head> for single blog posts.",
+		"category": "seo",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"seo",
+			"schema",
+			"json-ld",
+			"blog"
+		],
+		"preview": "<?php\nadd_action( 'wp_head', function() {\n  if ( ! is_singular( 'post' ) ) return;\n  $schema = array( '@context' => 'https://schema.org', '@type' => 'Article' ...",
+		"pro": true
+	},
+	{
+		"id": "pro-seo-localbusiness-schema",
+		"title": "Organization / LocalBusiness JSON-LD Schema",
+		"description": "Adds structured Organization identity metadata to your homepage <head>. Customize phone & address.",
+		"category": "seo",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"seo",
+			"schema",
+			"organization"
+		],
+		"preview": "<?php\nadd_action( 'wp_head', function() {\n  if ( ! is_front_page() ) return;\n  $data = array( '@context' => 'https://schema.org', '@type' => 'Organization' ...",
+		"pro": true
+	},
+	{
+		"id": "pro-seo-faq-shortcode",
+		"title": "Accessible FAQ Accordion Block (Shortcode)",
+		"description": "Embeddable semantic <details>/<summary> FAQ block ready to customize and place via [codekit] shortcode.",
+		"category": "seo",
+		"language": "html",
+		"editor_id": "html-body-closing",
+		"location": "shortcode",
+		"tags": [
+			"faq",
+			"shortcode",
+			"seo"
+		],
+		"preview": "<div class=\"ck-faq-box\">\n  <details open><summary>Question 1...</summary><p>Answer...</p></details>...",
+		"pro": true
+	},
+	{
+		"id": "pro-seo-breadcrumbs-shortcode",
+		"title": "Lightweight SEO Breadcrumbs Widget (Shortcode)",
+		"description": "Generates clean Home > Category > Post breadcrumbs wherever you paste the [codekit] shortcode.",
+		"category": "seo",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "shortcode",
+		"tags": [
+			"breadcrumbs",
+			"seo",
+			"navigation"
+		],
+		"preview": "<?php\necho '<nav aria-label=\"Breadcrumb\"><a href=\"' . esc_url( home_url('/') ) . '\">Home</a>';...",
+		"pro": true
+	},
+	{
+		"id": "pro-seo-noindex-author-date",
+		"title": "Add Noindex on Thin Author & Date Archives",
+		"description": "Prevents duplicate-content indexing on author and date archives when SEO plugins are absent.",
+		"category": "seo",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"seo",
+			"noindex",
+			"archives"
+		],
+		"preview": "<?php\nadd_action( 'wp_head', function() {\n  if ( is_author() || is_date() ) echo '<meta name=\"robots\" content=\"noindex, follow\">' . \"\\n\";\n}, 1 );",
+		"pro": true
+	},
+	{
+		"id": "pro-seo-noindex-search",
+		"title": "Add Noindex to Internal Search Result Pages",
+		"description": "Keeps internal ?s= search result URLs out of Google search results.",
+		"category": "seo",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"seo",
+			"search",
+			"robots"
+		],
+		"preview": "<?php\nadd_filter( 'wp_robots', function( $robots ) {\n  if ( is_search() ) { $robots['noindex'] = true; $robots['nofollow'] = true; } ...",
+		"pro": true
+	},
+	{
+		"id": "pro-seo-og-fallback-image",
+		"title": "Open Graph Image & Description Meta Tag",
+		"description": "Outputs og:title, og:description, and og:image using the post Featured Image when sharing.",
+		"category": "seo",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"seo",
+			"opengraph",
+			"social"
+		],
+		"preview": "<?php\nadd_action( 'wp_head', function() {\n  if ( ! is_singular() ) return;\n  $img = get_the_post_thumbnail_url( get_the_ID(), 'large' );...",
+		"pro": true
+	},
+	{
+		"id": "pro-seo-disable-attachment-pages",
+		"title": "Redirect Thin Attachment Pages to Parent Post",
+		"description": "301-redirects media attachment URLs to the parent post or homepage to preserve SEO crawl budget.",
+		"category": "seo",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"seo",
+			"redirect",
+			"media"
+		],
+		"preview": "<?php\nadd_action( 'template_redirect', function() {\n  if ( is_attachment() ) {\n    $parent = wp_get_post_parent_id( get_the_ID() );...",
+		"pro": true
+	},
+	{
+		"id": "pro-seo-canonical-self",
+		"title": "Ensure Self-Referencing Canonical Link on Archives",
+		"description": "Outputs clean canonical URLs on category and tag archive pages when missing.",
+		"category": "seo",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"seo",
+			"canonical",
+			"archives"
+		],
+		"preview": "<?php\nadd_action( 'wp_head', function() {\n  if ( is_category() || is_tag() || is_tax() ) {\n    $term = get_queried_object();...",
+		"pro": true
+	},
+	{
+		"id": "pro-seo-remove-shortlink",
+		"title": "Clean Head: Remove Shortlink & oEmbed Discovery Links",
+		"description": "Strips redundant <link rel=\"shortlink\"> and REST discovery headers from page output.",
+		"category": "seo",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "everywhere",
+		"tags": [
+			"seo",
+			"cleanup",
+			"head"
+		],
+		"preview": "<?php\nremove_action( 'wp_head', 'wp_shortlink_wp_head', 10 );\nremove_action( 'wp_head', 'wp_oembed_add_discovery_links' );",
+		"pro": true
+	},
+	{
+		"id": "pro-seo-rss-delay",
+		"title": "Delay New Posts in RSS Feed by 15 Minutes",
+		"description": "Gives search engines time to index your original URL first before scrapers pull your RSS feed.",
+		"category": "seo",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "everywhere",
+		"tags": [
+			"seo",
+			"rss",
+			"syndication"
+		],
+		"preview": "<?php\nadd_filter( 'posts_where', function( $where ) {\n  global $wpdb;\n  if ( is_feed() ) ...",
+		"pro": true
+	},
+	{
+		"id": "pro-seo-last-updated-banner",
+		"title": "Auto-Insert \"Last Updated\" Freshness Stamp",
+		"description": "Automatically shows the last modified date above blog posts to signal fresh content to readers and Google.",
+		"category": "seo",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "auto_insert",
+		"auto_insert": "before_content",
+		"tags": [
+			"seo",
+			"freshness",
+			"posts"
+		],
+		"preview": "<?php\nif ( is_singular( 'post' ) ) {\n  echo '<div style=\"font-size:13px;color:#6b7280;\">Last updated: ' . esc_html( get_the_modified_date() ) . '</div>';\n}",
+		"pro": true
+	},
+	{
+		"id": "pro-perf-defer-scripts",
+		"title": "Defer Non-Critical Frontend JavaScript",
+		"description": "Adds the defer attribute to theme/plugin JS files on the frontend (excludes jQuery core & admin).",
+		"category": "performance",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"performance",
+			"cwv",
+			"defer",
+			"lcp"
+		],
+		"preview": "<?php\nadd_filter( 'script_loader_tag', function( $tag, $handle ) {\n  if ( is_admin() || in_array( $handle, array( 'jquery', 'jquery-core' ), true ) ) return $tag;...",
+		"pro": true
+	},
+	{
+		"id": "pro-perf-preconnect-fonts",
+		"title": "Preconnect Google Fonts & Common CDNs",
+		"description": "Adds early preconnect resource hints to speed up TLS negotiation for external fonts.",
+		"category": "performance",
+		"language": "html",
+		"editor_id": "html-head",
+		"location": "frontend",
+		"tags": [
+			"performance",
+			"fonts",
+			"preconnect"
+		],
+		"preview": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>",
+		"pro": true
+	},
+	{
+		"id": "pro-perf-disable-block-css",
+		"title": "Remove Unused Gutenberg Block CSS (Classic Themes)",
+		"description": "Dequeues wp-block-library and global-styles on frontend when your site does not use block styles.",
+		"category": "performance",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"performance",
+			"gutenberg",
+			"css"
+		],
+		"preview": "<?php\nadd_action( 'wp_enqueue_scripts', function() {\n  wp_dequeue_style( 'wp-block-library' );\n  wp_dequeue_style( 'wp-block-library-theme' );...",
+		"pro": true
+	},
+	{
+		"id": "pro-perf-limit-post-revisions",
+		"title": "Cap WordPress Post Revisions to 5 Copies",
+		"description": "Prevents database bloat by capping post revisions stored per post/page to the latest 5 edits.",
+		"category": "performance",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "everywhere",
+		"tags": [
+			"performance",
+			"database",
+			"revisions"
+		],
+		"preview": "<?php\nadd_filter( 'wp_revisions_to_keep', function() { return 5; } );",
+		"pro": true
+	},
+	{
+		"id": "pro-perf-heartbeat-control",
+		"title": "Throttle WordPress Heartbeat Interval (60s)",
+		"description": "Reduces admin-ajax.php CPU spikes by slowing WP Heartbeat polling from 15s to 60s.",
+		"category": "performance",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "backend",
+		"tags": [
+			"performance",
+			"heartbeat",
+			"cpu"
+		],
+		"preview": "<?php\nadd_filter( 'heartbeat_settings', function( $settings ) {\n  $settings['interval'] = 60;\n  return $settings;\n} );",
+		"pro": true
+	},
+	{
+		"id": "pro-perf-disable-dashicons-guests",
+		"title": "Unload Dashicons Font for Logged-Out Visitors",
+		"description": "Saves ~35KB font download on frontend pages for visitors who do not see the admin bar.",
+		"category": "performance",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"performance",
+			"dashicons",
+			"css"
+		],
+		"preview": "<?php\nadd_action( 'wp_enqueue_scripts', function() {\n  if ( ! is_user_logged_in() ) wp_deregister_style( 'dashicons' );\n} );",
+		"pro": true
+	},
+	{
+		"id": "pro-perf-remove-jquery-migrate",
+		"title": "Dequeue Legacy jQuery Migrate on Frontend",
+		"description": "Removes unneeded jquery-migrate.min.js for modern themes using jQuery 3+.",
+		"category": "performance",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"performance",
+			"jquery",
+			"scripts"
+		],
+		"preview": "<?php\nadd_action( 'wp_default_scripts', function( $scripts ) {\n  if ( ! is_admin() && isset( $scripts->registered['jquery'] ) ) ...",
+		"pro": true
+	},
+	{
+		"id": "pro-perf-disable-embeds",
+		"title": "Disable WordPress Post Embeds (wp-embed.js)",
+		"description": "Stops loading wp-embed.min.js on every page if you do not embed external WordPress cards.",
+		"category": "performance",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"performance",
+			"embeds",
+			"js"
+		],
+		"preview": "<?php\nadd_action( 'wp_footer', function() {\n  wp_deregister_script( 'wp-embed' );\n} );",
+		"pro": true
+	},
+	{
+		"id": "pro-perf-lazy-iframes",
+		"title": "Force Native Lazy-Loading on Content Iframes",
+		"description": "Adds loading=\"lazy\" to post iframes for faster initial paint and lower mobile bandwidth.",
+		"category": "performance",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"performance",
+			"lazy-load",
+			"iframes"
+		],
+		"preview": "<?php\nadd_filter( 'the_content', function( $content ) {\n  return str_replace( '<iframe ', '<iframe loading=\"lazy\" ', $content );\n} );",
+		"pro": true
+	},
+	{
+		"id": "pro-perf-disable-rsd-wlw",
+		"title": "Remove RSD & Windows Live Writer Head Links",
+		"description": "Cleans legacy EditURI and wlwmanifest tags from your HTML header.",
+		"category": "performance",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "everywhere",
+		"tags": [
+			"performance",
+			"head",
+			"cleanup"
+		],
+		"preview": "<?php\nremove_action( 'wp_head', 'rsd_link' );\nremove_action( 'wp_head', 'wlwmanifest_link' );",
+		"pro": true
+	},
+	{
+		"id": "pro-perf-dns-prefetch-hints",
+		"title": "Remove S.W.Org Emoji DNS Prefetch Hint",
+		"description": "Drops the s.w.org DNS prefetch link automatically injected by WordPress.",
+		"category": "performance",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"performance",
+			"dns",
+			"privacy"
+		],
+		"preview": "<?php\nadd_filter( 'wp_resource_hints', function( $urls, $relation ) {\n  if ( 'dns-prefetch' === $relation ) ...",
+		"pro": true
+	},
+	{
+		"id": "pro-perf-remove-asset-ver",
+		"title": "Disable Speculative Loading Prerender Hints (Custom)",
+		"description": "Adds clean fetchpriority=\"high\" to the first post featured image for stronger LCP.",
+		"category": "performance",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"performance",
+			"lcp",
+			"images"
+		],
+		"preview": "<?php\nadd_filter( 'wp_get_attachment_image_attributes', function( $attr ) {\n  if ( is_singular() && ! is_admin() ) ...",
+		"pro": true
+	},
+	{
+		"id": "pro-sec-disable-file-editor",
+		"title": "Disable Built-in Theme & Plugin File Editors",
+		"description": "Removes Appearance -> Theme File Editor and Plugin File Editor from WP Admin to block post-compromise edits.",
+		"category": "security",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "backend",
+		"tags": [
+			"security",
+			"hardening",
+			"admin"
+		],
+		"preview": "<?php\nadd_filter( 'file_mod_allowed', '__return_true' );\nadd_filter( 'map_meta_cap', function( $caps, $cap ) ...",
+		"pro": true
+	},
+	{
+		"id": "pro-sec-rest-require-auth",
+		"title": "Require Login for WordPress REST API",
+		"description": "Restricts /wp-json/ endpoints to authenticated users while preserving public contact/checkout compatibility.",
+		"category": "security",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "everywhere",
+		"tags": [
+			"security",
+			"rest-api",
+			"privacy"
+		],
+		"preview": "<?php\nadd_filter( 'rest_authentication_errors', function( $result ) {\n  if ( ! empty( $result ) || is_user_logged_in() ) return $result;...",
+		"pro": true
+	},
+	{
+		"id": "pro-sec-generic-login-error",
+		"title": "Obscure Detailed Login Failure Messages",
+		"description": "Prevents username enumeration on wp-login.php by returning a generic invalid credentials error.",
+		"category": "security",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "login",
+		"tags": [
+			"security",
+			"login",
+			"enumeration"
+		],
+		"preview": "<?php\nadd_filter( 'login_errors', function() {\n  return 'Invalid username or password. Please try again.';\n} );",
+		"pro": true
+	},
+	{
+		"id": "pro-sec-block-user-enumeration",
+		"title": "Block ?author=1 Username Enumeration Scans",
+		"description": "Redirects public /?author=ID enumeration probes back to the homepage.",
+		"category": "security",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"security",
+			"authors",
+			"hardening"
+		],
+		"preview": "<?php\nadd_action( 'template_redirect', function() {\n  if ( ! is_admin() && isset( $_GET['author'] ) ) ...",
+		"pro": true
+	},
+	{
+		"id": "pro-sec-disable-comments-everywhere",
+		"title": "Disable Comments & Pingbacks Sitewide",
+		"description": "Closes comment forms, hides existing comment columns, and removes the Comments admin menu.",
+		"category": "security",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "everywhere",
+		"tags": [
+			"comments",
+			"spam",
+			"admin"
+		],
+		"preview": "<?php\nadd_filter( 'comments_open', '__return_false', 20, 2 );\nadd_filter( 'pings_open', '__return_false', 20, 2 );...",
+		"pro": true
+	},
+	{
+		"id": "pro-sec-hide-updates-non-admin",
+		"title": "Hide Core Update Nags for Non-Admins",
+		"description": "Keeps WP update banners hidden from Editors and Shop Managers inside wp-admin.",
+		"category": "security",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "backend",
+		"tags": [
+			"admin",
+			"updates",
+			"whitelabel"
+		],
+		"preview": "<?php\nadd_action( 'admin_head', function() {\n  if ( ! current_user_can( 'manage_options' ) ) remove_action( 'admin_notices', 'update_nag', 3 );\n}, 1 );",
+		"pro": true
+	},
+	{
+		"id": "pro-sec-custom-admin-footer",
+		"title": "White-Label WP Admin Footer Credit",
+		"description": "Replaces \"Thank you for creating with WordPress\" with your agency or client brand name.",
+		"category": "security",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "backend",
+		"tags": [
+			"admin",
+			"whitelabel",
+			"agency"
+		],
+		"preview": "<?php\nadd_filter( 'admin_footer_text', function() {\n  return 'Managed by Your Agency Name';\n} );",
+		"pro": true
+	},
+	{
+		"id": "pro-sec-redirect-after-login",
+		"title": "Redirect Non-Admin Users to Homepage on Login",
+		"description": "Sends Subscribers and Customers directly to the frontend homepage instead of /wp-admin/ after login.",
+		"category": "security",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "everywhere",
+		"tags": [
+			"login",
+			"redirect",
+			"roles"
+		],
+		"preview": "<?php\nadd_filter( 'login_redirect', function( $redirect, $req, $user ) {\n  if ( isset( $user->roles ) && ! in_array( 'administrator', $user->roles, true ) ) return home_url( '/' );...",
+		"pro": true
+	},
+	{
+		"id": "pro-sec-remove-dashboard-widgets",
+		"title": "Clean WP Dashboard (Remove WordPress Events & Quick Draft)",
+		"description": "Declutters the WordPress admin dashboard for clients by removing unused default widgets.",
+		"category": "security",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "backend",
+		"tags": [
+			"admin",
+			"dashboard",
+			"whitelabel"
+		],
+		"preview": "<?php\nadd_action( 'wp_dashboard_setup', function() {\n  remove_meta_box( 'dashboard_primary', 'dashboard', 'side' );\n  remove_meta_box( 'dashboard_quick_press', 'dashboard', 'side' );...",
+		"pro": true
+	},
+	{
+		"id": "pro-sec-add-featured-image-column",
+		"title": "Add Thumbnail Column to Posts Admin Table",
+		"description": "Displays a crisp 40x40 Featured Image preview column inside All Posts.",
+		"category": "security",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "backend",
+		"tags": [
+			"admin",
+			"columns",
+			"thumbnails"
+		],
+		"preview": "<?php\nadd_filter( 'manage_post_posts_columns', function( $cols ) {\n  $cols['ck_thumb'] = 'Image';\n  return $cols;\n} );",
+		"pro": true
+	},
+	{
+		"id": "pro-sec-add-post-id-column",
+		"title": "Show Post & Page IDs in Admin List Tables",
+		"description": "Adds a clean numeric ID column across Posts and Pages for quick template/shortcode targeting.",
+		"category": "security",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "backend",
+		"tags": [
+			"admin",
+			"columns",
+			"ids"
+		],
+		"preview": "<?php\nadd_filter( 'manage_posts_columns', function( $cols ) { $cols['ck_id'] = 'ID'; return $cols; } );...",
+		"pro": true
+	},
+	{
+		"id": "pro-sec-disable-application-passwords",
+		"title": "Disable WordPress Application Passwords",
+		"description": "Turns off WordPress Application Passwords if your site does not connect external API clients.",
+		"category": "security",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "everywhere",
+		"tags": [
+			"security",
+			"auth",
+			"api"
+		],
+		"preview": "<?php\nadd_filter( 'wp_is_application_passwords_available', '__return_false' );",
+		"pro": true
+	},
+	{
+		"id": "pro-sec-force-strong-media-sanitize",
+		"title": "Clean Special Characters from Uploaded Filenames",
+		"description": "Normalizes uploaded media filenames to lowercase hyphenated slugs for clean CDN URLs.",
+		"category": "security",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "backend",
+		"tags": [
+			"media",
+			"uploads",
+			"filenames"
+		],
+		"preview": "<?php\nadd_filter( 'sanitize_file_name', function( $filename ) {\n  return strtolower( preg_replace( '/[^a-zA-Z0-9._-]/', '-', $filename ) );\n} );",
+		"pro": true
+	},
+	{
+		"id": "pro-sec-disable-author-feeds",
+		"title": "Disable Public /wp-json/wp/v2/users Endpoint",
+		"description": "Hides the public user list endpoint from REST API responses to prevent author handle leaks.",
+		"category": "security",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "everywhere",
+		"tags": [
+			"security",
+			"rest-api",
+			"users"
+		],
+		"preview": "<?php\nadd_filter( 'rest_endpoints', function( $endpoints ) {\n  unset( $endpoints['/wp/v2/users'], $endpoints['/wp/v2/users/(?P<id>[\\d]+)'] );...",
+		"pro": true
+	},
+	{
+		"id": "pro-sec-maintenance-notice",
+		"title": "Lightweight Admin-Only Maintenance Banner",
+		"description": "Shows a temporary maintenance mode notice on the frontend to non-logged-in visitors without disabling WP Admin.",
+		"category": "security",
+		"language": "php",
+		"editor_id": "php-default",
+		"location": "frontend",
+		"tags": [
+			"maintenance",
+			"coming soon",
+			"admin"
+		],
+		"preview": "<?php\nadd_action( 'template_redirect', function() {\n  if ( ! is_user_logged_in() && ! current_user_can( 'edit_posts' ) ) wp_die(...",
+		"pro": true
+	},
+	{
+		"id": "pro-css-dark-mode-tokens",
+		"title": "System Dark Mode Color Tokens (CSS Variables)",
+		"description": "Applies clean prefers-color-scheme: dark CSS custom property tokens automatically.",
+		"category": "css",
+		"language": "css",
+		"editor_id": "css-default",
+		"location": "frontend",
+		"tags": [
+			"css",
+			"dark mode",
+			"variables"
+		],
+		"preview": ":root { --ck-bg: #ffffff; --ck-fg: #111827; }\n@media (prefers-color-scheme: dark) {\n  :root { --ck-bg: #0f172a; --ck-fg: #f8fafc; }\n}",
+		"pro": true
+	},
+	{
+		"id": "pro-css-sticky-glass-header",
+		"title": "Sticky Translucent Backdrop Header CSS",
+		"description": "Gives sticky site headers a modern frosted-glass blur and crisp hairline border.",
+		"category": "css",
+		"language": "css",
+		"editor_id": "css-default",
+		"location": "frontend",
+		"tags": [
+			"css",
+			"header",
+			"glassmorphism"
+		],
+		"preview": ".site-header, header.wp-block-template-part {\n  position: sticky;\n  top: 0;\n  backdrop-filter: blur(12px);...",
+		"pro": true
+	},
+	{
+		"id": "pro-css-modern-card-grid",
+		"title": "Responsive Auto-Fit CSS Card Grid Utility",
+		"description": "Drop-in .ck-card-grid and .ck-card utility classes for pricing, team, or feature layouts.",
+		"category": "css",
+		"language": "css",
+		"editor_id": "css-default",
+		"location": "frontend",
+		"tags": [
+			"css",
+			"grid",
+			"cards"
+		],
+		"preview": ".ck-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }...",
+		"pro": true
+	},
+	{
+		"id": "pro-css-gradient-buttons",
+		"title": "Polished Hover-Lift Primary Button Styles",
+		"description": "Adds smooth micro-elevation hover states to .wp-element-button and .button CTA elements.",
+		"category": "css",
+		"language": "css",
+		"editor_id": "css-default",
+		"location": "frontend",
+		"tags": [
+			"css",
+			"buttons",
+			"hover"
+		],
+		"preview": ".wp-element-button, .woocommerce a.button.alt {\n  transition: transform 0.2s ease, box-shadow 0.2s ease;...",
+		"pro": true
+	},
+	{
+		"id": "pro-css-clean-tables",
+		"title": "Responsive Zebra-Striped Content Tables",
+		"description": "Makes post content tables cleanly padded, readable, and horizontally scrollable on mobile.",
+		"category": "css",
+		"language": "css",
+		"editor_id": "css-default",
+		"location": "frontend",
+		"tags": [
+			"css",
+			"tables",
+			"mobile"
+		],
+		"preview": ".entry-content table { width: 100%; border-collapse: collapse; margin: 1.5em 0; }...",
+		"pro": true
+	},
+	{
+		"id": "pro-css-print-stylesheet",
+		"title": "Clean Print Stylesheet (Hide Nav, Sidebar & Footers)",
+		"description": "Makes blog posts, invoices, and guides print cleanly on paper or Save-as-PDF.",
+		"category": "css",
+		"language": "css",
+		"editor_id": "css-default",
+		"location": "frontend",
+		"tags": [
+			"css",
+			"print",
+			"pdf"
+		],
+		"preview": "@media print {\n  header, footer, nav, aside, .wp-block-comments { display: none !important; }\n  body { background: #fff !important; color: #000 !important; }\n}",
+		"pro": true
+	},
+	{
+		"id": "pro-css-custom-scrollbar",
+		"title": "Minimal Modern Scrollbar Styling",
+		"description": "Styles vertical scrollbars cleanly across Chromium and Firefox browsers.",
+		"category": "css",
+		"language": "css",
+		"editor_id": "css-default",
+		"location": "frontend",
+		"tags": [
+			"css",
+			"scrollbar",
+			"ui"
+		],
+		"preview": "html { scrollbar-width: thin; scrollbar-color: #94a3b8 transparent; }",
+		"pro": true
+	},
+	{
+		"id": "pro-scss-fluid-type-scale",
+		"title": "Fluid Clamp Typography Scale (SCSS)",
+		"description": "Uses CSS clamp() across headings and body text for smooth responsive typography from mobile to 4K.",
+		"category": "css",
+		"language": "scss",
+		"editor_id": "scss-default",
+		"location": "frontend",
+		"tags": [
+			"scss",
+			"typography",
+			"clamp"
+		],
+		"preview": "$headings: (h1: clamp(2rem, 4vw, 3.25rem), h2: clamp(1.5rem, 3vw, 2.25rem));...",
+		"pro": true
+	},
+	{
+		"id": "pro-js-reading-progress-bar",
+		"title": "Reading Progress Bar on Single Blog Posts",
+		"description": "Shows a sleek top scroll progress indicator bar on long articles.",
+		"category": "js",
+		"language": "js",
+		"editor_id": "js-body-closing",
+		"location": "post",
+		"tags": [
+			"js",
+			"blog",
+			"ux",
+			"progress"
+		],
+		"preview": "(function(){ var bar = document.createElement('div'); bar.style.cssText = 'position:fixed;top:0;left:0;height:3px;background:#2563eb;...",
+		"pro": true
+	},
+	{
+		"id": "pro-js-cookie-consent-banner",
+		"title": "Zero-Dependency Cookie Consent Notice Bar",
+		"description": "Remembers dismissal in localStorage without slowing down your site with heavy cookie plugins.",
+		"category": "js",
+		"language": "html",
+		"editor_id": "html-body-closing",
+		"location": "frontend",
+		"tags": [
+			"cookies",
+			"gdpr",
+			"banner"
+		],
+		"preview": "<div id=\"ck-cookie-bar\" hidden>...We use essential cookies to keep this site fast &amp; reliable...",
+		"pro": true
+	},
+	{
+		"id": "pro-js-copy-code-buttons",
+		"title": "Click-to-Copy Button on Code Pre Blocks",
+		"description": "Adds a one-click Copy button to every <pre> code block on tutorial and documentation posts.",
+		"category": "js",
+		"language": "js",
+		"editor_id": "js-body-closing",
+		"location": "frontend",
+		"tags": [
+			"js",
+			"code",
+			"clipboard",
+			"docs"
+		],
+		"preview": "document.querySelectorAll('pre').forEach(function(pre){ ... navigator.clipboard.writeText(pre.innerText) ... });",
+		"pro": true
+	},
+	{
+		"id": "pro-js-external-confirm-modal",
+		"title": "Automatic Anchor Offset for Sticky Headers",
+		"description": "Scrolls #anchor targets cleanly below sticky headers using CSS scroll-margin-top.",
+		"category": "css",
+		"language": "css",
+		"editor_id": "css-default",
+		"location": "frontend",
+		"tags": [
+			"css",
+			"anchors",
+			"sticky"
+		],
+		"preview": "[id] { scroll-margin-top: 90px; }",
+		"pro": true
+	},
+	{
+		"id": "pro-js-auto-hide-alerts",
+		"title": "Click-to-Highlight Anchor Heading Links",
+		"description": "Briefly highlights target sections when visitors navigate via deep anchor links.",
+		"category": "js",
+		"language": "js",
+		"editor_id": "js-body-closing",
+		"location": "frontend",
+		"tags": [
+			"js",
+			"anchors",
+			"ux"
+		],
+		"preview": "window.addEventListener('hashchange', function(){ ... el.style.outline = '2px solid #2563eb' ... });",
+		"pro": true
+	},
+	{
+		"id": "pro-js-table-of-contents",
+		"title": "Auto-Generated Article Table of Contents (JS + HTML)",
+		"description": "Automatically builds a clickable H2/H3 Table of Contents inside <div id=\"ck-toc\"></div> before posts.",
+		"category": "js",
+		"language": "html",
+		"editor_id": "html-body-closing",
+		"location": "auto_insert",
+		"auto_insert": "before_content",
+		"tags": [
+			"toc",
+			"blog",
+			"seo",
+			"navigation"
+		],
+		"preview": "<div id=\"ck-toc\" hidden><strong>In this article</strong><ul id=\"ck-toc-list\"></ul></div>...",
+		"pro": true
+	},
+	{
+		"id": "pro-js-sticky-mobile-cta",
+		"title": "Sticky Mobile Bottom CTA Bar",
+		"description": "Displays a thumb-friendly conversion bar at the bottom of mobile viewports (<768px).",
+		"category": "js",
+		"language": "html",
+		"editor_id": "html-body-closing",
+		"location": "frontend",
+		"tags": [
+			"mobile",
+			"cta",
+			"conversion"
+		],
+		"preview": "<div class=\"ck-mobile-cta\"><a href=\"/contact/\">Get Started Today &rarr;</a></div>...",
+		"pro": true
+	},
+	{
+		"id": "pro-js-countdown-promo-bar",
+		"title": "Top Announcement Promo Bar",
+		"description": "Clean site-wide announcement strip at the top of the body with close button.",
+		"category": "js",
+		"language": "html",
+		"editor_id": "html-body-opening",
+		"location": "frontend",
+		"tags": [
+			"promo",
+			"banner",
+			"announcement"
+		],
+		"preview": "<div id=\"ck-promo-strip\" style=\"background:#111827;color:#fff;text-align:center;padding:8px 16px;\">...",
+		"pro": true
+	}
+]

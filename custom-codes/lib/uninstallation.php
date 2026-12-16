@@ -72,6 +72,7 @@ function codes_fs_uninstall_cleanup() {
 		);
 
 		foreach ( $codes_posts as $codes_post ) {
+			delete_option( '_codes_revisions_' . $codes_post->ID );
 			wp_delete_post( $codes_post->ID, true );
 		}
 
@@ -94,12 +95,17 @@ function codes_fs_uninstall_cleanup() {
 	delete_option( '_codes_admin_bar' );
 	delete_option( '_codes_initial_editor' );
 
-	// DELETE AI OPTIONS.
+	// DELETE AI & NOTICE OPTIONS.
 	delete_option( '_codes_ai_provider' );
 	delete_option( '_codes_openai_key' );
 	delete_option( '_codes_google_key' );
 	delete_option( '_codes_google_models' );
 	delete_option( '_codes_openai_models' );
 	delete_option( 'codes_ai_notice_dismissed' );
+	delete_option( '_codes_installed_at' );
+	delete_option( '_codes_v26_promo_dismissed' );
+	delete_option( '_codes_loyalty_offer_dismissed' );
+	delete_option( '_codes_review_notice_status' );
+	delete_option( '_codes_review_notice_snooze_until' );
 }
 codes_fs()->add_action( 'after_uninstall', 'codes_fs_uninstall_cleanup' );

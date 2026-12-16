@@ -1,154 +1,116 @@
-=== CodeKit - Custom Codes Editor  ===
+=== CodeKit - Custom Codes Editor ===
 Contributors: bilaltas, atakanoz
 Tags: code snippets, custom css, custom js, header footer, php snippets
 Requires at least: 4.9.8
 Donate link: https://www.codekitwp.com/
 Requires PHP: 7.0
 Tested up to: 7.2
-Stable tag: 2.6.0
+Stable tag: 3.0.0
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.txt
 
 File-based custom CSS, SCSS, JavaScript, HTML & PHP code snippets editor with responsive breakpoints, Safe Mode, and AI assistant.
 
 == Description ==
-Add custom **SASS, CSS, JS, PHP and HTML** codes to your WordPress websites with the most advanced, yet simple custom code editor ever. **Now with AI superpowers!** Generate, fix, and optimize your code with Google Gemini or OpenAI. Changing the look of your website and adding new functions have never been easier.
+**A developer-grade WordPress custom code editor & snippet manager — built with clean native files instead of fragile `eval()`.** Write and organize **CSS, SCSS, JavaScript, HTML & PHP** right inside WordPress, with **PHP Pre-Save Syntax Validation & Automatic Crash Guard**, responsive breakpoint tabs, and an embedded **90-Template Snippet Library** (15 Free + 75 PRO).
 
-By using CodeKit plugin, you can **create code blocks for different languages** and maintain them in separate blocks just like you do with your posts. With the power of our integrated IDE, you can add codes with syntax highlighting, emmet feature and autocomplete. The features also provide continuous development and urgent deployment of **codes without effort.** It is actually just like your favorite code editor.
+Upgrade to **CodeKit PRO** to unlock **AI Code Assistant** (Google Gemini & OpenAI with 1-click "Fix with AI"), **Shortcodes & WooCommerce Auto-Insert**, **Smart Conditional Logic**, **Code Revisions & Side-by-Side Diffs**, **Portable JSON Export/Import**, and **4 extra preprocessors** (LESS, Stylus, CoffeeScript, PUG) — backed by a **7-day free trial (no card required)** and **One-Time Lifetime plans**.
 
+= Why Developers & Site Owners Choose CodeKit =
+CodeKit brings an integrated IDE directly into WordPress while storing compiled assets safely via the WordPress Filesystem API:
 
-== Endless Possibilities ==
-CodeKit is one of the most versatile and functional custom codes plugin in the market. It supports various languages as well as providing options to deploy your code in different WordPress hooks by default. The core IDE functions also provide a smooth transition from your code editor and allow you to create and maintain different codes with ease.
+* **Generate, fix, and optimize** snippets inline with AI (PRO)
+* Add **Google Analytics (GA4)**, **Meta Pixel**, or **Google Tag Manager** cleanly to `<head>` / `<body>`
+* Customize global or page-specific **CSS / SCSS** styles across desktop, tablet, and mobile breakpoints
+* Embed reusable **HTML blocks**, structured **JSON-LD SEO schema**, or interactive **JavaScript**
+* Run custom **PHP functions** safely without touching your theme's `functions.php` — protected by pre-save syntax checks and Crash Guard
+* Start fast from **90 tested templates** or deploy instant fixes with zero page reloads
 
-If you want to:
+= Supported Languages & Responsive Breakpoints =
+Write and compile **9 languages & preprocessors** in one unified editor:
 
-* **Generate, fix, and optimize** your custom codes with AI
-* Add **Google Analytics (GA)** code to your website
-* Add **Google Tag Manager (GTM)** code to your website
-* Add **custom JavaScript** codes to your website
-* Add **custom CSS or SCSS codes** to your website
-* Change the overall style of your website
-* Customize the style of your website for different mobile devices
-* Add **static HTML blocks** on your website
-* Add **new PHP functions** in your functions.php
-* Implement instant code changes in case of an urgency
+* **Free:** CSS, SCSS (with source maps), JavaScript, HTML, PHP
+* **PRO:** LESS, Stylus, CoffeeScript, PUG
+* **Device Breakpoint Tabs (CSS/SCSS/LESS/Stylus):** Author responsive styles visually for **Desktop**, **Tablet Landscape**, **Tablet Portrait**, **Mobile Landscape**, **Mobile Portrait**, and **Retina Displays** — with customizable media queries and Desktop-First / Mobile-First output order.
+* **Flexible Hook Locations:** Output code across **Frontend**, **Admin Area** (role-filtered), **Login Screen**, **Everywhere**, or **Nowhere** (`<head>`, after `<body>`, or before `</body>`).
 
-Then, CodeKit is just what you need. Install in a few minutes, develop and deploy in a few seconds.
+= Free Features =
+* **IDE-Grade CodeMirror Editor:** Syntax highlighting, **Editor Code Folding**, **Smart Autocomplete Hints** (CSS, SCSS, JS, HTML & ~120 WordPress/WooCommerce/PHP APIs), Auto-Closing Tags, and **Emmet** abbreviations (`Tab`)
+* **Fast Saving & Asset Pipeline:** **Instant Save** (AJAX save without page reload), `Cmd/Ctrl + S` keyboard shortcut, optional save chime, and cache-proof versioned files
+* **Editor Customization:** 5 editor themes (Dark, Light, Monokai, MDN, Neo), adjustable font size & tab/space indentation, Full-Screen mode, and compiled Output Preview
+* **PHP Pre-Save Syntax Check & Automatic Crash Guard:** Validates PHP syntax before writing to disk and automatically pauses fatal runtime snippets as drafts instead of crashing your site — plus instant `?codes_safemode` recovery
+* **Embedded Snippet Library:** **15 ready-to-use Free starter templates** (GA4, Meta Pixel, Hide Admin Bar, Safe SVG Uploads, Disable XML-RPC, Smooth Scroll, Clean Login UI, and more)
 
-== Robust Code Editor ==
-CodeKit is intended for novice as well as professional users, and it allows you to add simple code blocks alongside helping you with development or deployment in case of an urgency.
+= CodeKit PRO Features =
+* **AI Code Generation, Fix & Optimization:** Native Google Gemini (`gemini-flash-latest`) & OpenAI (`gpt-5-mini`) support with your own API keys — including 1-click **"Fix with AI"** directly on error banners
+* **Shortcodes & WooCommerce Auto-Insert:** Embed snippets anywhere with `[codekit id="..."]` or auto-insert inside post content, excerpts, after Nth paragraph, and across **9 WooCommerce Product, Cart, Checkout & Thank-You hooks**
+* **Smart Conditional Logic Builder:** Visual `AND` / `OR` targeting rules for URL paths/Regex, login status, user roles, mobile vs. desktop, date schedules, and WooCommerce states
+* **Code Revisions & Side-by-Side Diffs:** Automatic history (up to **20 snapshots** per snippet) with line-by-line comparison and 1-click safe restore
+* **Portable JSON Export & Import:** Migrate snippets, locations, and conditional rules between staging and client sites with zero external cloud lock-in
+* **75+ Ready-to-Use PRO Snippet Templates:** Curated WooCommerce conversion boosters, JSON-LD SEO schema, performance tuning, security hardening, and modern CSS/JS patterns
+* **Scalable AJAX Locations, Includes & Code Groups:** Target specific Pages, Posts, Post Types, Terms, Taxonomies, or Templates; combine snippets or external CDN libraries via Includes; organize with Code Groups
+* **Extra Preprocessors & Priority Support:** Unlock LESS, Stylus, CoffeeScript, and PUG compilation plus priority email support at `support@codekitwp.com`
 
-== AI Features ==
-* **Code Generation**: Ask AI to write code for you.
-* **Code Fix**: Let AI fix your syntax errors or bugs.
-* **Code Optimization**: Optimize your code for better performance.
-* **Supports Google Gemini & OpenAI**: Use your own API keys.
-
-== LANGUAGE BASED FEATURES: ==
-
-== CSS/SCSS/SASS ==
-* Add custom styles for specific pages and posts
-* Add custom styles for specific devices and resolutions
-* Styles for Desktop
-* Styles for Tablet (Landscape)
-* Styles for Tablet (Portrait)
-* Styles for Phone (Landscape)
-* Styles for Phone (Portrait)
-* Styles for Retina Displays
-
-== JavaScript ==
-* Add custom JavaScript for specific pages and posts
-* Add custom JavaScript to wp_head
-* Add custom JavaScript to after wp_body
-* Add custom JavaScript to before wp_body
-
-== HTML ==
-* Add custom HTML to wp_head
-* Add custom HTML to after wp_body tag
-* Add custom HTML to before wp_body tag
-
-== PHP ==
-*  Add custom PHP codes directly to functions.php
-
-
-== CORE FEATURES: ==
-* Separated tabs to keep everything clean and manageable
-* Amazing syntax highlighting
-* `Command + S` to save
-* Emmet abbreviations autocomplete with `Tab` key
-* Supports tabs, spaces and line numbers just like your IDE
-* Shows output for you to see the code after the compilation process
-* 4+ theme options including Dark Theme and Light Theme
-* Adjust font size and spaces
-* Save your code without refresh (with AJAX)
-* Cache-proof code release each time you save
-* Play notification sound when saved
-* Access all the codes through Toolbar
-* Full-Screen Editor mode
-* Shortcuts (such as Find Code and Comment Line)
-
-=== Pro Version ===
-Want to level up your WordPress workflow? CodeKit PRO includes a **7-day free trial (no credit card required)**, Annual and One-Time **Lifetime plans**, and a **7-day money-back guarantee**.
-
-== Pro Features
-* AI Code Generation, Fix & Optimization (Google Gemini & OpenAI)
-* Advanced Code Release Locations (Pages, Posts, Post Types, Terms, Taxonomies, Templates)
-* Editor Code Folding & Autocomplete Hints
-* Custom Code Includes (combine snippets or include CDN URLs)
-* Custom Code Groups / Categories
-* Extra Languages (LESS, Stylus, CoffeeScript, PUG)
-* Priority Email Support (support@codekitwp.com)
-
-Simply install CodeKit and start your **7-day free trial** or view Annual & Lifetime plans under *Codes -> Upgrade*!
-
+= Try CodeKit PRO Risk-Free =
+Start your **7-day free trial (no credit card required)** directly inside WordPress under *Codes -> Upgrade*, or explore **Annual & One-Time Lifetime plans** (all covered by a **7-day money-back guarantee**) at [codekitwp.com/pricing](https://www.codekitwp.com/pricing/).
 
 == Installation ==
-1. Login to your website and go to the Plugins section of your admin panel.
-2. Click the Add New button.
-3. Under Install Plugins, click the Upload link.
-4. Select the plugin zip file (custom-codes.zip) from your computer then click the Install Now button.
-5. You should see a message stating that the plugin was installed successfully.
-6. Click the Activate Plugin link.
+1. In your WordPress admin dashboard, go to **Plugins -> Add New**, search for **CodeKit - Custom Codes Editor**, click **Install Now**, and then **Activate**.
+2. Open **Codes** in your WordPress admin sidebar to create your first custom code snippet or browse ready-to-use templates under **Codes -> Snippet Library**.
+
+*Manual ZIP installation:* Download `custom-codes.zip`, go to **Plugins -> Add New -> Upload Plugin**, select the `.zip` file, click **Install Now**, and click **Activate Plugin**.
 
 == Frequently Asked Questions ==
 
-= Can I change the language of the editor while I am writing codes in another language?
-Yes, you can change the language of the editor. Previous editor contents will be stored to be able to switch back.
+= Can I change a snippet's language after writing code in another language? =
+Yes. Switching languages preserves your previously saved editor files so you can switch back anytime without losing work.
 
-= How can I see the output of my codes?
-You can use the Output function. The Output button is at the bottom-right side of the IDE.
+= How can I inspect the compiled CSS or minified output? =
+Click **Show Output** on the bottom-right toolbar of the IDE to view the compiled output file live.
 
-= How do I get more information about the shortcuts?
-Simply hover over the “?” icon while adding/editing your code blocks.
+= How do I view keyboard shortcuts inside the editor? =
+Hover over the **?** icon in the top-right corner of the CodeKit editor toolbar.
 
-= Will my custom codes be deleted after uninstalling the plugin? =
-No, it will not unless you uncheck the "Store custom CSS/JS after uninstall" option on settings.
+= Will my custom code files be deleted if I uninstall the plugin? =
+No — CodeKit preserves your custom code directory (`wp-content/custom_codes/`) by default unless you disable **"Store custom CSS/JS after uninstall"** in **Codes -> Settings -> Plugin**.
 
-= A red cross appears when I try to save. What is the problem? =
-Just mouseover the cross sign and see the error message.
+= A red cross appears when I try to save. What should I do? =
+Hover over the red cross icon on the top toolbar to read the exact syntax or compile error message. PRO users can also click **Fix with AI** next to the icon to resolve the error automatically.
 
-= I'm unable to access to the site because of a PHP custom code error. How can I fix it? =
-CodeKit has a "Safe Mode" feature which you can enter the site without CodeKit customizations. You can simply add "codes_safemode" query string to any URL to disable them temporarily. So, you can fix the error online.
+= What happens if a PHP snippet has a syntax or runtime fatal error? =
+CodeKit validates PHP syntax *before* saving (`token_get_all`), blocking malformed code before it hits disk. For runtime fatals, **Automatic Crash Guard** catches errors and automatically pauses the broken snippet as a draft so you aren't locked out. You can also append `?codes_safemode` to any frontend or `/wp-admin/` URL to temporarily bypass all CodeKit snippets.
 
-= I am experiencing a different issue that is not covered here. How can I reach you? =
-Free plugin users can open a topic anytime on our WordPress.org support forum. CodeKit PRO customers and pre-sale inquiries receive priority email support at `support@codekitwp.com`.
+= Can I export my snippets to move them to another WordPress site? =
+Yes. CodeKit PRO includes **Portable JSON Export & Import** (under **Codes -> Settings -> Import / Export** and All Codes bulk actions) to back up and migrate snippets, locations, and conditional rules cleanly.
 
 = Can I try CodeKit PRO before buying? =
-Yes! You can activate a **7-day free trial (no credit card required)** directly inside WordPress under *Codes -> Upgrade*, or start from the AI/PRO upgrade prompts. Every purchase is also backed by a **7-day money-back guarantee**.
+Yes! Activate a **7-day free trial (no credit card required)** inside WordPress under **Codes -> Upgrade**, or grab an Annual or One-Time Lifetime license backed by our **7-day money-back guarantee** at [codekitwp.com/pricing](https://www.codekitwp.com/pricing/).
 
-= How can I see all Pro features and grab my license? =
-Visit [codekitwp.com/pricing](https://www.codekitwp.com/pricing/) for Annual and One-Time Lifetime plans, or click *Codes -> Upgrade* inside your WordPress admin.
+= Where can I get support? =
+Free users can open a topic anytime on our WordPress.org support forum. CodeKit PRO customers and pre-sale inquiries receive priority email support at `support@codekitwp.com`.
 
 == Screenshots ==
-1. Codes list
-2. Sample SCSS editor
-3. Sample HTML editor
-4. Sample PHP editor
-5. Editor settings
-6. Style settings
-7. Plugin settings
+1. All Codes overview showing snippet languages, target locations, clickable shortcodes, conditional indicators, and Browse 90 Templates
+2. Integrated IDE with responsive SCSS breakpoint tabs, code folding, smart autocomplete hints, Snippet Library shortcut, and Ask AI
+3. Smart Conditional Logic AND/OR rule builder for URLs, roles, devices, dates, and WooCommerce states
+4. Shortcode and WooCommerce Auto-Insert placement sidebar alongside the PHP editor with Crash Guard protection
+5. Automatic Code Revisions table with side-by-side line-by-line diff viewer and 1-click safe restore
+6. Embedded 90-Template Snippet Library (15 Free Starter + 75 PRO WooCommerce, SEO, Performance & Security templates)
+7. AI Code Assistant modal powered by Google Gemini and OpenAI
+8. Modern CodeKit Settings & Portable JSON Export/Import screen
 
 == Changelog ==
+= 3.0.0 (2026-12-15 22:41 EET) =
+* Moved Editor Code Folding, Smart Autocomplete Hints (CSS/SCSS, JS, HTML & WordPress PHP), and Auto-Closing Tags to Free so every user gets an IDE-grade editor out of the box
+* Upgraded AI assistant defaults (`gemini-flash-latest`, `gpt-5-mini`), reasoning/GPT-5+ model compatibility, newest-first model sorting, and added Refresh Models buttons in Settings -> AI
+* Polished Settings usability (`Instant Save`, contextual help tooltips, prefilled diagnostic Priority Support links), Smart Conditional Logic cards, Includes table column widths, and Code Groups responsive headers
+* Added PHP pre-save syntax validation (`token_get_all`) and automatic `Throwable` / shutdown crash guard that safely pauses broken PHP snippets as drafts instead of crashing sites
+* Added inline "Fix with AI" action next to editor error indicators and runtime crash banners
+* Added Curated Snippet Library (*Codes -> Snippet Library*) with 90 ready-to-use templates (15 Free starter + 75 PRO across WooCommerce, SEO/Schema, Performance, Security, CSS/SCSS & JS)
+* Added PRO Shortcode (`[codekit id="123"]`) and Auto-Insert placement for post content, after Nth paragraph, excerpts, and 9 WooCommerce Product/Cart/Checkout/Thank-You hooks
+* Added PRO Smart Conditional Logic AND/OR rule builder (URL, Login State, User Role, Device, Date Schedule, WooCommerce state) and scalable AJAX Page/Post/Term location pickers
+* Added PRO Code Revisions (up to 20 snapshots per snippet with side-by-side diff and 1-click restore) and portable JSON Export/Import in Settings and bulk actions
+
 = 2.6.0 (2026-12-15 22:13 EET) =
 * Added 7-day no-card Free Trial support for CodeKit PRO via Freemius
 * Scoped plugin notices strictly to CodeKit admin screens (removing global dashboard clutter)
@@ -500,6 +462,9 @@ Visit [codekitwp.com/pricing](https://www.codekitwp.com/pricing/) for Annual and
 * Initial commit
 
 == Upgrade Notice ==
+
+= 3.0.0 =
+Major upgrade! Adds PHP Syntax Check & Automatic Crash Guard, 90-Template Snippet Library, PRO Shortcodes/WooCommerce Auto-Insert, Smart Conditional Logic, Code Revisions & Diff Viewer, and brings Code Folding, Smart Autocomplete Hints & Auto-Closing Tags to all Free users.
 
 = 2.5.0 =
 CodeKit now has AI superpowers! Generate, fix, and optimize your custom codes with Google Gemini or OpenAI.

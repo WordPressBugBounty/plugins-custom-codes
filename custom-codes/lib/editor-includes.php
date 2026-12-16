@@ -16,19 +16,24 @@ function codes_load_sources() {
     if ( !$post || 'custom-code' !== $post->post_type ) {
         return;
     }
+    $is_script_debug = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG;
+    $script_path = CODES_PLUGIN_DIR . '/assets/script/script.min.js';
+    $script_ver = ( $is_script_debug && file_exists( $script_path ) ? (string) filemtime( $script_path ) : CODES_VERSION );
     wp_register_script(
         'codes_scripts',
         CODES_PLUGIN_URL . 'assets/script/script.min.js',
         array('jquery'),
-        CODES_VERSION,
+        $script_ver,
         true
     );
     // Register the main style.
+    $style_path = CODES_PLUGIN_DIR . '/assets/style/style.css';
+    $style_ver = ( $is_script_debug && file_exists( $style_path ) ? (string) filemtime( $style_path ) : CODES_VERSION );
     wp_register_style(
         'codes_styles',
         CODES_PLUGIN_URL . 'assets/style/style.css',
         array(),
-        CODES_VERSION
+        $style_ver
     );
 }
 
@@ -37,7 +42,12 @@ add_action( 'admin_enqueue_scripts', 'codes_load_sources' );
  * Bring data to frontend.
  */
 function codes_bring_data() {
-    global $post, $codes_lang_groups, $codes_langs;
+    global 
+        $post,
+        $codes_lang_groups,
+        $codes_langs,
+        $wp_roles
+    ;
     // Early exit if on another post type.
     if ( !$post || 'custom-code' !== $post->post_type ) {
         return;
@@ -61,6 +71,7 @@ function codes_bring_data() {
         'userIndent'         => ( get_user_meta( get_current_user_id(), '_codes_indent', true ) === '' ? 'space-4' : get_user_meta( get_current_user_id(), '_codes_indent', true ) ),
         'custom_codes_uri'   => CODES_FOLDER_URL,
         'lastEditedText'     => codes_last_edited_text( $post ),
+        'lastRuntimeError'   => get_post_meta( $post->ID, '_codes_last_error', true ),
         'ajaxSave'           => get_option( '_codes_ajax' ),
         'playSound'          => get_option( '_codes_sound' ),
         'commandS'           => get_option( '_codes_shortcut' ),

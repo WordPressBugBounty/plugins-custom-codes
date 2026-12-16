@@ -28,6 +28,15 @@ function codes_settings_menu() {
 
 add_action( 'admin_menu', 'codes_settings_menu' );
 /**
+ * Print an accessible inline help tooltip icon on settings labels.
+ *
+ * @param string $tooltip Tooltip explanation text.
+ */
+function codes_the_settings_help_tip(  $tooltip  ) {
+    printf( ' <span class="codes-help-tip" tabindex="0" role="note" aria-label="%1$s" data-tip="%1$s"><span class="dashicons dashicons-editor-help" aria-hidden="true"></span></span>', esc_attr( $tooltip ) );
+}
+
+/**
  * Settings page content.
  */
 function codes_settings_page() {
@@ -63,7 +72,9 @@ function codes_settings_page() {
 					<?php 
     if ( codes_can_use_pro() ) {
         ?>
-						<a href="mailto:support@codekitwp.com?subject=CodeKit%20PRO%20Support"><?php 
+						<a href="<?php 
+        echo esc_url( codes_get_priority_support_mailto() );
+        ?>"><?php 
         echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-support.svg' ), codes_svg_args() );
         ?> <?php 
         esc_html_e( 'Priority Support', 'custom-codes' );
@@ -99,14 +110,12 @@ function codes_settings_page() {
 			<a href="#plugin-settings"><?php 
     esc_html_e( 'Plugin', 'custom-codes' );
     ?></a>
-			<a href="#ai-settings">
-				<span class="codes-badge-new" style="margin-left: 0; margin-right: 5px;"><?php 
-    esc_html_e( 'New', 'custom-codes' );
-    ?></span>
-				<?php 
+			<a href="#ai-settings"><?php 
     esc_html_e( 'AI', 'custom-codes' );
-    ?>
-			</a>
+    ?></a>
+			<a href="#import-export"><?php 
+    esc_html_e( 'Import / Export', 'custom-codes' );
+    ?></a>
 			<a href="#pro"><?php 
     esc_html_e( 'PRO Version', 'custom-codes' );
     ?></a>
@@ -156,11 +165,20 @@ function codes_settings_page() {
 
 				<table class="form-table editor-settings">
 					<tr>
-						<th scope="row"><?php 
+						<th scope="row">
+							<?php 
     echo wp_kses( $registered_settings['_codes_ajax']['description'], array(
         'br' => true,
     ) );
-    ?></th>
+    ?>
+							<?php 
+    codes_the_settings_help_tip( __( 'Saves and compiles your code asynchronously via AJAX without reloading the WordPress post screen or losing your cursor position.', 'custom-codes' ) );
+    ?>
+							<br>
+							<p class="description"><small><?php 
+    esc_html_e( 'No page reload', 'custom-codes' );
+    ?></small></p>
+						</th>
 						<td>
 
 							<fieldset>
@@ -186,9 +204,13 @@ function codes_settings_page() {
     echo wp_kses( $registered_settings['_codes_sound']['description'], array(
         'br' => true,
     ) );
-    ?> <br>
+    ?>
+							<?php 
+    codes_the_settings_help_tip( __( 'Plays a subtle confirmation chime whenever Instant Save succeeds so you get feedback without glancing up.', 'custom-codes' ) );
+    ?>
+							<br>
 							<p class="description"><small><?php 
-    esc_html_e( 'Only works if AJAX saver enabled', 'custom-codes' );
+    esc_html_e( 'Only works when Instant Save is enabled', 'custom-codes' );
     ?></small></p>
 						</th>
 						<td>
@@ -211,11 +233,16 @@ function codes_settings_page() {
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php 
+						<th scope="row">
+							<?php 
     echo wp_kses( $registered_settings['_codes_shortcut']['description'], array(
         'br' => true,
     ) );
-    ?></th>
+    ?>
+							<?php 
+    codes_the_settings_help_tip( __( 'Captures Cmd+S (Mac) or Ctrl+S (Windows/Linux) inside the code editor to trigger save instead of the browser Save Page dialog.', 'custom-codes' ) );
+    ?>
+						</th>
 						<td>
 
 							<fieldset>
@@ -236,11 +263,16 @@ function codes_settings_page() {
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php 
+						<th scope="row">
+							<?php 
     echo wp_kses( $registered_settings['_codes_emmet']['description'], array(
         'br' => true,
     ) );
-    ?></th>
+    ?>
+							<?php 
+    codes_the_settings_help_tip( __( 'Lets you type shorthand CSS/HTML expressions like df+Tab or div.card>h3+Tab and press Tab to expand full code.', 'custom-codes' ) );
+    ?>
+						</th>
 						<td>
 
 							<fieldset>
@@ -278,9 +310,14 @@ function codes_settings_page() {
 
 				<table class="form-table style-settings">
 					<tr>
-						<th scope="row"><?php 
+						<th scope="row">
+							<?php 
     esc_html_e( 'Initial Editor Tab', 'custom-codes' );
-    ?></th>
+    ?>
+							<?php 
+    codes_the_settings_help_tip( __( 'Choose whether opening a CSS/SCSS/LESS/Stylus snippet focuses the first screen-size tab or the Global media-query-free tab.', 'custom-codes' ) );
+    ?>
+						</th>
 						<td>
 
 							<fieldset>
@@ -309,11 +346,16 @@ function codes_settings_page() {
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php 
+						<th scope="row">
+							<?php 
     echo wp_kses( $registered_settings['_codes_output_order']['description'], array(
         'br' => true,
     ) );
-    ?></th>
+    ?>
+							<?php 
+    codes_the_settings_help_tip( __( 'Controls the responsive breakpoint cascade order in compiled CSS (Mobile First with min-width or Desktop First with max-width).', 'custom-codes' ) );
+    ?>
+						</th>
 						<td>
 
 							<fieldset>
@@ -521,11 +563,16 @@ function codes_settings_page() {
 
 				<table class="form-table plugin-settings">
 					<tr>
-						<th scope="row"><?php 
+						<th scope="row">
+							<?php 
     echo wp_kses( $registered_settings['_codes_admin_bar']['description'], array(
         'br' => true,
     ) );
-    ?></th>
+    ?>
+							<?php 
+    codes_the_settings_help_tip( __( 'Adds a quick Custom Codes dropdown menu to the top WordPress admin bar for one-click access from both wp-admin and the frontend.', 'custom-codes' ) );
+    ?>
+						</th>
 						<td>
 
 							<fieldset>
@@ -546,11 +593,16 @@ function codes_settings_page() {
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php 
+						<th scope="row">
+							<?php 
     echo wp_kses( $registered_settings['_codes_store']['description'], array(
         'br' => true,
     ) );
-    ?></th>
+    ?>
+							<?php 
+    codes_the_settings_help_tip( __( 'Preserves your custom code posts, settings, and compiled files in wp-content/custom_codes if you delete the plugin, so reinstalling later keeps everything intact.', 'custom-codes' ) );
+    ?>
+						</th>
 						<td>
 
 							<fieldset>
@@ -590,11 +642,11 @@ function codes_settings_page() {
     $is_premium = codes_can_use_pro();
     $disabled = ( $is_premium ? '' : 'disabled' );
     $google_models = get_option( '_codes_google_models', array(
-        'selected' => 'gemini-2.5-flash',
+        'selected' => 'gemini-flash-latest',
         'list'     => array(),
     ) );
     $openai_models = get_option( '_codes_openai_models', array(
-        'selected' => 'gpt-4o',
+        'selected' => 'gpt-5-mini',
         'list'     => array(),
     ) );
     ?>
@@ -619,7 +671,7 @@ function codes_settings_page() {
     echo ( get_option( '_codes_ai_provider' ) === 'openai' ? 'checked' : '' );
     ?> <?php 
     echo esc_attr( $disabled );
-    ?>> Open AI</label>
+    ?>> OpenAI</label>
 								</fieldset>
 							</td>
 						</tr>
@@ -657,38 +709,50 @@ function codes_settings_page() {
     ?>
 									</p>
 									<br>
-									<label>
-										<?php 
+									<div class="codes-ai-model-row">
+										<label>
+											<?php 
     esc_html_e( 'Default Model', 'custom-codes' );
     ?>:
-										<select name="_codes_google_models[selected]" class="google-models-select" <?php 
+											<select name="_codes_google_models[selected]" class="google-models-select" <?php 
     echo esc_attr( $disabled );
     ?>>
-											<?php 
+												<?php 
     if ( !empty( $google_models['list'] ) ) {
         ?>
-												<?php 
+													<?php 
         foreach ( $google_models['list'] as $model ) {
             ?>
-													<option value="<?php 
+														<option value="<?php 
             echo esc_attr( $model['id'] );
             ?>" <?php 
             selected( $google_models['selected'], $model['id'] );
             ?>><?php 
             echo esc_html( $model['name'] );
             ?></option>
-												<?php 
+													<?php 
         }
         ?>
-											<?php 
+												<?php 
     } else {
         ?>
-												<option value="gemini-2.5-flash" selected>gemini-2.5-flash</option>
-											<?php 
+													<option value="gemini-flash-latest" selected><?php 
+        esc_html_e( 'Gemini Flash (Latest)', 'custom-codes' );
+        ?></option>
+												<?php 
     }
     ?>
-										</select>
-									</label>
+											</select>
+										</label>
+										<button type="button" class="button codes-refresh-models" data-provider="google" <?php 
+    echo esc_attr( $disabled );
+    ?>><?php 
+    esc_html_e( 'Refresh Models', 'custom-codes' );
+    ?></button>
+									</div>
+									<p class="description codes-ai-model-hint"><small><?php 
+    esc_html_e( 'Fetches newly released Gemini models from your account when an API key is entered above.', 'custom-codes' );
+    ?></small></p>
 								</fieldset>
 							</td>
 						</tr>
@@ -719,42 +783,54 @@ function codes_settings_page() {
     ?>
 									</p>
 									<br>
-									<label>
-										<?php 
+									<div class="codes-ai-model-row">
+										<label>
+											<?php 
     esc_html_e( 'Default Model', 'custom-codes' );
     ?>:
-										<select name="_codes_openai_models[selected]" class="openai-models-select" <?php 
+											<select name="_codes_openai_models[selected]" class="openai-models-select" <?php 
     echo esc_attr( $disabled );
     ?>>
-											<?php 
+												<?php 
     if ( !empty( $openai_models['list'] ) ) {
         ?>
-												<?php 
+													<?php 
         foreach ( $openai_models['list'] as $model ) {
             ?>
-													<option value="<?php 
+														<option value="<?php 
             echo esc_attr( $model['id'] );
             ?>" <?php 
             selected( $openai_models['selected'], $model['id'] );
             ?>><?php 
             echo esc_html( $model['name'] );
             ?></option>
-												<?php 
+													<?php 
         }
         ?>
-											<?php 
+												<?php 
     } else {
         ?>
-												<option value="gpt-4o" selected>gpt-4o</option>
-											<?php 
+													<option value="gpt-5-mini" selected>gpt-5-mini</option>
+												<?php 
     }
     ?>
-										</select>
-									</label>
+											</select>
+										</label>
+										<button type="button" class="button codes-refresh-models" data-provider="openai" <?php 
+    echo esc_attr( $disabled );
+    ?>><?php 
+    esc_html_e( 'Refresh Models', 'custom-codes' );
+    ?></button>
+									</div>
+									<p class="description codes-ai-model-hint"><small><?php 
+    esc_html_e( 'Fetches newly released OpenAI models (GPT-5, o-series, GPT-4) from your account when an API key is entered above.', 'custom-codes' );
+    ?></small></p>
 								</fieldset>
 							</td>
 						</tr>
 					</table>
+
+					<div id="codes-ai-model-error" class="notice notice-error inline" style="display:none;margin:12px 0;"><p></p></div>
 
 					<?php 
     if ( !$is_premium ) {
@@ -819,15 +895,49 @@ function codes_settings_page() {
     ?></p>
 				</div>
 
-				<ul class="ul-disc" style="margin-bottom: 30px;">
+				<ul class="codes-pro-features-grid">
 					<li>
 						<b><?php 
-    esc_html_e( 'AI Code Generation, Fix & Optimization', 'custom-codes' );
+    esc_html_e( 'Shortcodes & WooCommerce Auto-Insert', 'custom-codes' );
     ?></b><span class="codes-badge-new" style="margin-top: -5px;"><?php 
     esc_html_e( 'New', 'custom-codes' );
     ?></span><br>
 						<small><?php 
-    esc_html_e( 'Use your Google AI Studio API key for free, or your own OpenAI API Key', 'custom-codes' );
+    esc_html_e( 'Embed snippets anywhere via [codekit id="..."] or auto-insert inside post content, after paragraphs, and across WooCommerce product, cart & checkout hooks.', 'custom-codes' );
+    ?></small>
+					</li>
+					<li>
+						<b><?php 
+    esc_html_e( 'Smart Conditional Logic & Scalable Picker', 'custom-codes' );
+    ?></b><span class="codes-badge-new" style="margin-top: -5px;"><?php 
+    esc_html_e( 'New', 'custom-codes' );
+    ?></span><br>
+						<small><?php 
+    esc_html_e( 'Build visual AND/OR rules for URLs, login state, user roles, mobile/desktop, date schedules, and WooCommerce states.', 'custom-codes' );
+    ?></small>
+					</li>
+					<li>
+						<b><?php 
+    esc_html_e( 'Code Revisions & Portable JSON Export/Import', 'custom-codes' );
+    ?></b><br>
+						<small><?php 
+    esc_html_e( 'Store up to 20 snapshots per snippet with side-by-side diffs, 1-click restore, and portable .json backups.', 'custom-codes' );
+    ?></small>
+					</li>
+					<li>
+						<b><?php 
+    esc_html_e( '75+ Ready-to-Use PRO Snippet Templates', 'custom-codes' );
+    ?></b><br>
+						<small><?php 
+    esc_html_e( '1-click templates for WooCommerce conversion, JSON-LD SEO schema, performance, security hardening & modern CSS/JS patterns.', 'custom-codes' );
+    ?></small>
+					</li>
+					<li>
+						<b><?php 
+    esc_html_e( 'AI Code Generation, Fix & Optimization', 'custom-codes' );
+    ?></b><br>
+						<small><?php 
+    esc_html_e( 'Use your Google AI Studio API key for free, or your own OpenAI API Key — plus inline Fix with AI on errors.', 'custom-codes' );
     ?></small>
 					</li>
 					<li>
@@ -836,14 +946,6 @@ function codes_settings_page() {
     ?></b><br>
 						<small><?php 
     esc_html_e( 'Just like you can write device-specific codes on CodeKit, you can write location specific codes as well.', 'custom-codes' );
-    ?></small>
-					</li>
-					<li>
-						<b><?php 
-    esc_html_e( 'Editor Code Folding', 'custom-codes' );
-    ?></b><br>
-						<small><?php 
-    esc_html_e( 'Collapse and expand code blocks for better code management.', 'custom-codes' );
     ?></small>
 					</li>
 					<li>
@@ -860,14 +962,6 @@ function codes_settings_page() {
     ?></b><br>
 						<small><?php 
     esc_html_e( 'Group your custom codes for better organization.', 'custom-codes' );
-    ?></small>
-					</li>
-					<li>
-						<b><?php 
-    esc_html_e( 'Editor Code Hints', 'custom-codes' );
-    ?></b><br>
-						<small><?php 
-    esc_html_e( 'Get code hints in the editor.', 'custom-codes' );
     ?></small>
 					</li>
 					<li>
@@ -903,7 +997,9 @@ function codes_settings_page() {
 					<b><?php 
         esc_html_e( 'Thank you for purchasing CodeKit PRO!', 'custom-codes' );
         ?></b><br><br>
-					<a href="mailto:support@codekitwp.com?subject=CodeKit%20PRO%20Support" class="button button-primary"><?php 
+					<a href="<?php 
+        echo esc_url( codes_get_priority_support_mailto() );
+        ?>" class="button button-primary"><?php 
         esc_html_e( 'Email Priority Support', 'custom-codes' );
         ?></a>
 					<a href="https://wordpress.org/support/plugin/custom-codes/reviews/#new-post" target="_blank" rel="noopener noreferrer" class="button" style="margin-left: 8px;"><?php 
@@ -951,7 +1047,7 @@ function codes_settings_page() {
 
 			</div>
 
-			<p class="submit" style="position: sticky; bottom: 0;">
+			<p class="submit">
 				<input type="submit" name="submit" id="submit" class="button button-primary" value="<?php 
     esc_html_e( 'Save Changes', 'custom-codes' );
     ?>">
@@ -959,6 +1055,107 @@ function codes_settings_page() {
 
 
 		</form>
+
+		<div id="import-export" class="tab-content">
+			<div class="section-title">
+				<h3 class="title"><?php 
+    esc_html_e( 'JSON Export & Import', 'custom-codes' );
+    ?></h3>
+				<p><?php 
+    esc_html_e( 'Migrate or back up custom codes between sites as portable JSON bundles — no external cloud account needed.', 'custom-codes' );
+    ?></p>
+			</div>
+
+			<?php 
+    $import_transient_key = 'codes_import_result_' . get_current_user_id();
+    $import_result = get_transient( $import_transient_key );
+    if ( is_array( $import_result ) ) {
+        delete_transient( $import_transient_key );
+        ?>
+				<div class="notice <?php 
+        echo ( empty( $import_result['errors'] ) ? 'notice-success' : 'notice-warning' );
+        ?> inline" style="margin: 0 0 16px;">
+					<p>
+						<?php 
+        printf( 
+            /* translators: 1: Imported count 2: Skipped count */
+            esc_html__( 'Imported %1$d code(s), skipped %2$d.', 'custom-codes' ),
+            intval( $import_result['imported'] ),
+            intval( $import_result['skipped'] )
+         );
+        ?>
+					</p>
+					<?php 
+        if ( !empty( $import_result['errors'] ) ) {
+            ?>
+						<ul class="ul-disc">
+							<?php 
+            foreach ( $import_result['errors'] as $err_line ) {
+                ?>
+								<li><?php 
+                echo esc_html( $err_line );
+                ?></li>
+							<?php 
+            }
+            ?>
+						</ul>
+					<?php 
+        }
+        ?>
+				</div>
+			<?php 
+    }
+    ?>
+
+			<?php 
+    if ( !codes_can_use_pro() ) {
+        ?>
+				<div class="codes-import-export-locked">
+					<h3><?php 
+        esc_html_e( 'Portable JSON Export & Import is a CodeKit PRO feature.', 'custom-codes' );
+        ?></h3>
+					<p><?php 
+        esc_html_e( 'Back up all your CSS, SCSS, JS, HTML, PHP snippets, locations, and conditional rules into a single .json file and restore them anywhere.', 'custom-codes' );
+        ?></p>
+					<p style="margin-top: 14px;">
+						<?php 
+        if ( codes_is_expired_pro() ) {
+            ?>
+							<a href="<?php 
+            echo esc_url( codes_fs()->get_upgrade_url() );
+            ?>" class="button button-primary"><?php 
+            esc_html_e( 'Renew / Activate License', 'custom-codes' );
+            ?></a>
+							<a href="<?php 
+            echo esc_url( codes_fs()->get_account_url() );
+            ?>" class="button" style="margin-left: 8px;"><?php 
+            esc_html_e( 'Account', 'custom-codes' );
+            ?></a>
+						<?php 
+        } else {
+            ?>
+							<a href="<?php 
+            echo esc_url( codes_get_pro_cta_url() );
+            ?>" class="button button-primary"><?php 
+            echo esc_html( codes_get_pro_cta_label() );
+            ?></a>
+							<a href="<?php 
+            echo esc_url( codes_fs()->get_upgrade_url() );
+            ?>" class="button" style="margin-left: 8px;"><?php 
+            esc_html_e( 'See Lifetime Plans', 'custom-codes' );
+            ?></a>
+						<?php 
+        }
+        ?>
+					</p>
+				</div>
+			<?php 
+    }
+    ?>
+
+			<?php 
+    ?>
+		</div>
 
 
 	</div> <!-- end .wrap -->
@@ -980,8 +1177,8 @@ function codes_settings_page() {
 				// Update form URL
 				$('#codes-settings-form').attr('action', 'options.php' + tabName);
 
-				// Hide submit button on PRO tab or AI tab (if upsell)
-				if ( tabName == "#pro" || (tabName == "#ai-settings" && $('.ai-upsell').length > 0) ) {
+				// Hide submit button on PRO, Import/Export, or locked AI tab
+				if ( tabName == "#pro" || tabName == "#import-export" || (tabName == "#ai-settings" && $('.ai-upsell').length > 0) ) {
 					$('.submit').addClass('hidden');
 				} else {
 					$('.submit').removeClass('hidden');
@@ -1070,11 +1267,13 @@ function codes_settings_styles(  $hook  ) {
         return;
     }
     // Admin Styles.
+    $style_path = CODES_PLUGIN_DIR . '/assets/style/settings.css';
+    $style_ver = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG && file_exists( $style_path ) ? (string) filemtime( $style_path ) : CODES_VERSION );
     wp_enqueue_style(
         'codes_settings_styles',
         CODES_PLUGIN_URL . 'assets/style/settings.css',
         null,
-        CODES_VERSION
+        $style_ver
     );
 }
 

@@ -40,6 +40,10 @@ function codes_column_content(  $column, $post_ID  ) {
             $language_text = ( 'Custom Functions' === $language_data->name ? 'PHP' : $language_data->name );
         }
         echo esc_html( $language_text );
+        $last_error = get_post_meta( $post_ID, '_codes_last_error', true );
+        if ( is_array( $last_error ) && !empty( $last_error['message'] ) ) {
+            echo ' <span class="codes-error-badge" title="' . esc_attr( $last_error['message'] ) . '">' . esc_html( ( !empty( $last_error['auto_paused'] ) ? __( 'Paused: Error', 'custom-codes' ) : __( 'Syntax Error', 'custom-codes' ) ) ) . '</span>';
+        }
         // Append the description.
         $post_excerpt = get_post( $post_ID )->post_excerpt;
         echo '<br><small class="description" style="' . (( empty( $post_excerpt ) ? 'opacity: 0.6; font-style: italic;' : '' )) . '">';
@@ -65,7 +69,7 @@ function codes_column_content(  $column, $post_ID  ) {
             // Append admin roles.
             $roles_text = __( 'All roles', 'custom-codes' );
             $admin_roles = get_post_meta( $post_ID, '_codes_adminroles', true );
-            if ( count( $admin_roles ) > 0 ) {
+            if ( is_array( $admin_roles ) && count( $admin_roles ) > 0 ) {
                 foreach ( $admin_roles as $key => $role ) {
                     if ( isset( $wp_roles->roles[$role] ) ) {
                         $admin_roles[$key] = translate_user_role( $wp_roles->roles[$role]['name'] );
@@ -130,12 +134,75 @@ add_action( 'load-edit.php', 'codes_edit_columns_load' );
  * SVG alignment.
  */
 function codes_admin_columns_svg_alignment() {
+    $screen = ( function_exists( 'get_current_screen' ) ? get_current_screen() : null );
+    if ( !$screen || 'edit-custom-code' !== $screen->id ) {
+        return;
+    }
     ?>
-	<style> .codes-location-column > svg { vertical-align: middle; } </style>
+	<style>
+		.codes-location-column > svg { width: 16px; height: 16px; vertical-align: text-bottom; }
+		.codes-error-badge { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 3px; background: #fcf0f1; color: #b32d2e; border: 1px solid #f0b7b8; font-size: 11px; font-weight: 600; vertical-align: middle; }
+		.codes-conditional-badge { display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 3px; background: #f0f0f1; color: #50575e; border: 1px solid #dcdcde; font-size: 11px; font-weight: 500; vertical-align: middle; }
+		.codes-list-shortcode { display: inline-block; margin-top: 4px; cursor: pointer; font-size: 11px; user-select: all; }
+		.codes-list-shortcode:hover { background: #f0f6fc; color: #135e96; }
+		body.post-type-custom-code select:not([multiple]) {
+			-webkit-appearance: none;
+			-moz-appearance: none;
+			appearance: none;
+		}
+		body.post-type-custom-code select:not([multiple])::picker-icon {
+			display: none;
+		}
+	</style>
 	<?php 
 }
 
 add_action( 'admin_head', 'codes_admin_columns_svg_alignment' );
+/**
+ * Add "Browse 90 Templates" page title button and click-to-copy shortcode handler on All Codes screen.
+ */
+function codes_admin_list_table_enhancements() {
+    $screen = ( function_exists( 'get_current_screen' ) ? get_current_screen() : null );
+    if ( !$screen || 'edit-custom-code' !== $screen->id ) {
+        return;
+    }
+    $library_url = admin_url( 'edit.php?post_type=custom-code&page=codes-library' );
+    $library_label = __( 'Browse 90 Templates', 'custom-codes' );
+    $copied_label = __( 'Copied!', 'custom-codes' );
+    ?>
+	<script>
+		jQuery(function($) {
+			var $addNew = $('.wrap .page-title-action').first();
+			if ($addNew.length && !$('.codes-browse-templates-action').length) {
+				$('<a href="<?php 
+    echo esc_url( $library_url );
+    ?>" class="page-title-action codes-browse-templates-action"><?php 
+    echo esc_js( $library_label );
+    ?></a>').insertAfter($addNew);
+			}
+			$(document).on('click', '.codes-list-shortcode', function() {
+				var $el = $(this);
+				var val = $el.data('shortcode');
+				if (!val) return;
+				if (navigator.clipboard && navigator.clipboard.writeText) {
+					navigator.clipboard.writeText(val);
+				} else {
+					var $tmp = $('<input>').val(val).appendTo('body').trigger('select');
+					document.execCommand('copy');
+					$tmp.remove();
+				}
+				var orig = $el.text();
+				$el.text('<?php 
+    echo esc_js( $copied_label );
+    ?>');
+				setTimeout(function() { $el.text(orig); }, 1400);
+			});
+		});
+	</script>
+	<?php 
+}
+
+add_action( 'admin_footer-edit.php', 'codes_admin_list_table_enhancements' );
 /**
  * Duplicate Quick Action Link.
  *
@@ -164,6 +231,9 @@ add_filter(
  * Create post duplicate as a draft and redirect to the edit post screen
  */
 function codes_duplicate_as_draft() {
+    if ( !current_user_can( 'manage_options' ) ) {
+        wp_die( esc_html__( 'Insufficient permissions.', 'custom-codes' ), 403 );
+    }
     // Post ID check.
     if ( !isset( $_GET['post'] ) || !is_numeric( $_GET['post'] ) ) {
         wp_die( 'No code to duplicate has been provided!' );
@@ -180,7 +250,7 @@ function codes_duplicate_as_draft() {
     }
     // Post check.
     $post = get_post( $post_ID );
-    if ( !$post ) {
+    if ( !$post || 'custom-code' !== $post->post_type ) {
         wp_die( 'Code not found!' );
     }
     // Insert the new post.

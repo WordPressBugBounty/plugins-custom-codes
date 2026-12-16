@@ -43,81 +43,23 @@ function codes_location_box_html(  $post  ) {
 
 	<div id="codes_location" :class="{ loaded: initialized }" style="opacity: 0;">
 
-		<label><input type="radio" name="location" v-model="location" value="frontend" checked> <?php 
+		<p class="codes-location-group-label"><?php 
+    esc_html_e( 'Site-Wide', 'custom-codes' );
+    ?></p>
+
+		<label><input type="radio" name="location" v-model="location" value="frontend"> <?php 
     echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-welcome-widgets-menus.svg' ), codes_svg_args() );
     ?> <?php 
     esc_html_e( 'Frontend', 'custom-codes' );
     ?></label>
-
-
-		<label :disabled="!isPremium"><input type="radio" name="location" v-model="location" value="page" :disabled="!isPremium"> <?php 
-    echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-page.svg' ), codes_svg_args() );
-    ?> <?php 
-    esc_html_e( 'Pages', 'custom-codes' );
-    ?><span class="codes-pro-link" v-if="!isPremium"> (<a href="<?php 
-    echo esc_url( codes_get_pro_cta_url() );
-    ?>" target="_blank">PRO</a>)</span></label>
-	<?php 
-    ?>
-
-		<label :disabled="!isPremium"><input type="radio" name="location" v-model="location" value="post" :disabled="!isPremium"> <?php 
-    echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-post.svg' ), codes_svg_args() );
-    ?> <?php 
-    esc_html_e( 'Posts', 'custom-codes' );
-    ?><span class="codes-pro-link" v-if="!isPremium"> (<a href="<?php 
-    echo esc_url( codes_get_pro_cta_url() );
-    ?>" target="_blank">PRO</a>)</span></label>
-	<?php 
-    ?>
-
-		<label :disabled="!isPremium"><input type="radio" name="location" v-model="location" value="post_type" :disabled="!isPremium"> <?php 
-    echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-post-type.svg' ), codes_svg_args() );
-    ?> <?php 
-    esc_html_e( 'Post Types', 'custom-codes' );
-    ?><span class="codes-pro-link" v-if="!isPremium"> (<a href="<?php 
-    echo esc_url( codes_get_pro_cta_url() );
-    ?>" target="_blank">PRO</a>)</span></label>
-	<?php 
-    ?>
-
-		<label :disabled="!isPremium"><input type="radio" name="location" v-model="location" value="term" :disabled="!isPremium"> <?php 
-    echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-category.svg' ), codes_svg_args() );
-    ?> <?php 
-    esc_html_e( 'Categories / Terms', 'custom-codes' );
-    ?><span class="codes-pro-link" v-if="!isPremium"> (<a href="<?php 
-    echo esc_url( codes_get_pro_cta_url() );
-    ?>" target="_blank">PRO</a>)</span></label>
-	<?php 
-    ?>
-
-		<label :disabled="!isPremium"><input type="radio" name="location" v-model="location" value="taxonomy" :disabled="!isPremium"> <?php 
-    echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-taxonomy.svg' ), codes_svg_args() );
-    ?> <?php 
-    esc_html_e( 'Archives / Taxonomies', 'custom-codes' );
-    ?><span class="codes-pro-link" v-if="!isPremium"> (<a href="<?php 
-    echo esc_url( codes_get_pro_cta_url() );
-    ?>" target="_blank">PRO</a>)</span></label>
-	<?php 
-    ?>
-
-		<label :disabled="!isPremium"><input type="radio" name="location" v-model="location" value="template" :disabled="!isPremium"> <?php 
-    echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-layout.svg' ), codes_svg_args() );
-    ?> <?php 
-    esc_html_e( 'Templates', 'custom-codes' );
-    ?><span class="codes-pro-link" v-if="!isPremium"> (<a href="<?php 
-    echo esc_url( codes_get_pro_cta_url() );
-    ?>" target="_blank">PRO</a>)</span></label>
-	<?php 
-    ?>
-
 
 		<label><input type="radio" name="location" v-model="location" value="backend"> <?php 
     echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-wordpress.svg' ), codes_svg_args() );
     ?> <?php 
     esc_html_e( 'Admin Area', 'custom-codes' );
     ?></label>
-		<div v-if="location == 'backend'">
-			<b style="display: block; margin-top: 10px;"><i><?php 
+		<div v-if="location == 'backend'" class="codes-location-subpanel">
+			<b style="display: block;"><i><?php 
     esc_html_e( 'Optional', 'custom-codes' );
     ?></i> - <?php 
     esc_html_e( 'Select specific role(s):', 'custom-codes' );
@@ -135,28 +77,112 @@ function codes_location_box_html(  $post  ) {
     }
     ?>
 			</select>
-			<p class="description" style="margin-bottom: 20px;"><?php 
+			<p class="description"><?php 
     esc_html_e( 'If none of them are selected, codes will be applied to all roles.', 'custom-codes' );
     ?></p>
 		</div>
 
-		<label><input type="radio" name="location" v-model="location" value="login" checked> <?php 
+		<label><input type="radio" name="location" v-model="location" value="login"> <?php 
     echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-admin-network.svg' ), codes_svg_args() );
     ?> <?php 
     esc_html_e( 'Login Screen', 'custom-codes' );
     ?></label>
 
-		<label><input type="radio" name="location" v-model="location" value="everywhere" checked> <?php 
+		<label><input type="radio" name="location" v-model="location" value="everywhere"> <?php 
     echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-globe.svg' ), codes_svg_args() );
     ?> <?php 
     esc_html_e( 'Everywhere', 'custom-codes' );
     ?></label>
 
-		<label><input type="radio" name="location" v-model="location" value="nowhere" checked> <?php 
+		<label><input type="radio" name="location" v-model="location" value="nowhere"> <?php 
     echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-hidden.svg' ), codes_svg_args() );
     ?> <?php 
     esc_html_e( 'Nowhere', 'custom-codes' );
     ?></label>
+
+		<hr>
+		<p class="codes-location-group-label"><?php 
+    esc_html_e( 'Targeted', 'custom-codes' );
+    ?></p>
+
+		<label :disabled="!isPremium"><input type="radio" name="location" v-model="location" value="page" :disabled="!isPremium"> <?php 
+    echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-page.svg' ), codes_svg_args() );
+    ?> <?php 
+    esc_html_e( 'Pages', 'custom-codes' );
+    ?><span class="codes-pro-tag" v-if="!isPremium">PRO</span></label>
+	<?php 
+    ?>
+
+		<label :disabled="!isPremium"><input type="radio" name="location" v-model="location" value="post" :disabled="!isPremium"> <?php 
+    echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-post.svg' ), codes_svg_args() );
+    ?> <?php 
+    esc_html_e( 'Posts', 'custom-codes' );
+    ?><span class="codes-pro-tag" v-if="!isPremium">PRO</span></label>
+	<?php 
+    ?>
+
+		<label :disabled="!isPremium"><input type="radio" name="location" v-model="location" value="post_type" :disabled="!isPremium"> <?php 
+    echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-post-type.svg' ), codes_svg_args() );
+    ?> <?php 
+    esc_html_e( 'Post Types', 'custom-codes' );
+    ?><span class="codes-pro-tag" v-if="!isPremium">PRO</span></label>
+	<?php 
+    ?>
+
+		<label :disabled="!isPremium"><input type="radio" name="location" v-model="location" value="term" :disabled="!isPremium"> <?php 
+    echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-category.svg' ), codes_svg_args() );
+    ?> <?php 
+    esc_html_e( 'Categories / Terms', 'custom-codes' );
+    ?><span class="codes-pro-tag" v-if="!isPremium">PRO</span></label>
+	<?php 
+    ?>
+
+		<label :disabled="!isPremium"><input type="radio" name="location" v-model="location" value="taxonomy" :disabled="!isPremium"> <?php 
+    echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-taxonomy.svg' ), codes_svg_args() );
+    ?> <?php 
+    esc_html_e( 'Archives / Taxonomies', 'custom-codes' );
+    ?><span class="codes-pro-tag" v-if="!isPremium">PRO</span></label>
+	<?php 
+    ?>
+
+		<label :disabled="!isPremium"><input type="radio" name="location" v-model="location" value="template" :disabled="!isPremium"> <?php 
+    echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-layout.svg' ), codes_svg_args() );
+    ?> <?php 
+    esc_html_e( 'Templates', 'custom-codes' );
+    ?><span class="codes-pro-tag" v-if="!isPremium">PRO</span></label>
+	<?php 
+    ?>
+
+		<hr>
+		<p class="codes-location-group-label"><?php 
+    esc_html_e( 'Inline Placement', 'custom-codes' );
+    ?></p>
+
+		<label :disabled="!isPremium"><input type="radio" name="location" v-model="location" value="shortcode" :disabled="!isPremium"> <?php 
+    echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-shortcode.svg' ), codes_svg_args() );
+    ?> <?php 
+    esc_html_e( 'Shortcode', 'custom-codes' );
+    ?><span class="codes-pro-tag" v-if="!isPremium">PRO</span></label>
+	<?php 
+    ?>
+
+		<label :disabled="!isPremium" title="<?php 
+    esc_attr_e( 'Insert inside post content, after Nth paragraph, or WooCommerce hooks', 'custom-codes' );
+    ?>"><input type="radio" name="location" v-model="location" value="auto_insert" :disabled="!isPremium"> <?php 
+    echo wp_kses( $wp_filesystem->get_contents( CODES_PLUGIN_DIR . '/assets/image/icon-insert.svg' ), codes_svg_args() );
+    ?> <?php 
+    esc_html_e( 'Auto-Insert', 'custom-codes' );
+    ?><span class="codes-pro-tag" v-if="!isPremium">PRO</span></label>
+	<?php 
+    ?>
+
+		<p class="codes-locations-pro-footer" v-if="!isPremium">
+			<a href="<?php 
+    echo esc_url( codes_get_pro_cta_url() );
+    ?>" target="_blank"><?php 
+    esc_html_e( 'Unlock targeted pages, shortcodes & WooCommerce auto-insert →', 'custom-codes' );
+    ?></a>
+		</p>
 
 		<div class="editor-files" v-if="currentLang && currentLang.id == '<?php 
     echo esc_js( $current_language );
@@ -224,10 +250,13 @@ function codes_location_box_html(  $post  ) {
 				<b><?php 
     esc_html_e( 'Release Order:', 'custom-codes' );
     ?></b> <br>
-				<input name="menu_order" type="text" size="4" id="menu_order" value="<?php 
+				<input name="menu_order" type="number" step="1" class="small-text" id="menu_order" value="<?php 
     echo esc_attr( $post->menu_order );
     ?>">
 			</p>
+			<p class="description"><?php 
+    esc_html_e( 'Lower numbers run first (default: 0).', 'custom-codes' );
+    ?></p>
 
 		</div>
 
