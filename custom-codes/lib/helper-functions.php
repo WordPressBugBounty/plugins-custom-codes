@@ -30,12 +30,95 @@ function codes_can_use_pro() {
 }
 
 /**
- * Check whether the site has the PRO build installed without an active license/trial.
+ * Check whether the site has the PRO build installed or a previously stored license without active PRO access.
  *
  * @return bool
  */
 function codes_is_expired_pro() {
-    return function_exists( 'codes_fs' ) && codes_fs()->is_premium() && !codes_fs()->can_use_premium_code();
+    if ( !function_exists( 'codes_fs' ) || codes_fs()->can_use_premium_code() ) {
+        return false;
+    }
+    if ( codes_fs()->is_premium() ) {
+        return true;
+    }
+    return method_exists( codes_fs(), 'has_any_license' ) && codes_fs()->has_any_license();
+}
+
+/**
+ * Resolve the detailed CodeKit PRO license/trial status for tailored UI messaging.
+ *
+ * Returns one of:
+ * - 'active'           Active paid PRO license (lifetime or auto-renewing).
+ * - 'active_cancelled' Active paid PRO license whose recurring subscription was cancelled.
+ * - 'trial_active'     Currently inside the 7-day free trial.
+ * - 'expired'          Previously licensed site whose license expired.
+ * - 'cancelled'        Previously licensed site whose license/subscription was cancelled.
+ * - 'unlicensed_pro'   PRO build installed without an active license or trial.
+ * - 'trial_ended'      Free install whose 7-day free trial was utilized without purchase.
+ * - 'free'             Pure Free install with unused 7-day free trial.
+ *
+ * When WP_DEBUG is active for an administrator, `?codes_pro_preview=<state>` overrides the
+ * rendered state for visual verification without affecting real license checks.
+ *
+ * @return array{state:string,is_preview:bool,preview_param:string}
+ */
+function codes_get_pro_license_status() {
+    $valid_states = array(
+        'active',
+        'active_cancelled',
+        'trial_active',
+        'expired',
+        'cancelled',
+        'unlicensed_pro',
+        'trial_ended',
+        'free'
+    );
+    if ( defined( 'WP_DEBUG' ) && WP_DEBUG && current_user_can( 'manage_options' ) ) {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only WP_DEBUG admin UI preview toggle.
+        $preview = ( isset( $_GET['codes_pro_preview'] ) ? sanitize_key( wp_unslash( $_GET['codes_pro_preview'] ) ) : '' );
+        if ( in_array( $preview, $valid_states, true ) ) {
+            return array(
+                'state'         => $preview,
+                'is_preview'    => true,
+                'preview_param' => $preview,
+            );
+        }
+    }
+    $state = 'free';
+    if ( function_exists( 'codes_fs' ) ) {
+        $fs = codes_fs();
+        $license = ( method_exists( $fs, '_get_license' ) ? $fs->_get_license() : null );
+        $subscription = ( is_object( $license ) && !empty( $license->id ) && method_exists( $fs, '_get_subscription' ) ? $fs->_get_subscription( $license->id ) : null );
+        $sub_canceled = is_object( $subscription ) && method_exists( $subscription, 'is_canceled' ) && $subscription->is_canceled();
+        if ( $fs->can_use_premium_code() ) {
+            if ( $fs->is_trial() ) {
+                $state = 'trial_active';
+            } elseif ( $sub_canceled && is_object( $license ) && method_exists( $license, 'is_lifetime' ) && !$license->is_lifetime() ) {
+                $state = 'active_cancelled';
+            } else {
+                $state = 'active';
+            }
+        } elseif ( is_object( $license ) ) {
+            if ( !empty( $license->is_cancelled ) || $sub_canceled ) {
+                $state = 'cancelled';
+            } elseif ( method_exists( $license, 'is_expired' ) && $license->is_expired() ) {
+                $state = 'expired';
+            } else {
+                $state = 'expired';
+            }
+        } elseif ( method_exists( $fs, 'has_any_license' ) && $fs->has_any_license() ) {
+            $state = 'expired';
+        } elseif ( $fs->is_premium() ) {
+            $state = 'unlicensed_pro';
+        } elseif ( method_exists( $fs, 'is_trial_utilized' ) && $fs->is_trial_utilized() ) {
+            $state = 'trial_ended';
+        }
+    }
+    return array(
+        'state'         => $state,
+        'is_preview'    => false,
+        'preview_param' => '',
+    );
 }
 
 /**

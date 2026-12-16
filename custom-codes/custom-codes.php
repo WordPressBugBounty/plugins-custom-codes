@@ -16,11 +16,11 @@
  * License URI: https://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain: custom-codes
  * Domain Path: /languages
- * Version: 3.0.0
+ * Version: 3.0.1
  *
  */
 defined( 'ABSPATH' ) || die( 'No script kiddies please!' );
-define( 'CODES_VERSION', '3.0.0' );
+define( 'CODES_VERSION', '3.0.1' );
 define( 'CODES_DEBUG', false );
 // Paths.
 define( 'CODES_FILE', __FILE__ );

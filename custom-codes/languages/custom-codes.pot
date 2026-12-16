@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-16T08:23:23+00:00\n"
-"Project-Id-Version: CodeKit - Custom Codes Editor 3.0.0\n"
+"POT-Creation-Date: 2026-12-16T18:52:54+00:00\n"
+"Project-Id-Version: CodeKit - Custom Codes Editor 3.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/custom-codes\n"
 "X-Domain: custom-codes\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -144,7 +144,7 @@ msgid "All post types"
 msgstr ""
 
 #: lib/admin-columns.php:198
-#: lib/views/locations-area.php:129
+#: lib/views/locations-area.php:131
 msgid "Categories / Terms"
 msgstr ""
 
@@ -153,7 +153,7 @@ msgid "All terms"
 msgstr ""
 
 #: lib/admin-columns.php:223
-#: lib/views/locations-area.php:149
+#: lib/views/locations-area.php:152
 msgid "Archives / Taxonomies"
 msgstr ""
 
@@ -171,13 +171,13 @@ msgstr ""
 
 #: lib/admin-columns.php:268
 #: lib/library.php:265
-#: lib/views/locations-area.php:189
+#: lib/views/locations-area.php:192
 msgid "Shortcode"
 msgstr ""
 
 #: lib/admin-columns.php:276
 #: lib/library.php:264
-#: lib/views/locations-area.php:201
+#: lib/views/locations-area.php:204
 msgid "Auto-Insert"
 msgstr ""
 
@@ -194,17 +194,17 @@ msgid "Browse 90 Templates"
 msgstr ""
 
 #: lib/admin-columns.php:379
-#: lib/views/locations-area.php:195
-#: lib/views/locations-area.php:238
-#: lib/views/locations-area.php:240
-#: lib/views/locations-area.php:247
-#: lib/views/locations-area.php:249
+#: lib/views/locations-area.php:198
+#: lib/views/locations-area.php:241
+#: lib/views/locations-area.php:243
+#: lib/views/locations-area.php:250
+#: lib/views/locations-area.php:252
 msgid "Copied!"
 msgstr ""
 
 #: lib/admin-columns.php:448
 #: lib/ai.php:23
-#: lib/ai.php:87
+#: lib/ai.php:90
 #: lib/conditions-pro.php:350
 #: lib/import-export-pro.php:119
 #: lib/import-export-pro.php:321
@@ -221,44 +221,59 @@ msgid "Copy of %1$s"
 msgstr ""
 
 #: lib/ai.php:18
-#: lib/ai.php:82
+#: lib/ai.php:85
 msgid "Invalid nonce."
 msgstr ""
 
 #: lib/ai.php:30
-#: lib/ai.php:94
+#: lib/ai.php:97
 msgid "An active CodeKit PRO license or trial is required for AI features."
 msgstr ""
 
-#: lib/ai.php:45
+#: lib/ai.php:48
 msgid "Prompt is required."
 msgstr ""
 
-#: lib/ai.php:54
+#: lib/ai.php:57
 msgid "Google API Key is missing."
 msgstr ""
 
-#: lib/ai.php:61
+#: lib/ai.php:64
 msgid "OpenAI API Key is missing."
 msgstr ""
 
-#: lib/ai.php:104
+#: lib/ai.php:113
 msgid "Provider and API Key are required."
 msgstr ""
 
-#: lib/ai.php:156
+#: lib/ai.php:177
+#: lib/ai.php:184
 msgid "No compatible Google Gemini models found."
 msgstr ""
 
-#: lib/ai.php:264
+#: lib/ai.php:320
 msgid "No compatible OpenAI models found."
 msgstr ""
 
-#: lib/ai.php:384
+#: lib/ai.php:508
+msgid "Paid Plan Required"
+msgstr ""
+
+#: lib/ai.php:511
+msgid "Unavailable"
+msgstr ""
+
+#: lib/ai.php:642
 msgid "Unknown response from OpenAI."
 msgstr ""
 
-#: lib/ai.php:459
+#. translators: %d: HTTP status code returned by Google Gemini API
+#: lib/ai.php:710
+#, php-format
+msgid "Google AI returned HTTP %d. Try another model or refresh your model list in Settings."
+msgstr ""
+
+#: lib/ai.php:727
 msgid "Unknown response from Google AI."
 msgstr ""
 
@@ -268,6 +283,11 @@ msgstr ""
 #: lib/revisions-pro.php:199
 #: lib/revisions-pro.php:284
 msgid "An active CodeKit PRO license or trial is required."
+msgstr ""
+
+#: lib/editor-includes.php:118
+#: lib/views/settings-area.php:446
+msgid "Gemini Flash (Latest)"
 msgstr ""
 
 #: lib/editor-saver.php:326
@@ -341,48 +361,55 @@ msgstr ""
 msgid "Output could not be written to the file."
 msgstr ""
 
-#: lib/helper-functions.php:69
+#: lib/helper-functions.php:162
+#: lib/views/settings-area.php:542
+#: lib/views/settings-area.php:565
+#: lib/views/settings-area.php:569
 msgid "Start 7-Day Free Trial"
 msgstr ""
 
-#: lib/helper-functions.php:72
+#: lib/helper-functions.php:165
+#: lib/views/settings-area.php:581
+#: lib/views/settings-area.php:604
+#: lib/views/settings-area.php:608
+#: lib/views/settings-area.php:740
 msgid "Upgrade to PRO"
 msgstr ""
 
-#: lib/helper-functions.php:96
-#: lib/helper-functions.php:97
+#: lib/helper-functions.php:189
+#: lib/helper-functions.php:190
 msgid "CodeKit"
 msgstr ""
 
 #. translators: 1: Name of most recent post author, 2: Post edited date, 3: Post edited time.
-#: lib/helper-functions.php:272
+#: lib/helper-functions.php:365
 #, php-format
 msgid "Last edited by %1$s on %2$s at %3$s"
 msgstr ""
 
-#: lib/helper-functions.php:274
-#: lib/helper-functions.php:282
+#: lib/helper-functions.php:367
+#: lib/helper-functions.php:375
 msgid "F j, Y"
 msgstr ""
 
-#: lib/helper-functions.php:275
-#: lib/helper-functions.php:283
+#: lib/helper-functions.php:368
+#: lib/helper-functions.php:376
 msgid "g:i a"
 msgstr ""
 
 #. translators: 1: Post edited date, 2: Post edited time.
-#: lib/helper-functions.php:281
+#: lib/helper-functions.php:374
 #, php-format
 msgid "Last edited on %1$s at %2$s"
 msgstr ""
 
-#: lib/helper-functions.php:568
+#: lib/helper-functions.php:661
 #: lib/post-type.php:20
 #: lib/post-type.php:29
 msgid "Custom Codes"
 msgstr ""
 
-#: lib/helper-functions.php:576
+#: lib/helper-functions.php:669
 #: lib/post-type.php:18
 #: lib/views/admin-bar.php:31
 #: lib/views/admin-bar.php:34
@@ -470,6 +497,7 @@ msgstr ""
 #: lib/library.php:251
 #: lib/placement-pro.php:26
 #: lib/views/conditions-area.php:81
+#: lib/views/settings-area.php:818
 msgid "WooCommerce"
 msgstr ""
 
@@ -524,10 +552,12 @@ msgid "No templates match your search or category filter."
 msgstr ""
 
 #: lib/library.php:358
+#: lib/views/settings-area.php:904
 msgid "Free"
 msgstr ""
 
 #: lib/library.php:372
+#: lib/views/settings-area.php:1025
 msgid "Preview"
 msgstr ""
 
@@ -545,6 +575,7 @@ msgstr ""
 
 #: lib/library.php:398
 #: lib/views/revisions-area.php:75
+#: lib/views/settings-area.php:1204
 msgid "Close"
 msgstr ""
 
@@ -620,7 +651,8 @@ msgstr ""
 #: lib/views/conditions-area.php:172
 #: lib/views/includes-area.php:223
 #: lib/views/revisions-area.php:98
-#: lib/views/settings-area.php:641
+#: lib/views/settings-area.php:764
+#: lib/views/settings-area.php:1100
 msgid "See Lifetime Plans"
 msgstr ""
 
@@ -1244,7 +1276,14 @@ msgstr ""
 #: lib/views/editor-area.php:40
 #: lib/views/includes-area.php:221
 #: lib/views/revisions-area.php:96
-#: lib/views/settings-area.php:581
+#: lib/views/settings-area.php:584
+#: lib/views/settings-area.php:606
+#: lib/views/settings-area.php:623
+#: lib/views/settings-area.php:639
+#: lib/views/settings-area.php:656
+#: lib/views/settings-area.php:672
+#: lib/views/settings-area.php:689
+#: lib/views/settings-area.php:705
 msgid "Account / Activate"
 msgstr ""
 
@@ -1313,6 +1352,7 @@ msgid "Save"
 msgstr ""
 
 #: lib/views/editor-area.php:120
+#: lib/views/settings-area.php:807
 msgid "AI Assistant"
 msgstr ""
 
@@ -1424,138 +1464,144 @@ msgstr ""
 msgid "SAVE"
 msgstr ""
 
-#: lib/views/editor-area.php:348
+#: lib/views/editor-area.php:350
+#: lib/views/editor-area.php:351
+msgid "Refresh AI models"
+msgstr ""
+
+#: lib/views/editor-area.php:362
 msgid "Please enter your API Key in settings to use AI features."
 msgstr ""
 
-#: lib/views/editor-area.php:349
+#: lib/views/editor-area.php:363
 msgid "Go to Settings"
 msgstr ""
 
-#: lib/views/editor-area.php:354
+#: lib/views/editor-area.php:368
 msgid "An active CodeKit PRO license is required to use AI features."
 msgstr ""
 
-#: lib/views/editor-area.php:355
+#: lib/views/editor-area.php:369
 #: lib/views/settings-area.php:503
-#: lib/views/settings-area.php:637
+#: lib/views/settings-area.php:1096
 msgid "Renew / Activate License"
 msgstr ""
 
-#: lib/views/editor-area.php:356
+#: lib/views/editor-area.php:370
+#: lib/views/settings-area.php:738
 msgid "Manage Account"
 msgstr ""
 
-#: lib/views/editor-area.php:358
+#: lib/views/editor-area.php:372
 msgid "Try AI Code Generation, Fix & Optimization free for 7 days — no card required."
 msgstr ""
 
-#: lib/views/editor-area.php:360
+#: lib/views/editor-area.php:374
 msgid "See Pricing & Lifetime Plans"
 msgstr ""
 
-#: lib/views/editor-area.php:364
+#: lib/views/editor-area.php:378
 msgid "Describe what you want the code to do..."
 msgstr ""
 
-#: lib/views/editor-area.php:368
-#: lib/views/editor-area.php:396
+#: lib/views/editor-area.php:382
+#: lib/views/editor-area.php:410
 msgid "Suggestions:"
 msgstr ""
 
-#: lib/views/editor-area.php:371
+#: lib/views/editor-area.php:385
 msgid "Modify this code"
 msgstr ""
 
-#: lib/views/editor-area.php:372
+#: lib/views/editor-area.php:386
 msgid "Optimize this code"
 msgstr ""
 
-#: lib/views/editor-area.php:373
+#: lib/views/editor-area.php:387
 msgid "Fix bugs in the code"
 msgstr ""
 
-#: lib/views/editor-area.php:377
+#: lib/views/editor-area.php:391
 msgid "Add dark mode support"
 msgstr ""
 
-#: lib/views/editor-area.php:378
+#: lib/views/editor-area.php:392
 msgid "Modernize this CSS"
 msgstr ""
 
-#: lib/views/editor-area.php:383
+#: lib/views/editor-area.php:397
 msgid "Add more content"
 msgstr ""
 
-#: lib/views/editor-area.php:384
+#: lib/views/editor-area.php:398
 msgid "Fix accessibility issues"
 msgstr ""
 
-#: lib/views/editor-area.php:385
+#: lib/views/editor-area.php:399
 msgid "Refactor structure"
 msgstr ""
 
-#: lib/views/editor-area.php:390
+#: lib/views/editor-area.php:404
 msgid "Refactor for performance"
 msgstr ""
 
-#: lib/views/editor-area.php:391
+#: lib/views/editor-area.php:405
 msgid "Add error handling"
 msgstr ""
 
-#: lib/views/editor-area.php:400
+#: lib/views/editor-area.php:414
 msgid "Change site font to System UI"
 msgstr ""
 
-#: lib/views/editor-area.php:401
+#: lib/views/editor-area.php:415
 msgid "Make all buttons rounded & modern"
 msgstr ""
 
-#: lib/views/editor-area.php:402
+#: lib/views/editor-area.php:416
 msgid "Hide admin bar on frontend"
 msgstr ""
 
-#: lib/views/editor-area.php:407
+#: lib/views/editor-area.php:421
 msgid "Create a pricing table"
 msgstr ""
 
-#: lib/views/editor-area.php:408
+#: lib/views/editor-area.php:422
 msgid "Create a contact form"
 msgstr ""
 
-#: lib/views/editor-area.php:409
+#: lib/views/editor-area.php:423
 msgid "Create a hero section"
 msgstr ""
 
-#: lib/views/editor-area.php:414
+#: lib/views/editor-area.php:428
 msgid "Create a shortcode"
 msgstr ""
 
-#: lib/views/editor-area.php:415
+#: lib/views/editor-area.php:429
 msgid "Add Google Analytics"
 msgstr ""
 
-#: lib/views/editor-area.php:416
+#: lib/views/editor-area.php:430
 msgid "Hide admin bar"
 msgstr ""
 
-#: lib/views/editor-area.php:421
+#: lib/views/editor-area.php:435
 msgid "Log 'Hello World' to console"
 msgstr ""
 
-#: lib/views/editor-area.php:422
+#: lib/views/editor-area.php:436
 msgid "Add a click event listener"
 msgstr ""
 
-#: lib/views/editor-area.php:423
+#: lib/views/editor-area.php:437
 msgid "Fetch data from an API"
 msgstr ""
 
-#: lib/views/editor-area.php:431
+#: lib/views/editor-area.php:445
 msgid "Generating..."
 msgstr ""
 
-#: lib/views/editor-area.php:432
+#: lib/views/editor-area.php:446
 msgid "Generate Code"
 msgstr ""
 
@@ -1698,11 +1744,11 @@ msgstr ""
 
 #: lib/views/locations-area.php:56
 #: lib/views/locations-area.php:77
-#: lib/views/locations-area.php:97
-#: lib/views/locations-area.php:117
-#: lib/views/locations-area.php:132
-#: lib/views/locations-area.php:152
-#: lib/views/locations-area.php:165
+#: lib/views/locations-area.php:98
+#: lib/views/locations-area.php:119
+#: lib/views/locations-area.php:134
+#: lib/views/locations-area.php:155
+#: lib/views/locations-area.php:168
 msgid "Optional"
 msgstr ""
 
@@ -1731,136 +1777,143 @@ msgid "Search pages..."
 msgstr ""
 
 #: lib/views/locations-area.php:88
-#: lib/views/locations-area.php:108
-#: lib/views/locations-area.php:143
+#: lib/views/locations-area.php:109
+#: lib/views/locations-area.php:145
 msgid "No matches found."
 msgstr ""
 
-#: lib/views/locations-area.php:90
+#: lib/views/locations-area.php:89
+#: lib/views/locations-area.php:110
+#: lib/views/locations-area.php:146
+msgid "All matching items are already selected."
+msgstr ""
+
+#: lib/views/locations-area.php:91
 msgid "If none of them are selected, codes will be applied to all pages."
 msgstr ""
 
-#: lib/views/locations-area.php:94
+#: lib/views/locations-area.php:95
 msgid "Posts"
 msgstr ""
 
-#: lib/views/locations-area.php:97
+#: lib/views/locations-area.php:98
 msgid "Select specific post(s):"
 msgstr ""
 
-#: lib/views/locations-area.php:105
+#: lib/views/locations-area.php:106
 msgid "Search posts..."
 msgstr ""
 
-#: lib/views/locations-area.php:110
+#: lib/views/locations-area.php:112
 msgid "If none of them are selected, codes will be applied to all single posts."
 msgstr ""
 
-#: lib/views/locations-area.php:114
+#: lib/views/locations-area.php:116
 msgid "Post Types"
 msgstr ""
 
-#: lib/views/locations-area.php:117
+#: lib/views/locations-area.php:119
 msgid "Select specific post type(s):"
 msgstr ""
 
-#: lib/views/locations-area.php:125
+#: lib/views/locations-area.php:127
 msgid "If none of them are selected, codes will be applied to all single post types."
 msgstr ""
 
-#: lib/views/locations-area.php:132
+#: lib/views/locations-area.php:134
 msgid "Select specific term(s):"
 msgstr ""
 
-#: lib/views/locations-area.php:140
+#: lib/views/locations-area.php:142
 msgid "Search categories or tags..."
 msgstr ""
 
-#: lib/views/locations-area.php:145
+#: lib/views/locations-area.php:148
 msgid "If none selected, codes apply to all posts and archives matched by public terms."
 msgstr ""
 
-#: lib/views/locations-area.php:152
+#: lib/views/locations-area.php:155
 msgid "Select specific taxonomy(s):"
 msgstr ""
 
-#: lib/views/locations-area.php:158
+#: lib/views/locations-area.php:161
 msgid "If none selected, codes will be applied to all taxonomy archive pages."
 msgstr ""
 
-#: lib/views/locations-area.php:162
+#: lib/views/locations-area.php:165
+#: lib/views/settings-area.php:834
 msgid "Templates"
 msgstr ""
 
-#: lib/views/locations-area.php:165
+#: lib/views/locations-area.php:168
 msgid "Select specific template(s):"
 msgstr ""
 
-#: lib/views/locations-area.php:182
+#: lib/views/locations-area.php:185
 msgid "If none of them are selected, codes will be applied to all pages that have an assigned custom template."
 msgstr ""
 
-#: lib/views/locations-area.php:187
+#: lib/views/locations-area.php:190
 msgid "Inline Placement"
 msgstr ""
 
-#: lib/views/locations-area.php:192
+#: lib/views/locations-area.php:195
 msgid "Shortcode:"
 msgstr ""
 
-#: lib/views/locations-area.php:195
+#: lib/views/locations-area.php:198
 msgid "Copy"
 msgstr ""
 
-#: lib/views/locations-area.php:197
+#: lib/views/locations-area.php:200
 msgid "Paste this shortcode into any post, page, block, or template."
 msgstr ""
 
-#: lib/views/locations-area.php:201
+#: lib/views/locations-area.php:204
 msgid "Insert inside post content, after Nth paragraph, or WooCommerce hooks"
 msgstr ""
 
-#: lib/views/locations-area.php:204
+#: lib/views/locations-area.php:207
 msgid "Insert Target:"
 msgstr ""
 
-#: lib/views/locations-area.php:219
+#: lib/views/locations-area.php:222
 msgid "Paragraph #:"
 msgstr ""
 
-#: lib/views/locations-area.php:223
+#: lib/views/locations-area.php:226
 msgid "Supports post content, excerpts, and WooCommerce hooks."
 msgstr ""
 
-#: lib/views/locations-area.php:228
+#: lib/views/locations-area.php:231
 msgid "Unlock targeted pages, shortcodes & WooCommerce auto-insert →"
 msgstr ""
 
-#: lib/views/locations-area.php:237
+#: lib/views/locations-area.php:240
 msgid "Current Editor File:"
 msgstr ""
 
-#: lib/views/locations-area.php:238
-#: lib/views/locations-area.php:240
-#: lib/views/locations-area.php:247
-#: lib/views/locations-area.php:249
+#: lib/views/locations-area.php:241
+#: lib/views/locations-area.php:243
+#: lib/views/locations-area.php:250
+#: lib/views/locations-area.php:252
 msgid "Click to Copy"
 msgstr ""
 
-#: lib/views/locations-area.php:240
-#: lib/views/locations-area.php:249
+#: lib/views/locations-area.php:243
+#: lib/views/locations-area.php:252
 msgid "Compiled"
 msgstr ""
 
-#: lib/views/locations-area.php:246
+#: lib/views/locations-area.php:249
 msgid "Output File:"
 msgstr ""
 
-#: lib/views/locations-area.php:260
+#: lib/views/locations-area.php:263
 msgid "Release Order:"
 msgstr ""
 
-#: lib/views/locations-area.php:263
+#: lib/views/locations-area.php:266
 msgid "Lower numbers run first (default: 0)."
 msgstr ""
 
@@ -1953,6 +2006,7 @@ msgid "AI"
 msgstr ""
 
 #: lib/views/settings-area.php:87
+#: lib/views/settings-area.php:860
 msgid "Import / Export"
 msgstr ""
 
@@ -2033,6 +2087,7 @@ msgid "Lets you type shorthand CSS/HTML expressions like df+Tab or div.card>h3+T
 msgstr ""
 
 #: lib/views/settings-area.php:172
+#: lib/views/settings-area.php:775
 msgid "Active"
 msgstr ""
 
@@ -2182,10 +2237,6 @@ msgstr ""
 msgid "Default Model"
 msgstr ""
 
-#: lib/views/settings-area.php:446
-msgid "Gemini Flash (Latest)"
-msgstr ""
-
 #: lib/views/settings-area.php:450
 #: lib/views/settings-area.php:488
 msgid "Refresh Models"
@@ -2218,7 +2269,11 @@ msgid "Existing live codes keep running safely. Renew or activate your license t
 msgstr ""
 
 #: lib/views/settings-area.php:504
-#: lib/views/settings-area.php:638
+#: lib/views/settings-area.php:610
+#: lib/views/settings-area.php:643
+#: lib/views/settings-area.php:676
+#: lib/views/settings-area.php:709
+#: lib/views/settings-area.php:1097
 msgid "Account"
 msgstr ""
 
@@ -2227,204 +2282,655 @@ msgid "Try AI Code Assistant free for 7 days — no credit card required."
 msgstr ""
 
 #: lib/views/settings-area.php:508
+#: lib/views/settings-area.php:571
+#: lib/views/settings-area.php:707
 msgid "View Plans"
 msgstr ""
 
-#: lib/views/settings-area.php:521
-msgid "CodeKit PRO"
-msgstr ""
-
-#: lib/views/settings-area.php:522
-msgid "Here are all the additional professional features available:"
-msgstr ""
-
-#: lib/views/settings-area.php:527
-msgid "Shortcodes & WooCommerce Auto-Insert"
-msgstr ""
-
-#: lib/views/settings-area.php:527
 #: lib/views/settings-area.php:531
-msgid "New"
-msgstr ""
-
-#: lib/views/settings-area.php:528
-msgid "Embed snippets anywhere via [codekit id=\"...\"] or auto-insert inside post content, after paragraphs, and across WooCommerce product, cart & checkout hooks."
-msgstr ""
-
-#: lib/views/settings-area.php:531
-msgid "Smart Conditional Logic & Scalable Picker"
-msgstr ""
-
-#: lib/views/settings-area.php:532
-msgid "Build visual AND/OR rules for URLs, login state, user roles, mobile/desktop, date schedules, and WooCommerce states."
-msgstr ""
-
-#: lib/views/settings-area.php:535
-msgid "Code Revisions & Portable JSON Export/Import"
-msgstr ""
-
-#: lib/views/settings-area.php:536
-msgid "Store up to 20 snapshots per snippet with side-by-side diffs, 1-click restore, and portable .json backups."
+msgid "25% Off Launch Offer · Code: LAUNCH25"
 msgstr ""
 
 #: lib/views/settings-area.php:539
-msgid "75+ Ready-to-Use PRO Snippet Templates"
+msgid "Unlock AI Assistant, Conditional Targeting & WooCommerce Auto-Insert"
 msgstr ""
 
 #: lib/views/settings-area.php:540
-msgid "1-click templates for WooCommerce conversion, JSON-LD SEO schema, performance, security hardening & modern CSS/JS patterns."
+msgid "Write, target, version, and migrate custom CSS, SCSS, JS, HTML, and PHP snippets right inside WordPress — backed by a risk-free trial and lifetime options."
 msgstr ""
 
-#: lib/views/settings-area.php:543
-msgid "AI Code Generation, Fix & Optimization"
-msgstr ""
-
-#: lib/views/settings-area.php:544
-msgid "Use your Google AI Studio API key for free, or your own OpenAI API Key — plus inline Fix with AI on errors."
-msgstr ""
-
-#: lib/views/settings-area.php:547
-msgid "Advanced Code Release Locations"
-msgstr ""
-
-#: lib/views/settings-area.php:548
-msgid "Just like you can write device-specific codes on CodeKit, you can write location specific codes as well."
-msgstr ""
-
-#: lib/views/settings-area.php:551
-msgid "Custom Code Includes"
-msgstr ""
-
-#: lib/views/settings-area.php:552
-msgid "Include custom codes in other custom codes."
-msgstr ""
-
-#: lib/views/settings-area.php:555
-msgid "Custom Code Groups/Categories"
-msgstr ""
-
-#: lib/views/settings-area.php:556
-msgid "Group your custom codes for better organization."
-msgstr ""
-
-#: lib/views/settings-area.php:559
-msgid "More language support"
-msgstr ""
-
-#: lib/views/settings-area.php:560
-msgid "LESS, Stylus, CoffeeScript, PUG, and more."
-msgstr ""
-
-#: lib/views/settings-area.php:563
-msgid "Priority Email Support"
-msgstr ""
-
-#: lib/views/settings-area.php:564
-msgid "Direct email support at support@codekitwp.com (replies within 1 business day)."
-msgstr ""
-
+#: lib/views/settings-area.php:545
 #: lib/views/settings-area.php:567
-msgid "Flexible Annual & Lifetime Plans"
-msgstr ""
-
-#: lib/views/settings-area.php:568
-msgid "Includes a 7-day no-card free trial and a 7-day money-back guarantee."
-msgstr ""
-
-#: lib/views/settings-area.php:574
-msgid "Thank you for purchasing CodeKit PRO!"
-msgstr ""
-
-#: lib/views/settings-area.php:575
-msgid "Email Priority Support"
-msgstr ""
-
-#: lib/views/settings-area.php:576
-msgid "Share Us Your Feedback"
-msgstr ""
-
-#: lib/views/settings-area.php:578
-msgid "Your CodeKit PRO license is currently inactive or expired."
-msgstr ""
-
-#: lib/views/settings-area.php:579
-msgid "Your published codes keep running safely on your site. Renew or activate your license to edit PRO features, includes, and AI Assistant."
-msgstr ""
-
-#: lib/views/settings-area.php:580
-msgid "Renew / Upgrade License"
-msgstr ""
-
-#: lib/views/settings-area.php:584
+#: lib/views/settings-area.php:686
+#: lib/views/settings-area.php:703
 msgid "View Annual & Lifetime Plans"
 msgstr ""
 
-#: lib/views/settings-area.php:585
-msgid "7-day free trial (no card required) • Backed by a 7-day money-back guarantee."
+#: lib/views/settings-area.php:551
+msgid "7-Day Free Trial"
+msgstr ""
+
+#: lib/views/settings-area.php:551
+msgid "No credit card required"
+msgstr ""
+
+#: lib/views/settings-area.php:552
+#: lib/views/settings-area.php:591
+#: lib/views/settings-area.php:696
+#: lib/views/settings-area.php:729
+msgid "Annual & Lifetime Plans"
+msgstr ""
+
+#: lib/views/settings-area.php:552
+#: lib/views/settings-area.php:696
+msgid "Single, 5-Site, or Unlimited sites"
+msgstr ""
+
+#: lib/views/settings-area.php:553
+#: lib/views/settings-area.php:592
+#: lib/views/settings-area.php:631
+#: lib/views/settings-area.php:664
+#: lib/views/settings-area.php:697
+#: lib/views/settings-area.php:730
+msgid "7-Day Money-Back Guarantee"
+msgstr ""
+
+#: lib/views/settings-area.php:553
+#: lib/views/settings-area.php:664
+msgid "Full refund if it does not fit"
+msgstr ""
+
+#: lib/views/settings-area.php:554
+#: lib/views/settings-area.php:593
+#: lib/views/settings-area.php:632
+#: lib/views/settings-area.php:665
+#: lib/views/settings-area.php:698
+#: lib/views/settings-area.php:731
+msgid "Priority Email Support"
+msgstr ""
+
+#: lib/views/settings-area.php:554
+#: lib/views/settings-area.php:593
+#: lib/views/settings-area.php:632
+#: lib/views/settings-area.php:665
+#: lib/views/settings-area.php:698
+#: lib/views/settings-area.php:731
+msgid "support@codekitwp.com · 1 business day"
+msgstr ""
+
+#: lib/views/settings-area.php:556
+msgid "Start your 7-day free trial — zero risk, no credit card required"
+msgstr ""
+
+#. translators: 1: Discount coupon code
+#: lib/views/settings-area.php:560
+#, php-format
+msgid "Explore Annual or One-Time Lifetime plans backed by a 7-day money-back guarantee & priority email support. Save 25%% at checkout with code %1$s."
+msgstr ""
+
+#: lib/views/settings-area.php:563
+msgid "Explore flexible Annual or One-Time Lifetime plans backed by a 7-day money-back guarantee and priority email support at support@codekitwp.com."
+msgstr ""
+
+#: lib/views/settings-area.php:576
+msgid "7-Day Trial Ended"
+msgstr ""
+
+#: lib/views/settings-area.php:578
+msgid "Your 7-day free trial has ended — upgrade to keep PRO features"
+msgstr ""
+
+#: lib/views/settings-area.php:579
+msgid "Choose an Annual or One-Time Lifetime license to restore AI Assistant, Conditional Targeting, Shortcodes & WooCommerce Auto-Insert, Revisions, and 75+ PRO templates."
+msgstr ""
+
+#: lib/views/settings-area.php:590
+msgid "Existing Code Safe"
+msgstr ""
+
+#: lib/views/settings-area.php:590
+msgid "Published snippets keep running normally"
+msgstr ""
+
+#: lib/views/settings-area.php:591
+msgid "Pay yearly or once forever"
 msgstr ""
 
 #: lib/views/settings-area.php:592
+#: lib/views/settings-area.php:697
+msgid "Risk-free checkout"
+msgstr ""
+
+#: lib/views/settings-area.php:595
+msgid "Ready to unlock CodeKit PRO permanently?"
+msgstr ""
+
+#. translators: 1: Discount coupon code
+#: lib/views/settings-area.php:599
+#, php-format
+msgid "Upgrade to an Annual or One-Time Lifetime license backed by our 7-day money-back guarantee. Save 25%% with code %1$s."
+msgstr ""
+
+#: lib/views/settings-area.php:602
+msgid "Upgrade to an Annual or One-Time Lifetime license backed by a 7-day money-back guarantee and priority email support."
+msgstr ""
+
+#: lib/views/settings-area.php:615
+msgid "License Expired"
+msgstr ""
+
+#: lib/views/settings-area.php:617
+msgid "Your CodeKit PRO license has expired"
+msgstr ""
+
+#: lib/views/settings-area.php:618
+msgid "Your live published snippets continue running safely on your site. Renew your license — or switch to a One-Time Lifetime plan with zero recurring renewals — to restore PRO editing, AI Assistant, and Priority Support."
+msgstr ""
+
+#: lib/views/settings-area.php:620
+#: lib/views/settings-area.php:637
+#: lib/views/settings-area.php:752
+msgid "Renew or Switch to Lifetime"
+msgstr ""
+
+#: lib/views/settings-area.php:629
+#: lib/views/settings-area.php:663
+#: lib/views/settings-area.php:695
+msgid "Live Code Stays Active"
+msgstr ""
+
+#: lib/views/settings-area.php:629
+#: lib/views/settings-area.php:695
+msgid "Published snippets never stop running"
+msgstr ""
+
+#: lib/views/settings-area.php:630
+msgid "One-Time Lifetime Option"
+msgstr ""
+
+#: lib/views/settings-area.php:630
+msgid "Never worry about annual renewals again"
+msgstr ""
+
+#: lib/views/settings-area.php:631
+msgid "Risk-free renewal or upgrade"
+msgstr ""
+
+#: lib/views/settings-area.php:634
+msgid "Welcome back — restore your CodeKit PRO workflow"
+msgstr ""
+
+#: lib/views/settings-area.php:635
+msgid "Renew an Annual plan or switch once to a One-Time Lifetime license to re-enable AI Assistant, Conditional Logic, Revisions, and Priority Support."
+msgstr ""
+
+#: lib/views/settings-area.php:641
+msgid "Renew / Lifetime"
+msgstr ""
+
+#: lib/views/settings-area.php:648
+msgid "License Cancelled"
+msgstr ""
+
+#: lib/views/settings-area.php:650
+msgid "Your previous CodeKit PRO license was cancelled"
+msgstr ""
+
+#: lib/views/settings-area.php:651
+msgid "Your published frontend, admin, and login snippets still run safely. Prefer not to manage recurring subscriptions? Reactivate with a One-Time Lifetime plan (pay once, keep updates forever)."
+msgstr ""
+
+#: lib/views/settings-area.php:653
+#: lib/views/settings-area.php:670
+msgid "Reactivate or Get Lifetime"
+msgstr ""
+
+#: lib/views/settings-area.php:662
+msgid "No Recurring Billing"
+msgstr ""
+
+#: lib/views/settings-area.php:662
+msgid "One-Time Lifetime plans available"
+msgstr ""
+
+#: lib/views/settings-area.php:663
+msgid "Published snippets remain uninterrupted"
+msgstr ""
+
+#: lib/views/settings-area.php:667
+msgid "Come back anytime — no subscription required"
+msgstr ""
+
+#: lib/views/settings-area.php:668
+msgid "Choose a One-Time Lifetime license to avoid recurring renewals, or reactivate an Annual plan with full Priority Support."
+msgstr ""
+
+#: lib/views/settings-area.php:674
+msgid "Reactivate / Lifetime"
+msgstr ""
+
+#: lib/views/settings-area.php:681
+msgid "License Inactive"
+msgstr ""
+
+#: lib/views/settings-area.php:683
+msgid "Activate or upgrade your CodeKit PRO license"
+msgstr ""
+
+#: lib/views/settings-area.php:684
+msgid "Your published frontend, admin, and login snippets continue running safely. Activate an existing license key, start a 7-day free trial, or choose an Annual or Lifetime plan."
+msgstr ""
+
+#: lib/views/settings-area.php:700
+msgid "Ready to activate CodeKit PRO?"
+msgstr ""
+
+#: lib/views/settings-area.php:701
+msgid "Activate your existing key under Account, or choose an Annual or One-Time Lifetime plan."
+msgstr ""
+
+#: lib/views/settings-area.php:714
+msgid "7-Day Free Trial Active"
+msgstr ""
+
+#: lib/views/settings-area.php:716
+msgid "Your 7-day CodeKit PRO trial is active"
+msgstr ""
+
+#: lib/views/settings-area.php:717
+msgid "Every PRO tool below is unlocked on this site during your trial. Lock in an Annual or One-Time Lifetime plan before your trial ends to keep uninterrupted access."
+msgstr ""
+
+#: lib/views/settings-area.php:719
+#: lib/views/settings-area.php:736
+msgid "Upgrade Before Trial Ends"
+msgstr ""
+
+#: lib/views/settings-area.php:722
+#: lib/views/settings-area.php:783
+msgid "Manage License & Account"
+msgstr ""
+
+#: lib/views/settings-area.php:725
+msgid "Email Support"
+msgstr ""
+
+#: lib/views/settings-area.php:728
+msgid "All PRO Tools Unlocked"
+msgstr ""
+
+#: lib/views/settings-area.php:728
+msgid "Test AI, WooCommerce hooks & rules live"
+msgstr ""
+
+#: lib/views/settings-area.php:729
+msgid "One-Time Lifetime option available"
+msgstr ""
+
+#: lib/views/settings-area.php:730
+msgid "Risk-free after purchase"
+msgstr ""
+
+#: lib/views/settings-area.php:733
+msgid "Enjoying the CodeKit PRO trial?"
+msgstr ""
+
+#: lib/views/settings-area.php:734
+msgid "Choose an Annual or One-Time Lifetime plan before your trial ends to keep AI Assistant, conditional targeting, revisions, and priority support."
+msgstr ""
+
+#: lib/views/settings-area.php:747
+msgid "Active · Auto-Renew Off"
+msgstr ""
+
+#: lib/views/settings-area.php:749
+msgid "Your CodeKit PRO license is active (auto-renewal off)"
+msgstr ""
+
+#: lib/views/settings-area.php:750
+msgid "All PRO tools and Priority Support remain active until expiration. Want to keep updates without yearly renewals? Switch to a One-Time Lifetime plan anytime."
+msgstr ""
+
+#: lib/views/settings-area.php:755
+#: lib/views/settings-area.php:766
+#: lib/views/settings-area.php:780
+#: lib/views/settings-area.php:792
+msgid "Email Priority Support"
+msgstr ""
+
+#: lib/views/settings-area.php:758
+msgid "Manage License"
+msgstr ""
+
+#: lib/views/settings-area.php:761
+msgid "Prefer zero recurring renewals?"
+msgstr ""
+
+#: lib/views/settings-area.php:762
+msgid "Switch to a One-Time Lifetime license anytime, or contact support@codekitwp.com if you need help with your license."
+msgstr ""
+
+#: lib/views/settings-area.php:768
+msgid "Switch to Lifetime"
+msgstr ""
+
+#: lib/views/settings-area.php:777
+msgid "You are using CodeKit PRO"
+msgstr ""
+
+#: lib/views/settings-area.php:778
+msgid "All PRO tools below are active on this site. Need help? Direct email support at support@codekitwp.com replies within 1 business day."
+msgstr ""
+
+#: lib/views/settings-area.php:786
+#: lib/views/settings-area.php:794
+msgid "Share Us Your Feedback"
+msgstr ""
+
+#: lib/views/settings-area.php:789
+msgid "Priority Email Support Included"
+msgstr ""
+
+#: lib/views/settings-area.php:790
+msgid "Questions, migration help, or feature requests? Reach us directly at support@codekitwp.com — replies within 1 business day."
+msgstr ""
+
+#: lib/views/settings-area.php:809
+msgid "AI Code Generation, Fix & Optimization"
+msgstr ""
+
+#: lib/views/settings-area.php:810
+msgid "Generate WordPress, WooCommerce, CSS, and JS snippets in seconds with Google Gemini (free tier supported) or OpenAI — plus 1-click \"Fix with AI\" directly on errors."
+msgstr ""
+
+#: lib/views/settings-area.php:811
+msgid "Gemini & OpenAI · 1-Click Fix"
+msgstr ""
+
+#: lib/views/settings-area.php:814
+msgid "Configure AI"
+msgstr ""
+
+#: lib/views/settings-area.php:820
+msgid "Shortcodes & WooCommerce Auto-Insert"
+msgstr ""
+
+#: lib/views/settings-area.php:821
+msgid "Embed any snippet anywhere with [codekit id=\"...\"], or auto-inject inside post content, after Nth paragraphs, and across 9 WooCommerce product, cart & checkout hooks."
+msgstr ""
+
+#: lib/views/settings-area.php:822
+msgid "[codekit] + 9 WooCommerce Hooks"
+msgstr ""
+
+#: lib/views/settings-area.php:826
+msgid "Targeting"
+msgstr ""
+
+#: lib/views/settings-area.php:828
+msgid "Smart Conditional Logic Builder"
+msgstr ""
+
+#: lib/views/settings-area.php:829
+msgid "Build visual AND/OR rules for URL paths or Regex, login status, user roles, mobile vs. desktop, date schedules, and live WooCommerce cart or product states."
+msgstr ""
+
+#: lib/views/settings-area.php:830
+msgid "Visual AND / OR Rules"
+msgstr ""
+
+#: lib/views/settings-area.php:836
+msgid "75+ Ready-to-Use PRO Snippet Templates"
+msgstr ""
+
+#: lib/views/settings-area.php:837
+msgid "Skip boilerplate with 1-click tested templates for WooCommerce conversion boosters, JSON-LD SEO schema, performance tuning, security hardening, and modern UI patterns."
+msgstr ""
+
+#: lib/views/settings-area.php:838
+msgid "75 PRO + 15 Free Templates"
+msgstr ""
+
+#: lib/views/settings-area.php:841
+msgid "Open Library"
+msgstr ""
+
+#: lib/views/settings-area.php:845
+msgid "Safety & Diffs"
+msgstr ""
+
+#: lib/views/settings-area.php:847
+msgid "Code Revisions & Side-by-Side Diffs"
+msgstr ""
+
+#: lib/views/settings-area.php:848
+msgid "Ship edits without fear: store up to 20 snapshots per snippet, inspect line-by-line red/green diffs, and roll back to any working version in one click."
+msgstr ""
+
+#: lib/views/settings-area.php:849
+msgid "20 Snapshots · 1-Click Restore"
+msgstr ""
+
+#: lib/views/settings-area.php:853
+msgid "Migration"
+msgstr ""
+
+#: lib/views/settings-area.php:855
+msgid "Portable JSON Export & Import"
+msgstr ""
+
+#: lib/views/settings-area.php:856
+msgid "Back up or migrate entire snippet libraries, locations, and conditional rules between staging and client sites in a single .json bundle — no cloud account needed."
+msgstr ""
+
+#: lib/views/settings-area.php:857
+msgid "Portable .json · Safe Draft Import"
+msgstr ""
+
+#: lib/views/settings-area.php:864
+msgid "Precision"
+msgstr ""
+
+#: lib/views/settings-area.php:866
+msgid "Targeted Pages, Posts & Template Locations"
+msgstr ""
+
+#: lib/views/settings-area.php:867
+msgid "Keep every page fast by scoping CSS, JS, or PHP strictly to selected Pages, Posts, Post Types, Categories, Archives, or Theme Templates via instant AJAX search."
+msgstr ""
+
+#: lib/views/settings-area.php:868
+msgid "Scalable AJAX Location Picker"
+msgstr ""
+
+#: lib/views/settings-area.php:872
+msgid "Modular"
+msgstr ""
+
+#: lib/views/settings-area.php:874
+msgid "Custom Code Includes & CDN Dependencies"
+msgstr ""
+
+#: lib/views/settings-area.php:875
+msgid "Reuse shared SCSS mixins, JS helpers, or external CDN libraries across snippets with top/bottom placement and strict dependency ordering — zero duplicated boilerplate."
+msgstr ""
+
+#: lib/views/settings-area.php:876
+msgid "Snippet Dependencies + CDN URLs"
+msgstr ""
+
+#: lib/views/settings-area.php:880
+msgid "Languages"
+msgstr ""
+
+#: lib/views/settings-area.php:882
+msgid "LESS, Stylus, CoffeeScript & PUG Compilers"
+msgstr ""
+
+#: lib/views/settings-area.php:883
+msgid "Write in your preferred preprocessor right alongside CSS, SCSS, JavaScript, HTML, and PHP — CodeKit compiles and serves clean production assets automatically."
+msgstr ""
+
+#: lib/views/settings-area.php:884
+msgid "4 Extra Compiled Languages"
+msgstr ""
+
+#: lib/views/settings-area.php:888
+msgid "Workflow"
+msgstr ""
+
+#: lib/views/settings-area.php:890
+msgid "Custom Code Groups & Organization"
+msgstr ""
+
+#: lib/views/settings-area.php:891
+msgid "Organize growing snippet libraries into hierarchical Code Groups (Checkout, Analytics, Client Tweaks, Header) so teams find and maintain custom code effortlessly."
+msgstr ""
+
+#: lib/views/settings-area.php:892
+msgid "Hierarchical Code Taxonomy"
+msgstr ""
+
+#: lib/views/settings-area.php:895
+msgid "Manage Groups"
+msgstr ""
+
+#: lib/views/settings-area.php:903
+msgid "Live"
+msgstr ""
+
+#: lib/views/settings-area.php:905
+msgid "Trial Ended"
+msgstr ""
+
+#: lib/views/settings-area.php:906
+msgid "Trial Active"
+msgstr ""
+
+#: lib/views/settings-area.php:907
+msgid "Active PRO"
+msgstr ""
+
+#: lib/views/settings-area.php:908
+msgid "Renew Off"
+msgstr ""
+
+#: lib/views/settings-area.php:909
+msgid "Expired"
+msgstr ""
+
+#: lib/views/settings-area.php:910
+msgid "Cancelled"
+msgstr ""
+
+#: lib/views/settings-area.php:915
+msgid "WP_DEBUG Preview:"
+msgstr ""
+
+#: lib/views/settings-area.php:930
+msgid "CodeKit PRO"
+msgstr ""
+
+#: lib/views/settings-area.php:956
+msgid "Included with CodeKit PRO plans"
+msgstr ""
+
+#: lib/views/settings-area.php:967
+msgid "Included in CodeKit PRO"
+msgstr ""
+
+#: lib/views/settings-area.php:968
+msgid "Click any square thumbnail to view the full WordPress interface screenshot."
+msgstr ""
+
+#. translators: 1: Feature title
+#: lib/views/settings-area.php:990
+#, php-format
+msgid "Preview screenshot: %1$s"
+msgstr ""
+
+#: lib/views/settings-area.php:1003
+msgid "New"
+msgstr ""
+
+#: lib/views/settings-area.php:1051
 msgid "Save Changes"
 msgstr ""
 
-#: lib/views/settings-area.php:600
+#: lib/views/settings-area.php:1059
 msgid "JSON Export & Import"
 msgstr ""
 
-#: lib/views/settings-area.php:601
+#: lib/views/settings-area.php:1060
 msgid "Migrate or back up custom codes between sites as portable JSON bundles — no external cloud account needed."
 msgstr ""
 
 #. translators: 1: Imported count 2: Skipped count
-#: lib/views/settings-area.php:615
+#: lib/views/settings-area.php:1074
 #, php-format
 msgid "Imported %1$d code(s), skipped %2$d."
 msgstr ""
 
-#: lib/views/settings-area.php:633
+#: lib/views/settings-area.php:1092
 msgid "Portable JSON Export & Import is a CodeKit PRO feature."
 msgstr ""
 
-#: lib/views/settings-area.php:634
+#: lib/views/settings-area.php:1093
 msgid "Back up all your CSS, SCSS, JS, HTML, PHP snippets, locations, and conditional rules into a single .json file and restore them anywhere."
 msgstr ""
 
-#: lib/views/settings-area.php:661
+#: lib/views/settings-area.php:1120
 msgid "Export Custom Codes"
 msgstr ""
 
-#: lib/views/settings-area.php:662
+#: lib/views/settings-area.php:1121
 msgid "Select specific codes or leave all unchecked to export your entire CodeKit library."
 msgstr ""
 
-#: lib/views/settings-area.php:668
+#: lib/views/settings-area.php:1127
 msgid "Select All"
 msgstr ""
 
-#: lib/views/settings-area.php:670
+#: lib/views/settings-area.php:1129
 msgid "Clear"
 msgstr ""
 
-#: lib/views/settings-area.php:688
+#: lib/views/settings-area.php:1147
 msgid "Download JSON Export"
 msgstr ""
 
-#: lib/views/settings-area.php:694
+#: lib/views/settings-area.php:1153
 msgid "Import from JSON"
 msgstr ""
 
-#: lib/views/settings-area.php:695
+#: lib/views/settings-area.php:1154
 msgid "Upload a .json file exported by CodeKit (max 5 MB). Invalid PHP files are safely paused as drafts."
 msgstr ""
 
-#: lib/views/settings-area.php:705
+#: lib/views/settings-area.php:1164
 msgid "Import all codes safely as Drafts first (recommended)"
 msgstr ""
 
-#: lib/views/settings-area.php:709
+#: lib/views/settings-area.php:1168
 msgid "Upload & Import JSON"
 msgstr ""
 
-#: lib/views/settings-area.php:790
+#: lib/views/settings-area.php:1183
+msgid "Previous feature"
+msgstr ""
+
+#: lib/views/settings-area.php:1184
+msgid "Next feature"
+msgstr ""
+
+#: lib/views/settings-area.php:1185
+msgid "Close preview"
+msgstr ""
+
+#: lib/views/settings-area.php:1400
 msgid "Please enter your API key above to fetch live models from your account."
+msgstr ""
+
+#: lib/views/settings-area.php:1466
+msgid "Failed to fetch AI models. Please check your API key and connection."
 msgstr ""

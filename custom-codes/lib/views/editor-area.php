@@ -110,9 +110,9 @@ function codes_editor_area() {
 			</div>
 			<div class="right">
 
-				<a href="<?php echo esc_url( admin_url( 'edit.php?post_type=custom-code&page=codes-library' ) ); ?>" target="_blank" class="codes-library-shortcut" title="<?php esc_attr_e( 'Browse 90 Ready-to-Use Templates', 'custom-codes' ); ?>"><span class="dashicons dashicons-book-alt"></span> <?php esc_html_e( 'Snippet Library', 'custom-codes' ); ?></a>
+				<a href="<?php echo esc_url( admin_url( 'edit.php?post_type=custom-code&page=codes-library' ) ); ?>" target="_blank" class="codes-library-shortcut" title="<?php esc_attr_e( 'Browse 90 Ready-to-Use Templates', 'custom-codes' ); ?>" aria-label="<?php esc_attr_e( 'Snippet Library', 'custom-codes' ); ?>"><span class="dashicons dashicons-book-alt"></span><span class="codes-library-label"><?php esc_html_e( 'Snippet Library', 'custom-codes' ); ?></span></a>
 
-				<a href="#" @click.prevent class="tooltip-sub tooltip-not-contained bottom-tooltip tooltip-focus" :class="{ 'left-tooltip': fullscreen }" data-tooltip>
+				<a href="#" @click.prevent class="tooltip-sub tooltip-not-contained bottom-tooltip left-tooltip tooltip-focus" data-tooltip>
 					<span class="tooltip shortcuts">
 						<strong class="title"><?php esc_html_e( 'SHORTCUTS', 'custom-codes' ); ?></strong> <br>
 						<div class="options">
@@ -335,11 +335,25 @@ function codes_editor_area() {
 				<div class="codes-modal-header">
 					<h3>
 						<?php esc_html_e( 'Ask AI', 'custom-codes' ); ?>
-						<select v-model="aiModel" @change="updateAiSelectWidth" v-if="(aiModels && aiModels.list && aiModels.list.length > 0) || !isPremium" class="ai-model-selector" :class="{ 'ai-blur': !isPremium }" :style="{ width: aiSelectWidth + 'px' }">
-							<option v-if="!isPremium" value="" selected>Gemini Flash (Latest)</option>
-							<option v-else v-for="model in aiModels.list" :value="model.id">{{ model.name }}</option>
-						</select>
-						<span ref="aiMeasurer" style="visibility: hidden; position: absolute; pointer-events: none; font-size: 12px; font-weight: 500; padding: 0 25px 0 8px;">{{ aiModelName }}</span>
+						<span class="ai-model-control" :class="{ 'is-refreshing': aiRefreshing }">
+							<select v-model="aiModel" @change="updateAiSelectWidth" v-if="(aiModels && aiModels.list && aiModels.list.length > 0) || !isPremium" :disabled="aiRefreshing" class="ai-model-selector" :class="{ 'ai-blur': !isPremium }" :style="aiSelectWidth ? { width: aiSelectWidth + 'px' } : null">
+								<option v-if="!isPremium" value="" selected>Gemini Flash (Latest)</option>
+								<option v-else v-for="model in aiModels.list" :value="model.id" :disabled="!!model.disabled">{{ model.name }}</option>
+							</select>
+							<button
+								v-if="isPremium && hasAIKey"
+								type="button"
+								class="ai-refresh-models-btn tooltip-not-contained"
+								:class="{ 'is-refreshing': aiRefreshing }"
+								:disabled="aiRefreshing || aiState === 'loading'"
+								@click.prevent="refreshAIModels"
+								data-tooltip="<?php esc_attr_e( 'Refresh AI models', 'custom-codes' ); ?>"
+								aria-label="<?php esc_attr_e( 'Refresh AI models', 'custom-codes' ); ?>"
+							>
+								<span class="dashicons dashicons-update" aria-hidden="true"></span>
+							</button>
+						</span>
+						<span ref="aiMeasurer" class="ai-model-measurer" aria-hidden="true">{{ aiModelName }}</span>
 					</h3>
 					<button @click.prevent="closeAIModal" class="close-button">&times;</button>
 				</div>

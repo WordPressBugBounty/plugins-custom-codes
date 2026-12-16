@@ -727,6 +727,8 @@ function codes_settings_page() {
             echo esc_attr( $model['id'] );
             ?>" <?php 
             selected( $google_models['selected'], $model['id'] );
+            ?> <?php 
+            disabled( !empty( $model['disabled'] ), true );
             ?>><?php 
             echo esc_html( $model['name'] );
             ?></option>
@@ -801,6 +803,8 @@ function codes_settings_page() {
             echo esc_attr( $model['id'] );
             ?>" <?php 
             selected( $openai_models['selected'], $model['id'] );
+            ?> <?php 
+            disabled( !empty( $model['disabled'] ), true );
             ?>><?php 
             echo esc_html( $model['name'] );
             ?></option>
@@ -885,165 +889,697 @@ function codes_settings_page() {
 
 
 			<div id="pro" class="tab-content">
+				<?php 
+    $pro_status = codes_get_pro_license_status();
+    $pro_state = $pro_status['state'];
+    $pro_is_active = in_array( $pro_state, array('active', 'active_cancelled', 'trial_active'), true );
+    $pro_is_paid_active = in_array( $pro_state, array('active', 'active_cancelled'), true );
+    $pro_has_launch_offer = time() < strtotime( '2027-01-16 00:00:00 UTC' );
+    $pro_assets_url = CODES_PLUGIN_URL . 'assets/image/pro/';
+    $pro_trial_url = ( function_exists( 'codes_fs' ) ? codes_fs()->get_trial_url() : 'https://www.codekitwp.com/pricing/' );
+    $pro_plans_url = ( function_exists( 'codes_fs' ) ? codes_fs()->get_upgrade_url() : 'https://www.codekitwp.com/pricing/' );
+    $pro_account_url = ( function_exists( 'codes_fs' ) ? codes_fs()->get_account_url() : admin_url( 'edit.php?post_type=custom-code&page=custom-codes-account' ) );
+    $pro_support_url = codes_get_priority_support_mailto();
+    $pro_review_url = 'https://wordpress.org/support/plugin/custom-codes/reviews/#new-post';
+    $pro_launch_tag = __( '25% Off Launch Offer · Code: LAUNCH25', 'custom-codes' );
+    $pro_state_copy_map = array(
+        'free'             => array(
+            'hero_class'           => 'is-free',
+            'pill_class'           => '',
+            'pill_label'           => '',
+            'show_offer_tag'       => true,
+            'title'                => __( 'Unlock AI Assistant, Conditional Targeting & WooCommerce Auto-Insert', 'custom-codes' ),
+            'subtitle'             => __( 'Write, target, version, and migrate custom CSS, SCSS, JS, HTML, and PHP snippets right inside WordPress — backed by a risk-free trial and lifetime options.', 'custom-codes' ),
+            'primary_url'          => $pro_trial_url,
+            'primary_label'        => __( 'Start 7-Day Free Trial', 'custom-codes' ),
+            'primary_class'        => 'codes-pro-btn codes-pro-btn-primary',
+            'secondary_url'        => $pro_plans_url,
+            'secondary_label'      => __( 'View Annual & Lifetime Plans', 'custom-codes' ),
+            'secondary_class'      => 'button button-hero',
+            'tertiary_url'         => '',
+            'tertiary_label'       => '',
+            'show_offer_box'       => true,
+            'offer_items'          => array(
+                array(__( '7-Day Free Trial', 'custom-codes' ), __( 'No credit card required', 'custom-codes' )),
+                array(__( 'Annual & Lifetime Plans', 'custom-codes' ), __( 'Single, 5-Site, or Unlimited sites', 'custom-codes' )),
+                array(__( '7-Day Money-Back Guarantee', 'custom-codes' ), __( 'Full refund if it does not fit', 'custom-codes' )),
+                array(__( 'Priority Email Support', 'custom-codes' ), __( 'support@codekitwp.com · 1 business day', 'custom-codes' ))
+            ),
+            'bottom_title'         => __( 'Start your 7-day free trial — zero risk, no credit card required', 'custom-codes' ),
+            'bottom_desc'          => ( $pro_has_launch_offer ? sprintf( 
+                /* translators: 1: Discount coupon code */
+                __( 'Explore Annual or One-Time Lifetime plans backed by a 7-day money-back guarantee & priority email support. Save 25%% at checkout with code %1$s.', 'custom-codes' ),
+                'LAUNCH25'
+             ) : __( 'Explore flexible Annual or One-Time Lifetime plans backed by a 7-day money-back guarantee and priority email support at support@codekitwp.com.', 'custom-codes' ) ),
+            'bottom_primary_url'   => $pro_trial_url,
+            'bottom_primary_lbl'   => __( 'Start 7-Day Free Trial', 'custom-codes' ),
+            'bottom_secondary_url' => $pro_plans_url,
+            'bottom_secondary_lbl' => __( 'View Annual & Lifetime Plans', 'custom-codes' ),
+            'lb_primary_url'       => $pro_trial_url,
+            'lb_primary_label'     => __( 'Start 7-Day Free Trial', 'custom-codes' ),
+            'lb_secondary_url'     => $pro_plans_url,
+            'lb_secondary_label'   => __( 'View Plans', 'custom-codes' ),
+        ),
+        'trial_ended'      => array(
+            'hero_class'           => 'is-free',
+            'pill_class'           => 'codes-pro-pill-warn',
+            'pill_label'           => __( '7-Day Trial Ended', 'custom-codes' ),
+            'show_offer_tag'       => true,
+            'title'                => __( 'Your 7-day free trial has ended — upgrade to keep PRO features', 'custom-codes' ),
+            'subtitle'             => __( 'Choose an Annual or One-Time Lifetime license to restore AI Assistant, Conditional Targeting, Shortcodes & WooCommerce Auto-Insert, Revisions, and 75+ PRO templates.', 'custom-codes' ),
+            'primary_url'          => $pro_plans_url,
+            'primary_label'        => __( 'Upgrade to PRO', 'custom-codes' ),
+            'primary_class'        => 'codes-pro-btn codes-pro-btn-primary',
+            'secondary_url'        => $pro_account_url,
+            'secondary_label'      => __( 'Account / Activate', 'custom-codes' ),
+            'secondary_class'      => 'button button-hero',
+            'tertiary_url'         => '',
+            'tertiary_label'       => '',
+            'show_offer_box'       => true,
+            'offer_items'          => array(
+                array(__( 'Existing Code Safe', 'custom-codes' ), __( 'Published snippets keep running normally', 'custom-codes' )),
+                array(__( 'Annual & Lifetime Plans', 'custom-codes' ), __( 'Pay yearly or once forever', 'custom-codes' )),
+                array(__( '7-Day Money-Back Guarantee', 'custom-codes' ), __( 'Risk-free checkout', 'custom-codes' )),
+                array(__( 'Priority Email Support', 'custom-codes' ), __( 'support@codekitwp.com · 1 business day', 'custom-codes' ))
+            ),
+            'bottom_title'         => __( 'Ready to unlock CodeKit PRO permanently?', 'custom-codes' ),
+            'bottom_desc'          => ( $pro_has_launch_offer ? sprintf( 
+                /* translators: 1: Discount coupon code */
+                __( 'Upgrade to an Annual or One-Time Lifetime license backed by our 7-day money-back guarantee. Save 25%% with code %1$s.', 'custom-codes' ),
+                'LAUNCH25'
+             ) : __( 'Upgrade to an Annual or One-Time Lifetime license backed by a 7-day money-back guarantee and priority email support.', 'custom-codes' ) ),
+            'bottom_primary_url'   => $pro_plans_url,
+            'bottom_primary_lbl'   => __( 'Upgrade to PRO', 'custom-codes' ),
+            'bottom_secondary_url' => $pro_account_url,
+            'bottom_secondary_lbl' => __( 'Account / Activate', 'custom-codes' ),
+            'lb_primary_url'       => $pro_plans_url,
+            'lb_primary_label'     => __( 'Upgrade to PRO', 'custom-codes' ),
+            'lb_secondary_url'     => $pro_account_url,
+            'lb_secondary_label'   => __( 'Account', 'custom-codes' ),
+        ),
+        'expired'          => array(
+            'hero_class'           => 'is-expired',
+            'pill_class'           => 'codes-pro-pill-warn',
+            'pill_label'           => __( 'License Expired', 'custom-codes' ),
+            'show_offer_tag'       => true,
+            'title'                => __( 'Your CodeKit PRO license has expired', 'custom-codes' ),
+            'subtitle'             => __( 'Your live published snippets continue running safely on your site. Renew your license — or switch to a One-Time Lifetime plan with zero recurring renewals — to restore PRO editing, AI Assistant, and Priority Support.', 'custom-codes' ),
+            'primary_url'          => $pro_plans_url,
+            'primary_label'        => __( 'Renew or Switch to Lifetime', 'custom-codes' ),
+            'primary_class'        => 'codes-pro-btn codes-pro-btn-primary',
+            'secondary_url'        => $pro_account_url,
+            'secondary_label'      => __( 'Account / Activate', 'custom-codes' ),
+            'secondary_class'      => 'button button-hero',
+            'tertiary_url'         => '',
+            'tertiary_label'       => '',
+            'show_offer_box'       => true,
+            'offer_items'          => array(
+                array(__( 'Live Code Stays Active', 'custom-codes' ), __( 'Published snippets never stop running', 'custom-codes' )),
+                array(__( 'One-Time Lifetime Option', 'custom-codes' ), __( 'Never worry about annual renewals again', 'custom-codes' )),
+                array(__( '7-Day Money-Back Guarantee', 'custom-codes' ), __( 'Risk-free renewal or upgrade', 'custom-codes' )),
+                array(__( 'Priority Email Support', 'custom-codes' ), __( 'support@codekitwp.com · 1 business day', 'custom-codes' ))
+            ),
+            'bottom_title'         => __( 'Welcome back — restore your CodeKit PRO workflow', 'custom-codes' ),
+            'bottom_desc'          => __( 'Renew an Annual plan or switch once to a One-Time Lifetime license to re-enable AI Assistant, Conditional Logic, Revisions, and Priority Support.', 'custom-codes' ),
+            'bottom_primary_url'   => $pro_plans_url,
+            'bottom_primary_lbl'   => __( 'Renew or Switch to Lifetime', 'custom-codes' ),
+            'bottom_secondary_url' => $pro_account_url,
+            'bottom_secondary_lbl' => __( 'Account / Activate', 'custom-codes' ),
+            'lb_primary_url'       => $pro_plans_url,
+            'lb_primary_label'     => __( 'Renew / Lifetime', 'custom-codes' ),
+            'lb_secondary_url'     => $pro_account_url,
+            'lb_secondary_label'   => __( 'Account', 'custom-codes' ),
+        ),
+        'cancelled'        => array(
+            'hero_class'           => 'is-expired',
+            'pill_class'           => 'codes-pro-pill-warn',
+            'pill_label'           => __( 'License Cancelled', 'custom-codes' ),
+            'show_offer_tag'       => true,
+            'title'                => __( 'Your previous CodeKit PRO license was cancelled', 'custom-codes' ),
+            'subtitle'             => __( 'Your published frontend, admin, and login snippets still run safely. Prefer not to manage recurring subscriptions? Reactivate with a One-Time Lifetime plan (pay once, keep updates forever).', 'custom-codes' ),
+            'primary_url'          => $pro_plans_url,
+            'primary_label'        => __( 'Reactivate or Get Lifetime', 'custom-codes' ),
+            'primary_class'        => 'codes-pro-btn codes-pro-btn-primary',
+            'secondary_url'        => $pro_account_url,
+            'secondary_label'      => __( 'Account / Activate', 'custom-codes' ),
+            'secondary_class'      => 'button button-hero',
+            'tertiary_url'         => '',
+            'tertiary_label'       => '',
+            'show_offer_box'       => true,
+            'offer_items'          => array(
+                array(__( 'No Recurring Billing', 'custom-codes' ), __( 'One-Time Lifetime plans available', 'custom-codes' )),
+                array(__( 'Live Code Stays Active', 'custom-codes' ), __( 'Published snippets remain uninterrupted', 'custom-codes' )),
+                array(__( '7-Day Money-Back Guarantee', 'custom-codes' ), __( 'Full refund if it does not fit', 'custom-codes' )),
+                array(__( 'Priority Email Support', 'custom-codes' ), __( 'support@codekitwp.com · 1 business day', 'custom-codes' ))
+            ),
+            'bottom_title'         => __( 'Come back anytime — no subscription required', 'custom-codes' ),
+            'bottom_desc'          => __( 'Choose a One-Time Lifetime license to avoid recurring renewals, or reactivate an Annual plan with full Priority Support.', 'custom-codes' ),
+            'bottom_primary_url'   => $pro_plans_url,
+            'bottom_primary_lbl'   => __( 'Reactivate or Get Lifetime', 'custom-codes' ),
+            'bottom_secondary_url' => $pro_account_url,
+            'bottom_secondary_lbl' => __( 'Account / Activate', 'custom-codes' ),
+            'lb_primary_url'       => $pro_plans_url,
+            'lb_primary_label'     => __( 'Reactivate / Lifetime', 'custom-codes' ),
+            'lb_secondary_url'     => $pro_account_url,
+            'lb_secondary_label'   => __( 'Account', 'custom-codes' ),
+        ),
+        'unlicensed_pro'   => array(
+            'hero_class'           => 'is-expired',
+            'pill_class'           => 'codes-pro-pill-warn',
+            'pill_label'           => __( 'License Inactive', 'custom-codes' ),
+            'show_offer_tag'       => true,
+            'title'                => __( 'Activate or upgrade your CodeKit PRO license', 'custom-codes' ),
+            'subtitle'             => __( 'Your published frontend, admin, and login snippets continue running safely. Activate an existing license key, start a 7-day free trial, or choose an Annual or Lifetime plan.', 'custom-codes' ),
+            'primary_url'          => $pro_plans_url,
+            'primary_label'        => __( 'View Annual & Lifetime Plans', 'custom-codes' ),
+            'primary_class'        => 'codes-pro-btn codes-pro-btn-primary',
+            'secondary_url'        => $pro_account_url,
+            'secondary_label'      => __( 'Account / Activate', 'custom-codes' ),
+            'secondary_class'      => 'button button-hero',
+            'tertiary_url'         => '',
+            'tertiary_label'       => '',
+            'show_offer_box'       => true,
+            'offer_items'          => array(
+                array(__( 'Live Code Stays Active', 'custom-codes' ), __( 'Published snippets never stop running', 'custom-codes' )),
+                array(__( 'Annual & Lifetime Plans', 'custom-codes' ), __( 'Single, 5-Site, or Unlimited sites', 'custom-codes' )),
+                array(__( '7-Day Money-Back Guarantee', 'custom-codes' ), __( 'Risk-free checkout', 'custom-codes' )),
+                array(__( 'Priority Email Support', 'custom-codes' ), __( 'support@codekitwp.com · 1 business day', 'custom-codes' ))
+            ),
+            'bottom_title'         => __( 'Ready to activate CodeKit PRO?', 'custom-codes' ),
+            'bottom_desc'          => __( 'Activate your existing key under Account, or choose an Annual or One-Time Lifetime plan.', 'custom-codes' ),
+            'bottom_primary_url'   => $pro_plans_url,
+            'bottom_primary_lbl'   => __( 'View Annual & Lifetime Plans', 'custom-codes' ),
+            'bottom_secondary_url' => $pro_account_url,
+            'bottom_secondary_lbl' => __( 'Account / Activate', 'custom-codes' ),
+            'lb_primary_url'       => $pro_plans_url,
+            'lb_primary_label'     => __( 'View Plans', 'custom-codes' ),
+            'lb_secondary_url'     => $pro_account_url,
+            'lb_secondary_label'   => __( 'Account', 'custom-codes' ),
+        ),
+        'trial_active'     => array(
+            'hero_class'           => 'is-active',
+            'pill_class'           => 'codes-pro-pill-status',
+            'pill_label'           => __( '7-Day Free Trial Active', 'custom-codes' ),
+            'show_offer_tag'       => true,
+            'title'                => __( 'Your 7-day CodeKit PRO trial is active', 'custom-codes' ),
+            'subtitle'             => __( 'Every PRO tool below is unlocked on this site during your trial. Lock in an Annual or One-Time Lifetime plan before your trial ends to keep uninterrupted access.', 'custom-codes' ),
+            'primary_url'          => $pro_plans_url,
+            'primary_label'        => __( 'Upgrade Before Trial Ends', 'custom-codes' ),
+            'primary_class'        => 'codes-pro-btn codes-pro-btn-primary',
+            'secondary_url'        => $pro_account_url,
+            'secondary_label'      => __( 'Manage License & Account', 'custom-codes' ),
+            'secondary_class'      => 'button button-hero',
+            'tertiary_url'         => $pro_support_url,
+            'tertiary_label'       => __( 'Email Support', 'custom-codes' ),
+            'show_offer_box'       => true,
+            'offer_items'          => array(
+                array(__( 'All PRO Tools Unlocked', 'custom-codes' ), __( 'Test AI, WooCommerce hooks & rules live', 'custom-codes' )),
+                array(__( 'Annual & Lifetime Plans', 'custom-codes' ), __( 'One-Time Lifetime option available', 'custom-codes' )),
+                array(__( '7-Day Money-Back Guarantee', 'custom-codes' ), __( 'Risk-free after purchase', 'custom-codes' )),
+                array(__( 'Priority Email Support', 'custom-codes' ), __( 'support@codekitwp.com · 1 business day', 'custom-codes' ))
+            ),
+            'bottom_title'         => __( 'Enjoying the CodeKit PRO trial?', 'custom-codes' ),
+            'bottom_desc'          => __( 'Choose an Annual or One-Time Lifetime plan before your trial ends to keep AI Assistant, conditional targeting, revisions, and priority support.', 'custom-codes' ),
+            'bottom_primary_url'   => $pro_plans_url,
+            'bottom_primary_lbl'   => __( 'Upgrade Before Trial Ends', 'custom-codes' ),
+            'bottom_secondary_url' => $pro_account_url,
+            'bottom_secondary_lbl' => __( 'Manage Account', 'custom-codes' ),
+            'lb_primary_url'       => $pro_plans_url,
+            'lb_primary_label'     => __( 'Upgrade to PRO', 'custom-codes' ),
+            'lb_secondary_url'     => '',
+            'lb_secondary_label'   => '',
+        ),
+        'active_cancelled' => array(
+            'hero_class'           => 'is-active',
+            'pill_class'           => 'codes-pro-pill-warn',
+            'pill_label'           => __( 'Active · Auto-Renew Off', 'custom-codes' ),
+            'show_offer_tag'       => false,
+            'title'                => __( 'Your CodeKit PRO license is active (auto-renewal off)', 'custom-codes' ),
+            'subtitle'             => __( 'All PRO tools and Priority Support remain active until expiration. Want to keep updates without yearly renewals? Switch to a One-Time Lifetime plan anytime.', 'custom-codes' ),
+            'primary_url'          => $pro_plans_url,
+            'primary_label'        => __( 'Renew or Switch to Lifetime', 'custom-codes' ),
+            'primary_class'        => 'button button-primary button-large',
+            'secondary_url'        => $pro_support_url,
+            'secondary_label'      => __( 'Email Priority Support', 'custom-codes' ),
+            'secondary_class'      => 'button button-large',
+            'tertiary_url'         => $pro_account_url,
+            'tertiary_label'       => __( 'Manage License', 'custom-codes' ),
+            'show_offer_box'       => false,
+            'offer_items'          => array(),
+            'bottom_title'         => __( 'Prefer zero recurring renewals?', 'custom-codes' ),
+            'bottom_desc'          => __( 'Switch to a One-Time Lifetime license anytime, or contact support@codekitwp.com if you need help with your license.', 'custom-codes' ),
+            'bottom_primary_url'   => $pro_plans_url,
+            'bottom_primary_lbl'   => __( 'See Lifetime Plans', 'custom-codes' ),
+            'bottom_secondary_url' => $pro_support_url,
+            'bottom_secondary_lbl' => __( 'Email Priority Support', 'custom-codes' ),
+            'lb_primary_url'       => $pro_plans_url,
+            'lb_primary_label'     => __( 'Switch to Lifetime', 'custom-codes' ),
+            'lb_secondary_url'     => '',
+            'lb_secondary_label'   => '',
+        ),
+        'active'           => array(
+            'hero_class'           => 'is-active',
+            'pill_class'           => 'codes-pro-pill-status',
+            'pill_label'           => __( 'Active', 'custom-codes' ),
+            'show_offer_tag'       => false,
+            'title'                => __( 'You are using CodeKit PRO', 'custom-codes' ),
+            'subtitle'             => __( 'All PRO tools below are active on this site. Need help? Direct email support at support@codekitwp.com replies within 1 business day.', 'custom-codes' ),
+            'primary_url'          => $pro_support_url,
+            'primary_label'        => __( 'Email Priority Support', 'custom-codes' ),
+            'primary_class'        => 'button button-primary button-large',
+            'secondary_url'        => $pro_account_url,
+            'secondary_label'      => __( 'Manage License & Account', 'custom-codes' ),
+            'secondary_class'      => 'button button-large',
+            'tertiary_url'         => $pro_review_url,
+            'tertiary_label'       => __( 'Share Us Your Feedback', 'custom-codes' ),
+            'show_offer_box'       => false,
+            'offer_items'          => array(),
+            'bottom_title'         => __( 'Priority Email Support Included', 'custom-codes' ),
+            'bottom_desc'          => __( 'Questions, migration help, or feature requests? Reach us directly at support@codekitwp.com — replies within 1 business day.', 'custom-codes' ),
+            'bottom_primary_url'   => $pro_support_url,
+            'bottom_primary_lbl'   => __( 'Email Priority Support', 'custom-codes' ),
+            'bottom_secondary_url' => $pro_review_url,
+            'bottom_secondary_lbl' => __( 'Share Us Your Feedback', 'custom-codes' ),
+            'lb_primary_url'       => '',
+            'lb_primary_label'     => '',
+            'lb_secondary_url'     => '',
+            'lb_secondary_label'   => '',
+        ),
+    );
+    $pro_ui = ( isset( $pro_state_copy_map[$pro_state] ) ? $pro_state_copy_map[$pro_state] : $pro_state_copy_map['free'] );
+    $pro_features = array(
+        array(
+            'slug'      => 'ai-assistant',
+            'category'  => __( 'AI Assistant', 'custom-codes' ),
+            'is_new'    => false,
+            'title'     => __( 'AI Code Generation, Fix & Optimization', 'custom-codes' ),
+            'desc'      => __( 'Generate WordPress, WooCommerce, CSS, and JS snippets in seconds with Google Gemini (free tier supported) or OpenAI — plus 1-click "Fix with AI" directly on errors.', 'custom-codes' ),
+            'highlight' => __( 'Gemini & OpenAI · 1-Click Fix', 'custom-codes' ),
+            'pro_url'   => '#ai-settings',
+            'pro_tab'   => true,
+            'pro_label' => __( 'Configure AI', 'custom-codes' ),
+        ),
+        array(
+            'slug'      => 'shortcodes-autoinsert',
+            'category'  => __( 'WooCommerce', 'custom-codes' ),
+            'is_new'    => true,
+            'title'     => __( 'Shortcodes & WooCommerce Auto-Insert', 'custom-codes' ),
+            'desc'      => __( 'Embed any snippet anywhere with [codekit id="..."], or auto-inject inside post content, after Nth paragraphs, and across 9 WooCommerce product, cart & checkout hooks.', 'custom-codes' ),
+            'highlight' => __( '[codekit] + 9 WooCommerce Hooks', 'custom-codes' ),
+        ),
+        array(
+            'slug'      => 'conditional-logic',
+            'category'  => __( 'Targeting', 'custom-codes' ),
+            'is_new'    => true,
+            'title'     => __( 'Smart Conditional Logic Builder', 'custom-codes' ),
+            'desc'      => __( 'Build visual AND/OR rules for URL paths or Regex, login status, user roles, mobile vs. desktop, date schedules, and live WooCommerce cart or product states.', 'custom-codes' ),
+            'highlight' => __( 'Visual AND / OR Rules', 'custom-codes' ),
+        ),
+        array(
+            'slug'      => 'snippet-library',
+            'category'  => __( 'Templates', 'custom-codes' ),
+            'is_new'    => true,
+            'title'     => __( '75+ Ready-to-Use PRO Snippet Templates', 'custom-codes' ),
+            'desc'      => __( 'Skip boilerplate with 1-click tested templates for WooCommerce conversion boosters, JSON-LD SEO schema, performance tuning, security hardening, and modern UI patterns.', 'custom-codes' ),
+            'highlight' => __( '75 PRO + 15 Free Templates', 'custom-codes' ),
+            'pro_url'   => admin_url( 'edit.php?post_type=custom-code&page=codes-library' ),
+            'pro_tab'   => false,
+            'pro_label' => __( 'Open Library', 'custom-codes' ),
+        ),
+        array(
+            'slug'      => 'code-revisions',
+            'category'  => __( 'Safety & Diffs', 'custom-codes' ),
+            'is_new'    => true,
+            'title'     => __( 'Code Revisions & Side-by-Side Diffs', 'custom-codes' ),
+            'desc'      => __( 'Ship edits without fear: store up to 20 snapshots per snippet, inspect line-by-line red/green diffs, and roll back to any working version in one click.', 'custom-codes' ),
+            'highlight' => __( '20 Snapshots · 1-Click Restore', 'custom-codes' ),
+        ),
+        array(
+            'slug'      => 'json-export-import',
+            'category'  => __( 'Migration', 'custom-codes' ),
+            'is_new'    => true,
+            'title'     => __( 'Portable JSON Export & Import', 'custom-codes' ),
+            'desc'      => __( 'Back up or migrate entire snippet libraries, locations, and conditional rules between staging and client sites in a single .json bundle — no cloud account needed.', 'custom-codes' ),
+            'highlight' => __( 'Portable .json · Safe Draft Import', 'custom-codes' ),
+            'pro_url'   => '#import-export',
+            'pro_tab'   => true,
+            'pro_label' => __( 'Import / Export', 'custom-codes' ),
+        ),
+        array(
+            'slug'      => 'targeted-locations',
+            'category'  => __( 'Precision', 'custom-codes' ),
+            'is_new'    => false,
+            'title'     => __( 'Targeted Pages, Posts & Template Locations', 'custom-codes' ),
+            'desc'      => __( 'Keep every page fast by scoping CSS, JS, or PHP strictly to selected Pages, Posts, Post Types, Categories, Archives, or Theme Templates via instant AJAX search.', 'custom-codes' ),
+            'highlight' => __( 'Scalable AJAX Location Picker', 'custom-codes' ),
+        ),
+        array(
+            'slug'      => 'code-includes',
+            'category'  => __( 'Modular', 'custom-codes' ),
+            'is_new'    => false,
+            'title'     => __( 'Custom Code Includes & CDN Dependencies', 'custom-codes' ),
+            'desc'      => __( 'Reuse shared SCSS mixins, JS helpers, or external CDN libraries across snippets with top/bottom placement and strict dependency ordering — zero duplicated boilerplate.', 'custom-codes' ),
+            'highlight' => __( 'Snippet Dependencies + CDN URLs', 'custom-codes' ),
+        ),
+        array(
+            'slug'      => 'extra-preprocessors',
+            'category'  => __( 'Languages', 'custom-codes' ),
+            'is_new'    => false,
+            'title'     => __( 'LESS, Stylus, CoffeeScript & PUG Compilers', 'custom-codes' ),
+            'desc'      => __( 'Write in your preferred preprocessor right alongside CSS, SCSS, JavaScript, HTML, and PHP — CodeKit compiles and serves clean production assets automatically.', 'custom-codes' ),
+            'highlight' => __( '4 Extra Compiled Languages', 'custom-codes' ),
+        ),
+        array(
+            'slug'      => 'code-groups',
+            'category'  => __( 'Workflow', 'custom-codes' ),
+            'is_new'    => false,
+            'title'     => __( 'Custom Code Groups & Organization', 'custom-codes' ),
+            'desc'      => __( 'Organize growing snippet libraries into hierarchical Code Groups (Checkout, Analytics, Client Tweaks, Header) so teams find and maintain custom code effortlessly.', 'custom-codes' ),
+            'highlight' => __( 'Hierarchical Code Taxonomy', 'custom-codes' ),
+            'pro_url'   => admin_url( 'edit-tags.php?taxonomy=code-group&post_type=custom-code' ),
+            'pro_tab'   => false,
+            'pro_label' => __( 'Manage Groups', 'custom-codes' ),
+        )
+    );
+    ?>
 
-				<div class="section-title">
-					<h3 class="title"><?php 
+				<?php 
+    if ( defined( 'WP_DEBUG' ) && WP_DEBUG && current_user_can( 'manage_options' ) ) {
+        ?>
+					<?php 
+        $preview_options = array(
+            ''                 => __( 'Live', 'custom-codes' ),
+            'free'             => __( 'Free', 'custom-codes' ),
+            'trial_ended'      => __( 'Trial Ended', 'custom-codes' ),
+            'trial_active'     => __( 'Trial Active', 'custom-codes' ),
+            'active'           => __( 'Active PRO', 'custom-codes' ),
+            'active_cancelled' => __( 'Renew Off', 'custom-codes' ),
+            'expired'          => __( 'Expired', 'custom-codes' ),
+            'cancelled'        => __( 'Cancelled', 'custom-codes' ),
+        );
+        $preview_base = admin_url( 'edit.php?post_type=custom-code&page=settings' );
+        ?>
+					<div class="codes-pro-dev-preview">
+						<span class="codes-pro-dev-label"><?php 
+        esc_html_e( 'WP_DEBUG Preview:', 'custom-codes' );
+        ?></span>
+						<?php 
+        foreach ( $preview_options as $opt_key => $opt_label ) {
+            ?>
+							<?php 
+            $opt_url = ( '' === $opt_key ? $preview_base . '#pro' : add_query_arg( 'codes_pro_preview', $opt_key, $preview_base ) . '#pro' );
+            $is_chosen = $pro_status['preview_param'] === $opt_key;
+            ?>
+							<a href="<?php 
+            echo esc_url( $opt_url );
+            ?>" class="codes-pro-dev-pill<?php 
+            echo ( $is_chosen ? ' is-current' : '' );
+            ?>"><?php 
+            echo esc_html( $opt_label );
+            ?></a>
+						<?php 
+        }
+        ?>
+					</div>
+				<?php 
+    }
+    ?>
+
+				<section class="codes-pro-hero <?php 
+    echo esc_attr( $pro_ui['hero_class'] );
+    ?>">
+					<div class="codes-pro-hero-main">
+						<div class="codes-pro-hero-eyebrow">
+							<span class="codes-pro-pill codes-pro-pill-brand">
+								<?php 
     esc_html_e( 'CodeKit PRO', 'custom-codes' );
+    ?>
+							</span>
+							<?php 
+    if ( '' !== $pro_ui['pill_label'] ) {
+        ?>
+								<span class="codes-pro-pill <?php 
+        echo esc_attr( $pro_ui['pill_class'] );
+        ?>">
+									<?php 
+        echo esc_html( $pro_ui['pill_label'] );
+        ?>
+								</span>
+							<?php 
+    }
+    ?>
+							<?php 
+    if ( !empty( $pro_ui['show_offer_tag'] ) && $pro_has_launch_offer ) {
+        ?>
+								<span class="codes-pro-pill codes-pro-pill-offer">
+									<?php 
+        echo esc_html( $pro_launch_tag );
+        ?>
+								</span>
+							<?php 
+    }
+    ?>
+						</div>
+
+						<h3 class="codes-pro-hero-title"><?php 
+    echo esc_html( $pro_ui['title'] );
     ?></h3>
+						<p class="codes-pro-hero-sub"><?php 
+    echo esc_html( $pro_ui['subtitle'] );
+    ?></p>
+						<div class="codes-pro-hero-actions">
+							<a href="<?php 
+    echo esc_url( $pro_ui['primary_url'] );
+    ?>" class="<?php 
+    echo esc_attr( $pro_ui['primary_class'] );
+    ?>"><?php 
+    echo esc_html( $pro_ui['primary_label'] );
+    ?></a>
+							<a href="<?php 
+    echo esc_url( $pro_ui['secondary_url'] );
+    ?>" class="<?php 
+    echo esc_attr( $pro_ui['secondary_class'] );
+    ?>"><?php 
+    echo esc_html( $pro_ui['secondary_label'] );
+    ?></a>
+							<?php 
+    if ( '' !== $pro_ui['tertiary_url'] ) {
+        ?>
+								<a href="<?php 
+        echo esc_url( $pro_ui['tertiary_url'] );
+        ?>"<?php 
+        echo ( $pro_review_url === $pro_ui['tertiary_url'] ? ' target="_blank" rel="noopener noreferrer"' : '' );
+        ?> class="codes-pro-hero-link"><?php 
+        echo esc_html( $pro_ui['tertiary_label'] );
+        ?></a>
+							<?php 
+    }
+    ?>
+						</div>
+					</div>
+
+					<?php 
+    if ( !empty( $pro_ui['show_offer_box'] ) && !empty( $pro_ui['offer_items'] ) ) {
+        ?>
+						<aside class="codes-pro-offer-box" aria-label="<?php 
+        esc_attr_e( 'Included with CodeKit PRO plans', 'custom-codes' );
+        ?>">
+							<ul>
+								<?php 
+        foreach ( $pro_ui['offer_items'] as $offer_item ) {
+            ?>
+									<li><strong><?php 
+            echo esc_html( $offer_item[0] );
+            ?></strong> <span><?php 
+            echo esc_html( $offer_item[1] );
+            ?></span></li>
+								<?php 
+        }
+        ?>
+							</ul>
+						</aside>
+					<?php 
+    }
+    ?>
+				</section>
+
+				<div class="codes-pro-showcase-head">
+					<h4><?php 
+    esc_html_e( 'Included in CodeKit PRO', 'custom-codes' );
+    ?></h4>
 					<p><?php 
-    esc_html_e( 'Here are all the additional professional features available:', 'custom-codes' );
+    esc_html_e( 'Click any square thumbnail to view the full WordPress interface screenshot.', 'custom-codes' );
     ?></p>
 				</div>
 
 				<ul class="codes-pro-features-grid">
-					<li>
-						<b><?php 
-    esc_html_e( 'Shortcodes & WooCommerce Auto-Insert', 'custom-codes' );
-    ?></b><span class="codes-badge-new" style="margin-top: -5px;"><?php 
-    esc_html_e( 'New', 'custom-codes' );
-    ?></span><br>
-						<small><?php 
-    esc_html_e( 'Embed snippets anywhere via [codekit id="..."] or auto-insert inside post content, after paragraphs, and across WooCommerce product, cart & checkout hooks.', 'custom-codes' );
-    ?></small>
-					</li>
-					<li>
-						<b><?php 
-    esc_html_e( 'Smart Conditional Logic & Scalable Picker', 'custom-codes' );
-    ?></b><span class="codes-badge-new" style="margin-top: -5px;"><?php 
-    esc_html_e( 'New', 'custom-codes' );
-    ?></span><br>
-						<small><?php 
-    esc_html_e( 'Build visual AND/OR rules for URLs, login state, user roles, mobile/desktop, date schedules, and WooCommerce states.', 'custom-codes' );
-    ?></small>
-					</li>
-					<li>
-						<b><?php 
-    esc_html_e( 'Code Revisions & Portable JSON Export/Import', 'custom-codes' );
-    ?></b><br>
-						<small><?php 
-    esc_html_e( 'Store up to 20 snapshots per snippet with side-by-side diffs, 1-click restore, and portable .json backups.', 'custom-codes' );
-    ?></small>
-					</li>
-					<li>
-						<b><?php 
-    esc_html_e( '75+ Ready-to-Use PRO Snippet Templates', 'custom-codes' );
-    ?></b><br>
-						<small><?php 
-    esc_html_e( '1-click templates for WooCommerce conversion, JSON-LD SEO schema, performance, security hardening & modern CSS/JS patterns.', 'custom-codes' );
-    ?></small>
-					</li>
-					<li>
-						<b><?php 
-    esc_html_e( 'AI Code Generation, Fix & Optimization', 'custom-codes' );
-    ?></b><br>
-						<small><?php 
-    esc_html_e( 'Use your Google AI Studio API key for free, or your own OpenAI API Key — plus inline Fix with AI on errors.', 'custom-codes' );
-    ?></small>
-					</li>
-					<li>
-						<b><?php 
-    esc_html_e( 'Advanced Code Release Locations', 'custom-codes' );
-    ?></b><br>
-						<small><?php 
-    esc_html_e( 'Just like you can write device-specific codes on CodeKit, you can write location specific codes as well.', 'custom-codes' );
-    ?></small>
-					</li>
-					<li>
-						<b><?php 
-    esc_html_e( 'Custom Code Includes', 'custom-codes' );
-    ?></b><br>
-						<small><?php 
-    esc_html_e( 'Include custom codes in other custom codes.', 'custom-codes' );
-    ?></small>
-					</li>
-					<li>
-						<b><?php 
-    esc_html_e( 'Custom Code Groups/Categories', 'custom-codes' );
-    ?></b><br>
-						<small><?php 
-    esc_html_e( 'Group your custom codes for better organization.', 'custom-codes' );
-    ?></small>
-					</li>
-					<li>
-						<b><?php 
-    esc_html_e( 'More language support', 'custom-codes' );
-    ?></b><br>
-						<small><?php 
-    esc_html_e( 'LESS, Stylus, CoffeeScript, PUG, and more.', 'custom-codes' );
-    ?></small>
-					</li>
-					<li>
-						<b><?php 
-    esc_html_e( 'Priority Email Support', 'custom-codes' );
-    ?></b><br>
-						<small><?php 
-    esc_html_e( 'Direct email support at support@codekitwp.com (replies within 1 business day).', 'custom-codes' );
-    ?></small>
-					</li>
-					<li>
-						<b><?php 
-    esc_html_e( 'Flexible Annual & Lifetime Plans', 'custom-codes' );
-    ?></b><br>
-						<small><?php 
-    esc_html_e( 'Includes a 7-day no-card free trial and a 7-day money-back guarantee.', 'custom-codes' );
-    ?></small>
-					</li>
-				</ul>
+					<?php 
+    foreach ( $pro_features as $idx => $feature ) {
+        ?>
+						<?php 
+        $thumb_url = $pro_assets_url . $feature['slug'] . '-thumb.webp';
+        $preview_url = $pro_assets_url . $feature['slug'] . '-preview.webp';
+        ?>
+						<li class="codes-pro-card-slot">
+						<article class="codes-pro-card<?php 
+        echo ( !empty( $feature['is_new'] ) ? ' is-new' : '' );
+        ?>">
+							<button
+								type="button"
+								class="codes-pro-card-thumb js-codes-pro-preview"
+								data-index="<?php 
+        echo intval( $idx );
+        ?>"
+								data-title="<?php 
+        echo esc_attr( $feature['title'] );
+        ?>"
+								data-category="<?php 
+        echo esc_attr( $feature['category'] );
+        ?>"
+								data-desc="<?php 
+        echo esc_attr( $feature['desc'] );
+        ?>"
+								data-preview="<?php 
+        echo esc_url( $preview_url );
+        ?>"
+								data-pro-url="<?php 
+        echo ( !empty( $feature['pro_url'] ) ? esc_url( $feature['pro_url'] ) : '' );
+        ?>"
+								data-pro-tab="<?php 
+        echo ( !empty( $feature['pro_tab'] ) ? '1' : '0' );
+        ?>"
+								data-pro-label="<?php 
+        echo ( !empty( $feature['pro_label'] ) ? esc_attr( $feature['pro_label'] ) : '' );
+        ?>"
+								aria-label="<?php 
+        echo esc_attr( sprintf( 
+            /* translators: 1: Feature title */
+            __( 'Preview screenshot: %1$s', 'custom-codes' ),
+            $feature['title']
+         ) );
+        ?>"
+							>
+								<img src="<?php 
+        echo esc_url( $thumb_url );
+        ?>" width="320" height="320" loading="lazy" decoding="async" alt="<?php 
+        echo esc_attr( $feature['title'] );
+        ?>">
+								<span class="codes-pro-thumb-zoom" aria-hidden="true">
+									<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+								</span>
+							</button>
 
-				<p>
-				<?php 
-    if ( codes_can_use_pro() ) {
-        ?>
-					<b><?php 
-        esc_html_e( 'Thank you for purchasing CodeKit PRO!', 'custom-codes' );
-        ?></b><br><br>
-					<a href="<?php 
-        echo esc_url( codes_get_priority_support_mailto() );
-        ?>" class="button button-primary"><?php 
-        esc_html_e( 'Email Priority Support', 'custom-codes' );
-        ?></a>
-					<a href="https://wordpress.org/support/plugin/custom-codes/reviews/#new-post" target="_blank" rel="noopener noreferrer" class="button" style="margin-left: 8px;"><?php 
-        esc_html_e( 'Share Us Your Feedback', 'custom-codes' );
-        ?></a>
-				<?php 
-    } elseif ( codes_is_expired_pro() ) {
-        ?>
-					<b><?php 
-        esc_html_e( 'Your CodeKit PRO license is currently inactive or expired.', 'custom-codes' );
-        ?></b><br>
-					<small><?php 
-        esc_html_e( 'Your published codes keep running safely on your site. Renew or activate your license to edit PRO features, includes, and AI Assistant.', 'custom-codes' );
-        ?></small><br><br>
-					<a href="<?php 
-        echo esc_url( codes_fs()->get_upgrade_url() );
-        ?>" class="button button-primary button-hero"><?php 
-        esc_html_e( 'Renew / Upgrade License', 'custom-codes' );
-        ?></a>
-					<a href="<?php 
-        echo esc_url( codes_fs()->get_account_url() );
-        ?>" class="button button-hero" style="margin-left: 8px;"><?php 
-        esc_html_e( 'Account / Activate', 'custom-codes' );
-        ?></a>
-				<?php 
-    } else {
-        ?>
-					<a href="<?php 
-        echo esc_url( codes_get_pro_cta_url() );
-        ?>" class="button button-primary button-hero"><?php 
-        echo esc_html( codes_get_pro_cta_label() );
-        ?></a>
-					<a href="<?php 
-        echo esc_url( codes_fs()->get_upgrade_url() );
-        ?>" class="button button-hero" style="margin-left: 8px;"><?php 
-        esc_html_e( 'View Annual & Lifetime Plans', 'custom-codes' );
-        ?></a>
-					<span style="display: block; margin-top: 10px; color: #646970; font-size: 13px;"><?php 
-        esc_html_e( '7-day free trial (no card required) • Backed by a 7-day money-back guarantee.', 'custom-codes' );
+							<div class="codes-pro-card-body">
+								<header class="codes-pro-card-head">
+									<div class="codes-pro-card-tags">
+										<span class="codes-pro-cat-tag"><?php 
+        echo esc_html( $feature['category'] );
         ?></span>
-				<?php 
+										<?php 
+        if ( !empty( $feature['is_new'] ) ) {
+            ?>
+											<span class="codes-badge-new"><?php 
+            esc_html_e( 'New', 'custom-codes' );
+            ?></span>
+										<?php 
+        }
+        ?>
+									</div>
+									<h4><?php 
+        echo esc_html( $feature['title'] );
+        ?></h4>
+								</header>
+
+								<p class="codes-pro-card-desc"><?php 
+        echo esc_html( $feature['desc'] );
+        ?></p>
+
+								<footer class="codes-pro-card-foot">
+									<span class="codes-pro-card-highlight"><?php 
+        echo esc_html( $feature['highlight'] );
+        ?></span>
+									<div class="codes-pro-card-links">
+										<button
+											type="button"
+											class="codes-pro-preview-link js-codes-pro-preview"
+											data-index="<?php 
+        echo intval( $idx );
+        ?>"
+											data-title="<?php 
+        echo esc_attr( $feature['title'] );
+        ?>"
+											data-category="<?php 
+        echo esc_attr( $feature['category'] );
+        ?>"
+											data-desc="<?php 
+        echo esc_attr( $feature['desc'] );
+        ?>"
+											data-preview="<?php 
+        echo esc_url( $preview_url );
+        ?>"
+											data-pro-url="<?php 
+        echo ( !empty( $feature['pro_url'] ) ? esc_url( $feature['pro_url'] ) : '' );
+        ?>"
+											data-pro-tab="<?php 
+        echo ( !empty( $feature['pro_tab'] ) ? '1' : '0' );
+        ?>"
+											data-pro-label="<?php 
+        echo ( !empty( $feature['pro_label'] ) ? esc_attr( $feature['pro_label'] ) : '' );
+        ?>"
+										><?php 
+        esc_html_e( 'Preview', 'custom-codes' );
+        ?></button>
+										<?php 
+        if ( $pro_is_active && !empty( $feature['pro_url'] ) ) {
+            ?>
+											<a href="<?php 
+            echo esc_url( $feature['pro_url'] );
+            ?>" class="codes-pro-open-link<?php 
+            echo ( !empty( $feature['pro_tab'] ) ? ' codes-open-tab' : '' );
+            ?>"><?php 
+            echo esc_html( $feature['pro_label'] );
+            ?> &rarr;</a>
+										<?php 
+        }
+        ?>
+									</div>
+								</footer>
+							</div>
+						</article>
+						</li>
+					<?php 
     }
     ?>
-				</p>
+				</ul>
+
+				<div class="codes-pro-bottom-cta">
+					<div class="codes-pro-bottom-copy">
+						<strong><?php 
+    echo esc_html( $pro_ui['bottom_title'] );
+    ?></strong>
+						<p><?php 
+    echo esc_html( $pro_ui['bottom_desc'] );
+    ?></p>
+					</div>
+					<div class="codes-pro-bottom-actions">
+						<a href="<?php 
+    echo esc_url( $pro_ui['bottom_primary_url'] );
+    ?>" class="button button-primary <?php 
+    echo ( $pro_is_paid_active ? 'button-large' : 'button-hero' );
+    ?>"><?php 
+    echo esc_html( $pro_ui['bottom_primary_lbl'] );
+    ?></a>
+						<a href="<?php 
+    echo esc_url( $pro_ui['bottom_secondary_url'] );
+    ?>"<?php 
+    echo ( $pro_review_url === $pro_ui['bottom_secondary_url'] ? ' target="_blank" rel="noopener noreferrer"' : '' );
+    ?> class="button <?php 
+    echo ( $pro_is_paid_active ? 'button-large' : 'button-hero' );
+    ?>"><?php 
+    echo esc_html( $pro_ui['bottom_secondary_lbl'] );
+    ?></a>
+					</div>
+				</div>
 
 			</div>
 
@@ -1157,6 +1693,69 @@ function codes_settings_page() {
     ?>
 		</div>
 
+		<dialog id="codes-pro-lightbox" class="codes-pro-lightbox" closedby="any" aria-labelledby="codes-pro-lightbox-title">
+			<div class="codes-pro-lightbox-head">
+				<div class="codes-pro-lightbox-title-wrap">
+					<span id="codes-pro-lightbox-cat" class="codes-pro-cat-tag"></span>
+					<h2 id="codes-pro-lightbox-title" class="codes-pro-lightbox-title"></h2>
+				</div>
+				<div class="codes-pro-lightbox-nav">
+					<button type="button" class="button button-small codes-pro-lightbox-prev" aria-label="<?php 
+    esc_attr_e( 'Previous feature', 'custom-codes' );
+    ?>">&lsaquo;</button>
+					<button type="button" class="button button-small codes-pro-lightbox-next" aria-label="<?php 
+    esc_attr_e( 'Next feature', 'custom-codes' );
+    ?>">&rsaquo;</button>
+					<button type="button" class="codes-pro-lightbox-close" aria-label="<?php 
+    esc_attr_e( 'Close preview', 'custom-codes' );
+    ?>">&times;</button>
+				</div>
+			</div>
+			<div class="codes-pro-lightbox-stage">
+				<img id="codes-pro-lightbox-img" src="" alt="">
+			</div>
+			<div class="codes-pro-lightbox-foot">
+				<p id="codes-pro-lightbox-desc"></p>
+				<div class="codes-pro-lightbox-actions">
+					<?php 
+    if ( $pro_is_active ) {
+        ?>
+						<a id="codes-pro-lightbox-open" href="#" class="button button-primary" style="display:none;"></a>
+					<?php 
+    }
+    ?>
+					<?php 
+    if ( '' !== $pro_ui['lb_primary_url'] ) {
+        ?>
+						<a href="<?php 
+        echo esc_url( $pro_ui['lb_primary_url'] );
+        ?>" class="button <?php 
+        echo ( $pro_is_active ? '' : 'button-primary' );
+        ?>"><?php 
+        echo esc_html( $pro_ui['lb_primary_label'] );
+        ?></a>
+					<?php 
+    }
+    ?>
+					<?php 
+    if ( '' !== $pro_ui['lb_secondary_url'] ) {
+        ?>
+						<a href="<?php 
+        echo esc_url( $pro_ui['lb_secondary_url'] );
+        ?>" class="button"><?php 
+        echo esc_html( $pro_ui['lb_secondary_label'] );
+        ?></a>
+					<?php 
+    }
+    ?>
+					<form method="dialog">
+						<button type="submit" class="button"><?php 
+    esc_html_e( 'Close', 'custom-codes' );
+    ?></button>
+					</form>
+				</div>
+			</div>
+		</dialog>
 
 	</div> <!-- end .wrap -->
 
@@ -1164,15 +1763,17 @@ function codes_settings_page() {
 		jQuery(function($) {
 
 
-			function openTab(tabName) {
+			function openTab(tabName, updateHistory) {
 
-				if ( !$(tabName).length ) return;
+				if ( !tabName || tabName.charAt(0) !== '#' || !$(tabName).length ) return;
 
 				$('.settings-tabs > a, .tab-content').removeClass('active');
 				$('.settings-tabs > a[href="'+tabName+'"], .tab-content' + tabName).addClass('active');
 
 				// Update URL
-				history.pushState(null, null, tabName);
+				if ( updateHistory !== false && window.location.hash !== tabName ) {
+					history.pushState(null, null, tabName);
+				}
 
 				// Update form URL
 				$('#codes-settings-form').attr('action', 'options.php' + tabName);
@@ -1187,13 +1788,17 @@ function codes_settings_page() {
 			}
 
 			// Initial Tab
-			openTab(window.location.hash);
+			openTab(window.location.hash, false);
+
+			$(window).on('hashchange', function() {
+				openTab(window.location.hash || '#editor-settings', false);
+			});
 
 
 			// TABS
 			$('.settings-tabs > a').on('click', function(e) {
 
-				openTab($(this).attr('href'));
+				openTab($(this).attr('href'), true);
 				e.preventDefault();
 
 			});
@@ -1201,8 +1806,120 @@ function codes_settings_page() {
 			// Go to PRO Tab
 			$('.go-to-pro-tab').on('click', function(e) {
 				e.preventDefault();
-				openTab('#pro');
+				openTab('#pro', true);
 			});
+
+			// Switch settings tabs from PRO showcase cards or lightbox
+			$(document).on('click', '.codes-open-tab', function(e) {
+				var target = $(this).attr('href');
+				if ( target && target.charAt(0) === '#' ) {
+					e.preventDefault();
+					var dlg = document.getElementById('codes-pro-lightbox');
+					if ( dlg && dlg.open ) {
+						dlg.close();
+					}
+					openTab(target, true);
+					window.scrollTo({ top: 0, behavior: 'smooth' });
+				}
+			});
+
+			// PRO Feature Screenshot Lightbox
+			(function() {
+				var dialog = document.getElementById('codes-pro-lightbox');
+				if ( !dialog || typeof dialog.showModal !== 'function' ) {
+					return;
+				}
+
+				var triggers = $('.codes-pro-card-thumb.js-codes-pro-preview');
+				var titleEl  = document.getElementById('codes-pro-lightbox-title');
+				var catEl    = document.getElementById('codes-pro-lightbox-cat');
+				var imgEl    = document.getElementById('codes-pro-lightbox-img');
+				var descEl   = document.getElementById('codes-pro-lightbox-desc');
+				var openEl   = document.getElementById('codes-pro-lightbox-open');
+				var currentIndex = 0;
+
+				function showFeatureAt(index) {
+					var total = triggers.length;
+					if ( !total ) return;
+					currentIndex = ((index % total) + total) % total;
+					var btn = triggers.eq(currentIndex);
+					var title = btn.attr('data-title') || '';
+					var cat = btn.attr('data-category') || '';
+					var desc = btn.attr('data-desc') || '';
+					var src = btn.attr('data-preview') || '';
+					var proUrl = btn.attr('data-pro-url') || '';
+					var proTab = btn.attr('data-pro-tab') === '1';
+					var proLabel = btn.attr('data-pro-label') || '';
+
+					titleEl.textContent = title;
+					catEl.textContent = cat;
+					descEl.textContent = desc;
+					imgEl.src = src;
+					imgEl.alt = title;
+
+					if ( openEl ) {
+						if ( proUrl && proLabel ) {
+							openEl.href = proUrl;
+							openEl.textContent = proLabel;
+							openEl.className = proTab ? 'button button-primary codes-open-tab' : 'button button-primary';
+							openEl.style.display = 'inline-block';
+						} else {
+							openEl.style.display = 'none';
+						}
+					}
+				}
+
+				$(document).on('click', '.js-codes-pro-preview', function(e) {
+					e.preventDefault();
+					var idx = parseInt($(this).attr('data-index'), 10) || 0;
+					showFeatureAt(idx);
+					if ( !dialog.open ) {
+						dialog.showModal();
+					}
+				});
+
+				$(dialog).find('.codes-pro-lightbox-prev').on('click', function() {
+					showFeatureAt(currentIndex - 1);
+				});
+				$(dialog).find('.codes-pro-lightbox-next').on('click', function() {
+					showFeatureAt(currentIndex + 1);
+				});
+				$(dialog).find('.codes-pro-lightbox-close').on('click', function() {
+					dialog.close();
+				});
+
+				dialog.addEventListener('keydown', function(e) {
+					if ( e.key === 'ArrowLeft' ) {
+						e.preventDefault();
+						showFeatureAt(currentIndex - 1);
+					} else if ( e.key === 'ArrowRight' ) {
+						e.preventDefault();
+						showFeatureAt(currentIndex + 1);
+					}
+				});
+
+				dialog.addEventListener('close', function() {
+					dialog.returnValue = '';
+				});
+
+				// Light-dismiss fallback for browsers without <dialog closedby="any"> (e.g. Safari).
+				if ( !('closedBy' in HTMLDialogElement.prototype) ) {
+					var outside = function(e) {
+						var r = dialog.getBoundingClientRect();
+						return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+					};
+					var pressedOutside = false;
+					dialog.addEventListener('pointerdown', function(e) {
+						pressedOutside = outside(e);
+					});
+					dialog.addEventListener('pointerup', function(e) {
+						if ( pressedOutside && outside(e) ) {
+							dialog.close();
+						}
+						pressedOutside = false;
+					});
+				}
+			})();
 
 
 			// RESET QUERIES

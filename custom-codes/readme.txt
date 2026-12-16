@@ -5,7 +5,7 @@ Requires at least: 4.9.8
 Donate link: https://www.codekitwp.com/
 Requires PHP: 7.0
 Tested up to: 7.2
-Stable tag: 3.0.0
+Stable tag: 3.0.1
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -100,6 +100,14 @@ Free users can open a topic anytime on our WordPress.org support forum. CodeKit 
 8. Modern CodeKit Settings & Portable JSON Export/Import screen
 
 == Changelog ==
+= 3.0.1 (2026-12-16 21:52 EET) =
+* Redesigned the Settings -> PRO Version tab with a cleaner hero banner, 2-column feature cards, 2x Retina screenshots, and interactive lightbox previews
+* Added Freemius license state detection in Settings -> PRO Version to tailor upgrade, renewal, and lifetime-switch CTAs for expired, cancelled, and trial states
+* Upgraded Gemini live model probing (deprecated filtering, fallback handling, transient quota handling) and added a Refresh Models button inside the Ask AI modal
+* Prevented already-selected Pages, Posts, and Terms from appearing again inside AJAX Location picker dropdowns
+* Fixed editor toolbar responsiveness: collapsed the Snippet Library label below 1330px alongside breakpoint tabs, prevented bottom bar overlaps/truncation on narrower widths, and eliminated horizontal scroll from the hidden shortcuts tooltip
+* Fixed Settings PRO "New" badge alignment and select arrow spacing across editor toolbars
+
 = 3.0.0 (2026-12-15 22:41 EET) =
 * Moved Editor Code Folding, Smart Autocomplete Hints (CSS/SCSS, JS, HTML & WordPress PHP), and Auto-Closing Tags to Free so every user gets an IDE-grade editor out of the box
 * Upgraded AI assistant defaults (`gemini-flash-latest`, `gpt-5-mini`), reasoning/GPT-5+ model compatibility, newest-first model sorting, and added Refresh Models buttons in Settings -> AI
