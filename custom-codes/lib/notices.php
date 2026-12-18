@@ -48,6 +48,75 @@ add_action( 'admin_init', 'codes_track_install_time', 5 );
 
 
 /**
+ * Filter out Freemius SDK promotional admin notices so CodeKit keeps
+ * promotional notices strictly scoped to its own screens without duplicates.
+ *
+ * @param bool  $show Whether to display the Freemius notice.
+ * @param array $msg  Freemius notice payload.
+ * @return bool
+ */
+function codes_filter_freemius_admin_notices( $show, $msg ) {
+
+	$suppressed_ids = array( 'trial_promotion', 'affiliate_program' );
+
+	if ( is_array( $msg ) && isset( $msg['id'] ) && in_array( $msg['id'], $suppressed_ids, true ) ) {
+		return false;
+	}
+
+	return $show;
+}
+
+
+/**
+ * Register Freemius SDK filters to disable built-in global promo notices.
+ */
+function codes_register_freemius_notice_filters() {
+
+	if ( ! function_exists( 'codes_fs' ) ) {
+		return;
+	}
+
+	$fs = codes_fs();
+	$fs->add_filter( 'show_trial', '__return_false' );
+	$fs->add_filter( 'show_affiliate_program_notice', '__return_false' );
+	$fs->add_filter( 'show_admin_notice', 'codes_filter_freemius_admin_notices', 10, 2 );
+}
+if ( function_exists( 'codes_fs' ) ) {
+	codes_register_freemius_notice_filters();
+} else {
+	add_action( 'codes_fs_loaded', 'codes_register_freemius_notice_filters' );
+}
+
+
+/**
+ * Clear already-stored Freemius promotional sticky notices (e.g. after updating
+ * from earlier releases) so the duplicate banner and "(1)" menu badge disappear.
+ */
+function codes_clear_freemius_promo_sticky_notices() {
+
+	if ( ! function_exists( 'codes_fs' ) || ! class_exists( 'FS_Admin_Notices' ) ) {
+		return;
+	}
+
+	$slug = codes_fs()->get_slug();
+	if ( empty( $slug ) ) {
+		return;
+	}
+
+	$fs_notices = FS_Admin_Notices::instance( $slug );
+	$promo_ids  = array( 'trial_promotion', 'affiliate_program' );
+
+	foreach ( $promo_ids as $promo_id ) {
+		if ( $fs_notices->has_sticky( $promo_id ) ) {
+			$fs_notices->remove_sticky( $promo_id );
+		}
+	}
+}
+add_action( 'admin_menu', 'codes_clear_freemius_promo_sticky_notices', 1 );
+add_action( 'admin_init', 'codes_clear_freemius_promo_sticky_notices', 1 );
+
+
+/**
  * Handle CodeKit notice dismissal / snooze actions.
  */
 function codes_handle_notice_actions() {

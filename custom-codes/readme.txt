@@ -5,7 +5,7 @@ Requires at least: 4.9.8
 Donate link: https://www.codekitwp.com/
 Requires PHP: 7.0
 Tested up to: 7.2
-Stable tag: 3.0.1
+Stable tag: 3.0.2
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -100,6 +100,11 @@ Free users can open a topic anytime on our WordPress.org support forum. CodeKit 
 8. Modern CodeKit Settings & Portable JSON Export/Import screen
 
 == Changelog ==
+= 3.0.2 (2026-12-18 11:26 EET) =
+* Fixed duplicate trial promotion admin notice caused by Freemius SDK's built-in global notice stacking above CodeKit's own scoped notice
+* Suppressed Freemius SDK global trial and affiliate promo banners (and the `(1)` sidebar counter badge) while preserving in-plugin trial and upgrade flows
+* Automatically cleared previously stored Freemius promotional sticky notices when updating from earlier versions
+
 = 3.0.1 (2026-12-16 21:52 EET) =
 * Redesigned the Settings -> PRO Version tab with a cleaner hero banner, 2-column feature cards, 2x Retina screenshots, and interactive lightbox previews
 * Added Freemius license state detection in Settings -> PRO Version to tailor upgrade, renewal, and lifetime-switch CTAs for expired, cancelled, and trial states

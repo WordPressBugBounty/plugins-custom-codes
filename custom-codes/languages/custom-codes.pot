@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-16T18:52:54+00:00\n"
-"Project-Id-Version: CodeKit - Custom Codes Editor 3.0.1\n"
+"POT-Creation-Date: 2026-12-18T08:26:46+00:00\n"
+"Project-Id-Version: CodeKit - Custom Codes Editor 3.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/custom-codes\n"
 "X-Domain: custom-codes\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -593,7 +593,7 @@ msgid "Could not import snippet."
 msgstr ""
 
 #. translators: 1: Count of paused PHP snippets
-#: lib/notices.php:254
+#: lib/notices.php:323
 #, php-format
 msgid "CodeKit Crash Guard paused %1$d PHP snippet to protect your site:"
 msgid_plural "CodeKit Crash Guard paused %1$d PHP snippets to protect your site:"
@@ -601,53 +601,53 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: Additional paused snippet count
-#: lib/notices.php:273
+#: lib/notices.php:342
 #, php-format
 msgid "(+%1$d more)"
 msgstr ""
 
-#: lib/notices.php:283
+#: lib/notices.php:352
 msgid "Inspect & Fix"
 msgstr ""
 
-#: lib/notices.php:299
+#: lib/notices.php:368
 msgid "Thank you for trusting CodeKit on this site!"
 msgstr ""
 
 #. translators: 1: Permanent loyalty coupon code
-#: lib/notices.php:304
+#: lib/notices.php:373
 #, php-format
 msgid "As a longtime CodeKit user, take 25%% off any Annual or Lifetime PRO plan anytime with your personal thank-you code %1$s."
 msgstr ""
 
-#: lib/notices.php:311
+#: lib/notices.php:380
 msgid "Claim 25% Loyal Discount"
 msgstr ""
 
-#: lib/notices.php:313
-#: lib/notices.php:350
+#: lib/notices.php:382
+#: lib/notices.php:419
 msgid "Dismiss"
 msgstr ""
 
-#: lib/notices.php:330
+#: lib/notices.php:399
 msgid "CodeKit PRO v3.0: 7-Day Free Trial (No Card) + Lifetime Plans Now Available!"
 msgstr ""
 
 #. translators: 1: Coupon code
-#: lib/notices.php:335
+#: lib/notices.php:404
 #, php-format
 msgid "Unlock AI Code Assistant, Shortcodes & WooCommerce Auto-Insert, Smart Conditional Logic, Revisions & 75+ Templates — save 25%% with code %1$s."
 msgstr ""
 
-#: lib/notices.php:341
+#: lib/notices.php:410
 msgid "CodeKit PRO v3.0: 7-Day Free Trial (No Card) + Lifetime Plans Available"
 msgstr ""
 
-#: lib/notices.php:343
+#: lib/notices.php:412
 msgid "Unlock AI Code Assistant, Shortcodes & WooCommerce Auto-Insert, Smart Conditional Logic, Revisions & 75+ Templates free for 7 days."
 msgstr ""
 
-#: lib/notices.php:349
+#: lib/notices.php:418
 #: lib/views/conditions-area.php:172
 #: lib/views/includes-area.php:223
 #: lib/views/revisions-area.php:98
@@ -656,23 +656,23 @@ msgstr ""
 msgid "See Lifetime Plans"
 msgstr ""
 
-#: lib/notices.php:364
+#: lib/notices.php:433
 msgid "Enjoying CodeKit?"
 msgstr ""
 
-#: lib/notices.php:366
+#: lib/notices.php:435
 msgid "If CodeKit saves you time managing CSS, JS, and PHP snippets, a quick 5-star rating on WordPress.org helps other developers find it!"
 msgstr ""
 
-#: lib/notices.php:370
+#: lib/notices.php:439
 msgid "Leave a 5-Star Review"
 msgstr ""
 
-#: lib/notices.php:371
+#: lib/notices.php:440
 msgid "Remind Me Later"
 msgstr ""
 
-#: lib/notices.php:372
+#: lib/notices.php:441
 msgid "Already Did"
 msgstr ""
 

@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'bilaltas/custom-codes',
-        'pretty_version' => 'v3.0.1',
-        'version' => '3.0.1.0',
-        'reference' => '9f61ddccf503372e8bb3fb73ab2f73719eb6c1cd',
+        'pretty_version' => 'v3.0.2',
+        'version' => '3.0.2.0',
+        'reference' => 'ec87a3dd3d9971d50685150fab458600f3f0d39d',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'bilaltas/custom-codes' => array(
-            'pretty_version' => 'v3.0.1',
-            'version' => '3.0.1.0',
-            'reference' => '9f61ddccf503372e8bb3fb73ab2f73719eb6c1cd',
+            'pretty_version' => 'v3.0.2',
+            'version' => '3.0.2.0',
+            'reference' => 'ec87a3dd3d9971d50685150fab458600f3f0d39d',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
